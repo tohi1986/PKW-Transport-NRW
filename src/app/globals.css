@@ -437,3 +437,18 @@ html[data-skip-flag-animation="true"] .language-selected {
     animation: none;
   }
 }
+
+
+
+/* Stop ringing after call button click */
+
+.call-button[data-call-initiated="true"] .call-phone-buzz,
+.call-button[data-call-initiated="true"] .call-ring-lines,
+.call-button[data-call-initiated="true"] .animate-radar-ping {
+  animation: none;
+}
+
+.call-button[data-call-initiated="true"] .call-ring-lines,
+.call-button[data-call-initiated="true"] .animate-radar-ping {
+  opacity: 0;
+}
