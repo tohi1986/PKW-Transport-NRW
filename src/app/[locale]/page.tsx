@@ -2,6 +2,7 @@
 import ServiceMap from "@/components/map/ServiceMap";
 import Hero from "@/components/hero/Hero";
 import Services from "@/components/services/Services";
+import Gallery from "@/components/gallery/Gallery";
 
 export default function Home() {
   return (
@@ -13,6 +14,7 @@ export default function Home() {
       <Hero />
 
       <Services />
+      <Gallery />
     </div>
   );
 }
