@@ -2,8 +2,14 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
+
 import GalleryCard from "./GalleryCard";
-import { galleryPhotos, type GalleryPhoto } from "./gallery.data";
+import {
+  galleryPhotos,
+  type GalleryPhoto,
+} from "./gallery.data";
+
 import styles from "./GalleryGrid.module.css";
 
 type GalleryGridProps = {
@@ -12,16 +18,23 @@ type GalleryGridProps = {
   getAlt: (photo: GalleryPhoto) => string;
 };
 
+type Frame = {
+  current: number;
+  previous: number | null;
+  revision: number;
+};
 
-const slots = [
-  { start: 0, interval: 16000, direction: "up" },
-  { start: 2, interval: 21000, direction: "right" },
-  { start: 4, interval: 26000, direction: "down" },
-  { start: 6, interval: 19000, direction: "left" },
-  { start: 8, interval: 24000, direction: "up" },
-  { start: 10, interval: 29000, direction: "right" },
-] as const;
+// Početne fotografije za šest prozora
+const starts = [0, 2, 4, 6, 8, 10];
 
+// Brzina domino vala
+const DOMINO_DELAY = 200;
+
+// Pauza između početaka valova
+const WAVE_INTERVAL = 16000;
+
+// Prvi val nakon ulaska galerije u ekran
+const FIRST_WAVE_DELAY = 1500;
 
 export default function GalleryGrid({
   selectedPhotoId,
@@ -34,18 +47,25 @@ export default function GalleryGrid({
   const [pageVisible, setPageVisible] = useState(true);
   const [motionAllowed, setMotionAllowed] = useState(true);
 
-  const [steps, setSteps] = useState<number[]>(
-    () => slots.map(() => 0)
+  const [frames, setFrames] = useState<Frame[]>(() =>
+    starts.map((start) => ({
+      current: start,
+      previous: null,
+      revision: 0,
+    })),
   );
 
-  // Pratimo je li galerija vidljiva na ekranu.
+  // Pratimo je li galerija vidljiva na ekranu
   useEffect(() => {
     const element = gridRef.current;
+
     if (!element) return;
 
     const observer = new IntersectionObserver(
-      ([entry]) => setIsVisible(entry.isIntersecting),
-      { threshold: 0.1 }
+      ([entry]) => {
+        setIsVisible(entry.isIntersecting);
+      },
+      { threshold: 0.1 },
     );
 
     observer.observe(element);
@@ -53,71 +73,104 @@ export default function GalleryGrid({
     return () => observer.disconnect();
   }, []);
 
-  // Zaustavimo izmjene kada korisnik napusti tab.
+  // Pauza kada korisnik napusti tab
   useEffect(() => {
     const handleVisibility = () => {
       setPageVisible(!document.hidden);
     };
 
+    handleVisibility();
+
     document.addEventListener(
       "visibilitychange",
-      handleVisibility
+      handleVisibility,
     );
 
     return () => {
       document.removeEventListener(
         "visibilitychange",
-        handleVisibility
+        handleVisibility,
       );
     };
   }, []);
 
-  // Poštujemo postavku za smanjene animacije.
+  // Poštujemo reduced-motion postavku
   useEffect(() => {
     const motion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
+      "(prefers-reduced-motion: reduce)",
     );
 
-    const handleMotionChange = () => {
+    const handleChange = () => {
       setMotionAllowed(!motion.matches);
     };
 
-    motion.addEventListener("change", handleMotionChange);
+    handleChange();
+
+    motion.addEventListener("change", handleChange);
 
     return () => {
       motion.removeEventListener(
         "change",
-        handleMotionChange
+        handleChange,
       );
     };
   }, []);
 
-  // Svaki prozor mijenja fotografiju svojim tempom.
+  // Jedan timer pokreće cijeli domino val
   useEffect(() => {
-    if (
-      !isVisible ||
-      !pageVisible ||
-      document.hidden ||
-      !motionAllowed ||
-      window.matchMedia(
-        "(prefers-reduced-motion: reduce)"
-      ).matches
-    ) {
+    if (!isVisible || !pageVisible || !motionAllowed) {
       return;
     }
 
-    const timers = slots.map((slot, slotIndex) =>
-      window.setInterval(() => {
-        setSteps((previous) =>
-          previous.map((step, index) =>
-            index === slotIndex ? step + 1 : step
-          )
-        );
-      }, slot.interval)
+    const timeouts = new Set<number>();
+
+    const startWave = () => {
+      starts.forEach((_, slotIndex) => {
+        const timeout = window.setTimeout(() => {
+          timeouts.delete(timeout);
+
+          setFrames((previousFrames) =>
+            previousFrames.map((frame, index) => {
+              if (index !== slotIndex) {
+                return frame;
+              }
+
+              return {
+                previous: frame.current,
+                current:
+                  (frame.current + 1) %
+                  galleryPhotos.length,
+                revision: frame.revision + 1,
+              };
+            }),
+          );
+        }, slotIndex * DOMINO_DELAY);
+
+        timeouts.add(timeout);
+      });
+    };
+
+    // Prvi val
+    const firstWave = window.setTimeout(
+      startWave,
+      FIRST_WAVE_DELAY,
+    );
+
+    // Sljedeći valovi
+    const interval = window.setInterval(
+      startWave,
+      WAVE_INTERVAL,
     );
 
     return () => {
-      timers.forEach((timer) => window.clearInterval(timer));
+      window.clearTimeout(firstWave);
+      window.clearInterval(interval);
+
+      timeouts.forEach((timeout) => {
+        window.clearTimeout(timeout);
+      });
+
+      timeouts.clear();
     };
   }, [isVisible, pageVisible, motionAllowed]);
 
@@ -126,28 +179,72 @@ export default function GalleryGrid({
       ref={gridRef}
       className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4"
     >
-      {slots.map((slot, index) => {
-        const photoIndex =
-          (slot.start + steps[index]) % galleryPhotos.length;
+      {frames.map((frame, index) => {
+        const currentPhoto =
+          galleryPhotos[frame.current];
 
-        const photo = galleryPhotos[photoIndex];
+        const previousPhoto =
+          frame.previous === null
+            ? null
+            : galleryPhotos[frame.previous];
 
         return (
           <div
             key={index}
-            className="overflow-hidden rounded-xl"
+            className="relative aspect-video overflow-hidden rounded-xl"
           >
-            <div
-              key={photo.id}
-              className={styles[slot.direction]}
-            >
-              <GalleryCard
-                photo={photo}
-                alt={getAlt(photo)}
-                isSelected={selectedPhotoId === photo.id}
-                onSelect={onSelect}
+            {/* Nova fotografija */}
+            <GalleryCard
+              photo={currentPhoto}
+              alt={getAlt(currentPhoto)}
+              isSelected={
+                selectedPhotoId === currentPhoto.id
+              }
+              onSelect={onSelect}
+            />
+
+            {/* Stara fotografija glatko izlazi */}
+            {previousPhoto && (
+              <div
+                key={frame.revision}
+                aria-hidden="true"
+                className={styles.fadeOut}
+                onAnimationEnd={() => {
+                  setFrames((currentFrames) =>
+                    currentFrames.map((item, i) => {
+                      if (
+                        i !== index ||
+                        item.revision !== frame.revision
+                      ) {
+                        return item;
+                      }
+
+                      return {
+                        ...item,
+                        previous: null,
+                      };
+                    }),
+                  );
+                }}
+              >
+                <Image
+                  src={previousPhoto.src}
+                  alt=""
+                  fill
+                  sizes="(max-width: 639px) 50vw, 33vw"
+                  className="object-cover"
+                />
+              </div>
+            )}
+
+            {/* Amber border prati promjenu fotografije */}
+            {previousPhoto && (
+              <span
+                key={`border-${frame.revision}`}
+                aria-hidden="true"
+                className={styles.waveBorder}
               />
-            </div>
+            )}
           </div>
         );
       })}

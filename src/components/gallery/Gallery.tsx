@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from "react";
@@ -6,10 +5,7 @@ import Image from "next/image";
 import { useTranslations } from "next-intl";
 
 import GalleryGrid from "./GalleryGrid";
-import {
-  featuredPhoto,
-  type GalleryPhoto,
-} from "./gallery.data";
+import { featuredPhoto, type GalleryPhoto } from "./gallery.data";
 
 export default function Gallery() {
   const t = useTranslations("Gallery");
@@ -17,8 +13,7 @@ export default function Gallery() {
   const [selectedPhoto, setSelectedPhoto] =
     useState<GalleryPhoto>(featuredPhoto);
 
-  const getAlt = (photo: GalleryPhoto) =>
-    t(`alts.${photo.altKey}`);
+  const getAlt = (photo: GalleryPhoto) => t(`alts.${photo.altKey}`);
 
   return (
     <section
@@ -27,7 +22,6 @@ export default function Gallery() {
       className="bg-[#020714] px-4 py-20 text-white md:px-8 md:py-28"
     >
       <div className="mx-auto max-w-6xl">
-
         {/* Naslov sekcije */}
         <div className="mb-10 text-center">
           <p className="mb-3 text-xs font-bold uppercase tracking-[0.3em] text-amber-400">
@@ -45,8 +39,18 @@ export default function Gallery() {
         </div>
 
         {/* Velika odabrana fotografija */}
-        <div className="relative mb-6 h-[50svh] min-h-70 max-h-160 overflow-hidden rounded-2xl border border-amber-400/40 bg-slate-950 shadow-[0_0_30px_rgba(245,158,11,0.12)]">
 
+        <div
+          className="
+            relative mb-3 aspect-16/10
+            overflow-hidden rounded-2xl
+            border border-amber-400/40
+            bg-slate-950
+            shadow-[0_0_30px_rgba(245,158,11,0.12)]
+            md:mb-6 md:aspect-auto
+            md:h-[50svh] md:min-h-70 md:max-h-160
+          "
+        >
           <Image
             key={selectedPhoto.id}
             src={selectedPhoto.src}
@@ -57,7 +61,6 @@ export default function Gallery() {
           />
 
           <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-linear-to-t from-black/70 to-transparent" />
-
         </div>
 
         {/* Animirani grid */}
@@ -66,7 +69,6 @@ export default function Gallery() {
           onSelect={setSelectedPhoto}
           getAlt={getAlt}
         />
-
       </div>
     </section>
   );
