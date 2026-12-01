@@ -12,7 +12,6 @@ export const featuredPhoto: GalleryPhoto = {
   altKey: "featured",
 };
 
-// Originalne fotografije transporta
 // Dodatne fotografije koje se nasumično prikazuju u gridu
 const additionalPhotoIds = [
   "IMG-20261201-WA0002",
@@ -43,6 +42,7 @@ const additionalPhotoIds = [
   "IMG-20261201-WA0027",
 ];
 
+// Originalne fotografije transporta i dodatne slike
 export const galleryPhotos: GalleryPhoto[] = [
   {
     id: "5559",
