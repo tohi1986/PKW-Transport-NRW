@@ -54,7 +54,7 @@ export default function Contact() {
     >
       {/* Stvarna fotografija transporta iz galerije */}
       <Image
-        src="/images/gallery/5560.jpg"
+        src="/images/gallery/IMG-20261201-WA0024.jpg"
         alt=""
         fill
         sizes="100vw"
