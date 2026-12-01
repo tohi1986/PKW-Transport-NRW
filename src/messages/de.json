@@ -76,5 +76,33 @@
       "photo11": "Fahrzeugtransport – Aufnahme 11",
       "additional": "Fahrzeugtransport von PKW Transport NRW"
     }
+  },
+  "Contact": {
+    "eyebrow": "KONTAKT & ANFRAGE",
+    "heading": "Sie brauchen einen Fahrzeugtransport?",
+    "description": "Ob Pannenhilfe oder geplanter Fahrzeugtransport: Von Essen aus sind wir in Deutschland und der EU für Sie unterwegs. Rufen Sie uns an und besprechen Sie Ihr Anliegen direkt.",
+    "benefit1": "Fahrzeuge bis 3,5 t",
+    "benefit2": "Deutschland & EU",
+    "benefit3": "Pannenhilfe",
+    "callNow": "Jetzt anrufen",
+    "viewServices": "Leistungen ansehen",
+    "detailsHeading": "Direkter Kontakt",
+    "phoneLabel": "Telefon",
+    "locationLabel": "Standort",
+    "locationValue": "Essen, NRW",
+    "areaLabel": "Einsatzgebiet",
+    "areaValue": "Deutschland & EU",
+    "availabilityLabel": "Erreichbarkeit",
+    "availabilityValue": "24/7"
+  },
+  "Footer": {
+    "home": "Zur Startseite",
+    "tagline": "Abschleppdienst, Pannenhilfe und Fahrzeugtransport aus Essen.",
+    "navigationLabel": "Navigation im Footer",
+    "services": "Leistungen",
+    "gallery": "Galerie",
+    "contact": "Kontakt",
+    "copyright": "© {year} PKW Transport NRW. Alle Rechte vorbehalten.",
+    "location": "Essen, Nordrhein-Westfalen"
   }
 }
