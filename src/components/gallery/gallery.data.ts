@@ -13,6 +13,36 @@ export const featuredPhoto: GalleryPhoto = {
 };
 
 // Originalne fotografije transporta
+// Dodatne fotografije koje se nasumično prikazuju u gridu
+const additionalPhotoIds = [
+  "IMG-20261201-WA0002",
+  "IMG-20261201-WA0003",
+  "IMG-20261201-WA0004",
+  "IMG-20261201-WA0005",
+  "IMG-20261201-WA0006",
+  "IMG-20261201-WA0007",
+  "IMG-20261201-WA0008",
+  "IMG-20261201-WA0009",
+  "IMG-20261201-WA0010",
+  "IMG-20261201-WA0011",
+  "IMG-20261201-WA0012",
+  "IMG-20261201-WA0013",
+  "IMG-20261201-WA0014",
+  "IMG-20261201-WA0015",
+  "IMG-20261201-WA0016",
+  "IMG-20261201-WA0017",
+  "IMG-20261201-WA0018",
+  "IMG-20261201-WA0019",
+  "IMG-20261201-WA0020",
+  "IMG-20261201-WA0021",
+  "IMG-20261201-WA0022",
+  "IMG-20261201-WA0023",
+  "IMG-20261201-WA0024",
+  "IMG-20261201-WA0025",
+  "IMG-20261201-WA0026",
+  "IMG-20261201-WA0027",
+];
+
 export const galleryPhotos: GalleryPhoto[] = [
   {
     id: "5559",
@@ -69,4 +99,9 @@ export const galleryPhotos: GalleryPhoto[] = [
     src: "/images/gallery/5597.jpg",
     altKey: "photo11",
   },
+  ...additionalPhotoIds.map((id) => ({
+    id,
+    src: `/images/gallery/${id}.jpg`,
+    altKey: "additional",
+  })),
 ];
