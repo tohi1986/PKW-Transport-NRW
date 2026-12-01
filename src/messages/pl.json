@@ -56,5 +56,27 @@
       "highlight": "DOŚWIADCZENIE, KTÓREMU MOŻESZ ZAUFAĆ"
     }
   }
+},
+
+"Gallery": {
+  "eyebrow": "ZOBACZ NASZĄ PRACĘ",
+  "heading": "Nasza galeria",
+  "viewAll": "Zobacz całą galerię",
+  "alts": {
+    "featured": "Stylizowane zdjęcie transportu pojazdu nocą",
+    "photo1": "Transport SUV-a na przyczepie",
+    "photo2": "Transport czerwonego samochodu",
+    "photo3": "Transport samochodu nocą",
+    "photo4": "Transport pojazdu po zmroku",
+    "photo5": "Transport białego pojazdu",
+    "photo6": "Transport czarnego Audi",
+    "photo7": "Samochód zabezpieczony na przyczepie",
+    "photo8": "Transport pojazdu użytkowego",
+    "photo9": "Transport pojazdu – zdjęcie 9",
+    "photo10": "Transport pojazdu – zdjęcie 10",
+    "photo11": "Transport pojazdu – zdjęcie 11",
+    "additional": "Transport pojazdu przez PKW Transport NRW"
+  }
 }
+
 }

@@ -56,5 +56,27 @@
       "highlight": "GÜVENEBİLECEĞİNİZ DENEYİM"
     }
   }
+},
+
+"Gallery": {
+  "eyebrow": "ÇALIŞMALARIMIZDAN KARELER",
+  "heading": "Galerimiz",
+  "viewAll": "Tüm Galeriyi Gör",
+  "alts": {
+    "featured": "Gece araç taşımacılığının stilize edilmiş görüntüsü",
+    "photo1": "Römork üzerinde taşınan SUV",
+    "photo2": "Kırmızı bir aracın taşınması",
+    "photo3": "Gece araç taşımacılığı",
+    "photo4": "Karanlıkta araç taşımacılığı",
+    "photo5": "Beyaz bir aracın taşınması",
+    "photo6": "Siyah Audi'nin taşınması",
+    "photo7": "Taşıma römorkuna sabitlenmiş araç",
+    "photo8": "Ticari araç taşımacılığı",
+    "photo9": "Araç taşımacılığı – fotoğraf 9",
+    "photo10": "Araç taşımacılığı – fotoğraf 10",
+    "photo11": "Araç taşımacılığı – fotoğraf 11",
+    "additional": "PKW Transport NRW ile araç taşımacılığı"
+  }
 }
+
 }

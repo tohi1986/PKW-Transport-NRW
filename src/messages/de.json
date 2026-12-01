@@ -31,30 +31,50 @@
     "mapHint": "NUTZEN SIE UNSERE LIVE-KARTE, UM ZU SEHEN, WIE SCHNELL WIR BEI IHNEN SIND."
   },
 
-"Services": {
-  "eyebrow": "UNSERE LEISTUNGEN",
-  "heading": "Unsere Leistungen",
-  "cards": {
-    "germanyEu": {
-      "title": "Transport in Deutschland & der EU",
-      "description": "Von Essen aus transportieren wir Fahrzeuge vor Ort, deutschlandweit und in der gesamten EU.",
-      "highlight": "VON ESSEN DURCH EUROPA"
-    },
-    "mechanic": {
-      "title": "Mechaniker im Notdienst",
-      "description": "Technische Hilfe, wenn Sie unterwegs Unterstützung für Ihr Fahrzeug benötigen.",
-      "highlight": "HILFE, WENN SIE SIE BRAUCHEN"
-    },
-    "transport": {
-      "title": "Fahrzeugtransport",
-      "description": "Zuverlässiger Transport von Fahrzeugen bis 3,5 Tonnen mit einem geeigneten Anhänger.",
-      "highlight": "BIS 3,5 TONNEN"
-    },
-    "experience": {
-      "title": "Erfahrung & Vielseitigkeit",
-      "description": "Langjährige Erfahrung beim sorgfältigen Transport verschiedenster Fahrzeugarten.",
-      "highlight": "ERFAHRUNG, AUF DIE SIE ZÄHLEN KÖNNEN"
+  "Services": {
+    "eyebrow": "UNSERE LEISTUNGEN",
+    "heading": "Unsere Leistungen",
+    "cards": {
+      "germanyEu": {
+        "title": "Transport in Deutschland & der EU",
+        "description": "Von Essen aus transportieren wir Fahrzeuge vor Ort, deutschlandweit und in der gesamten EU.",
+        "highlight": "VON ESSEN DURCH EUROPA"
+      },
+      "mechanic": {
+        "title": "Mechaniker im Notdienst",
+        "description": "Technische Hilfe, wenn Sie unterwegs Unterstützung für Ihr Fahrzeug benötigen.",
+        "highlight": "HILFE, WENN SIE SIE BRAUCHEN"
+      },
+      "transport": {
+        "title": "Fahrzeugtransport",
+        "description": "Zuverlässiger Transport von Fahrzeugen bis 3,5 Tonnen mit einem geeigneten Anhänger.",
+        "highlight": "BIS 3,5 TONNEN"
+      },
+      "experience": {
+        "title": "Erfahrung & Vielseitigkeit",
+        "description": "Langjährige Erfahrung beim sorgfältigen Transport verschiedenster Fahrzeugarten.",
+        "highlight": "ERFAHRUNG, AUF DIE SIE ZÄHLEN KÖNNEN"
+      }
+    }
+  },
+  "Gallery": {
+    "eyebrow": "EINBLICKE IN UNSERE ARBEIT",
+    "heading": "Unsere Galerie",
+    "viewAll": "Alle Fotos ansehen",
+    "alts": {
+      "featured": "Stilisierte Darstellung eines Fahrzeugtransports bei Nacht",
+      "photo1": "Transport eines SUV auf einem Anhänger",
+      "photo2": "Transport eines roten Fahrzeugs",
+      "photo3": "Fahrzeugtransport bei Nacht",
+      "photo4": "Fahrzeugtransport bei Dunkelheit",
+      "photo5": "Transport eines weißen Fahrzeugs",
+      "photo6": "Transport eines schwarzen Audi",
+      "photo7": "Fahrzeug auf einem Transportanhänger",
+      "photo8": "Transport eines Nutzfahrzeugs",
+      "photo9": "Fahrzeugtransport – Aufnahme 9",
+      "photo10": "Fahrzeugtransport – Aufnahme 10",
+      "photo11": "Fahrzeugtransport – Aufnahme 11",
+      "additional": "Fahrzeugtransport von PKW Transport NRW"
     }
   }
-}
 }

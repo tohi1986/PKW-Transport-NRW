@@ -56,5 +56,27 @@
       "highlight": "EXPERIENCE YOU CAN TRUST"
     }
   }
+},
+
+"Gallery": {
+  "eyebrow": "A LOOK AT OUR WORK",
+  "heading": "Our Gallery",
+  "viewAll": "See Full Gallery",
+  "alts": {
+    "featured": "Stylized image of a vehicle transport at night",
+    "photo1": "SUV being transported on a trailer",
+    "photo2": "Transport of a red vehicle",
+    "photo3": "Vehicle transport at night",
+    "photo4": "Vehicle transport after dark",
+    "photo5": "Transport of a white vehicle",
+    "photo6": "Black Audi being transported",
+    "photo7": "Vehicle secured on a transport trailer",
+    "photo8": "Transport of a commercial vehicle",
+    "photo9": "Vehicle transport – photo 9",
+    "photo10": "Vehicle transport – photo 10",
+    "photo11": "Vehicle transport – photo 11",
+    "additional": "Vehicle transport by PKW Transport NRW"
+  }
 }
+
 }
