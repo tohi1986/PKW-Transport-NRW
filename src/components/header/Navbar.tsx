@@ -9,7 +9,7 @@ export default function Navbar() {
   const locale = useLocale();
 
   const navItems = [
-    { label: t("services"), href: "#leistungen" },
+    { label: t("services"), href: "#services" },
     { label: t("assistant"), href: "#assistent" },
   ];
 
