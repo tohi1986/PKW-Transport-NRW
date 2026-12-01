@@ -1,6 +1,7 @@
 
 import ServiceMap from "@/components/map/ServiceMap";
 import Hero from "@/components/hero/Hero";
+import Stats from "@/components/stats/Stats";
 import Services from "@/components/services/Services";
 import Gallery from "@/components/gallery/Gallery";
 import Contact from "@/components/contact/Contact";
@@ -13,6 +14,7 @@ export default function Home() {
       </section>
 
       <Hero />
+      <Stats />
 
       <Services />
       <Gallery />

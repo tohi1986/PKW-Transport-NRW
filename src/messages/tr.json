@@ -31,6 +31,13 @@
     "mapHint": "SİZE NE KADAR HIZLI ULAŞABİLECEĞİMİZİ GÖRMEK İÇİN CANLI HARİTAMIZI KULLANIN."
   },
 
+  "Stats": {
+    "label": "Rakamlarla PKW Transport NRW",
+    "experience": "Yıllık deneyim",
+    "availability": "Ulaşılabilirlik",
+    "interventions": "Başarılı müdahale"
+  },
+
 "Services": {
   "eyebrow": "SUNDUĞUMUZ HİZMETLER",
   "heading": "Hizmetlerimiz",

@@ -31,6 +31,13 @@
     "mapHint": "NUTZEN SIE UNSERE LIVE-KARTE, UM ZU SEHEN, WIE SCHNELL WIR BEI IHNEN SIND."
   },
 
+  "Stats": {
+    "label": "PKW Transport NRW in Zahlen",
+    "experience": "Jahre Erfahrung",
+    "availability": "Erreichbarkeit",
+    "interventions": "Erfolgreiche Einsätze"
+  },
+
   "Services": {
     "eyebrow": "UNSERE LEISTUNGEN",
     "heading": "Unsere Leistungen",

@@ -31,6 +31,13 @@
     "mapHint": "USE OUR LIVE MAP TO SEE HOW QUICKLY WE CAN GET TO YOU."
   },
 
+  "Stats": {
+    "label": "PKW Transport NRW in numbers",
+    "experience": "Years of experience",
+    "availability": "Availability",
+    "interventions": "Successful jobs"
+  },
+
 "Services": {
   "eyebrow": "WHAT WE OFFER",
   "heading": "Our Services",

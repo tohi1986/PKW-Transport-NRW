@@ -31,6 +31,13 @@
     "mapHint": "SKORZYSTAJ Z NASZEJ MAPY NA ŻYWO, ABY SPRAWDZIĆ, JAK SZYBKO DO CIEBIE DOTRZEMY."
   },
 
+  "Stats": {
+    "label": "PKW Transport NRW w liczbach",
+    "experience": "Lat doświadczenia",
+    "availability": "Dostępność",
+    "interventions": "Udane interwencje"
+  },
+
 "Services": {
   "eyebrow": "NASZA OFERTA",
   "heading": "Nasze usługi",

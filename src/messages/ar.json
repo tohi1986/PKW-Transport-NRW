@@ -31,6 +31,13 @@
     "mapHint": "استخدم خريطتنا المباشرة لمعرفة مدى سرعة وصولنا إليك."
   },
 
+  "Stats": {
+    "label": "شركة PKW Transport NRW بالأرقام",
+    "experience": "سنوات من الخبرة",
+    "availability": "متاحون دائمًا",
+    "interventions": "عمليات ناجحة"
+  },
+
 "Services": {
   "eyebrow": "ما نقدمه",
   "heading": "خدماتنا",
