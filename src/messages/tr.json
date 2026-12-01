@@ -77,6 +77,33 @@
     "photo11": "Araç taşımacılığı – fotoğraf 11",
     "additional": "PKW Transport NRW ile araç taşımacılığı"
   }
-}
-
+},
+  "Contact": {
+    "eyebrow": "İLETİŞİM VE TALEPLER",
+    "heading": "Araç taşıma hizmetine mi ihtiyacınız var?",
+    "description": "Yol yardımı veya planlı araç taşıma için Essen merkezli olarak Almanya ve AB genelinde hizmet veriyoruz. İhtiyaçlarınızı görüşmek için bizi arayın.",
+    "benefit1": "3,5 tona kadar araçlar",
+    "benefit2": "Almanya ve AB",
+    "benefit3": "Yol yardımı",
+    "callNow": "Hemen ara",
+    "viewServices": "Hizmetleri incele",
+    "detailsHeading": "Doğrudan iletişim",
+    "phoneLabel": "Telefon",
+    "locationLabel": "Merkez",
+    "locationValue": "Essen, NRW",
+    "areaLabel": "Hizmet bölgesi",
+    "areaValue": "Almanya ve AB",
+    "availabilityLabel": "Ulaşılabilirlik",
+    "availabilityValue": "7/24"
+  },
+  "Footer": {
+    "home": "Ana sayfaya dön",
+    "tagline": "Essen merkezli çekici, yol yardımı ve araç taşıma hizmeti.",
+    "navigationLabel": "Alt bilgi menüsü",
+    "services": "Hizmetler",
+    "gallery": "Galeri",
+    "contact": "İletişim",
+    "copyright": "© {year} PKW Transport NRW. Tüm hakları saklıdır.",
+    "location": "Essen, Kuzey Ren-Vestfalya"
+  }
 }
