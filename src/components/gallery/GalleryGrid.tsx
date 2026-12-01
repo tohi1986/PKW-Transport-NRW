@@ -129,21 +129,42 @@ export default function GalleryGrid({
         const timeout = window.setTimeout(() => {
           timeouts.delete(timeout);
 
-          setFrames((previousFrames) =>
-            previousFrames.map((frame, index) => {
+          // Nasumičan odabir bez ponavljanja već vidljivih slika.
+          // Math.random je izvan React state updatera.
+          const random = Math.random();
+
+          setFrames((previousFrames) => {
+            const occupied = new Set(
+              previousFrames.flatMap((frame) =>
+                frame.previous === null
+                  ? [frame.current]
+                  : [frame.current, frame.previous],
+              ),
+            );
+
+            const available = galleryPhotos
+              .map((_, photoIndex) => photoIndex)
+              .filter((photoIndex) => !occupied.has(photoIndex));
+
+            if (available.length === 0) {
+              return previousFrames;
+            }
+
+            const nextPhoto =
+              available[Math.floor(random * available.length)];
+
+            return previousFrames.map((frame, index) => {
               if (index !== slotIndex) {
                 return frame;
               }
 
               return {
                 previous: frame.current,
-                current:
-                  (frame.current + 1) %
-                  galleryPhotos.length,
+                current: nextPhoto,
                 revision: frame.revision + 1,
               };
-            }),
-          );
+            });
+          });
         }, slotIndex * DOMINO_DELAY);
 
         timeouts.add(timeout);
