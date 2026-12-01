@@ -40,6 +40,8 @@ const additionalPhotoIds = [
   "IMG-20261201-WA0025",
   "IMG-20261201-WA0026",
   "IMG-20261201-WA0027",
+  "IMG-20261201-WA0028",
+  "IMG-20261201-WA0029",
 ];
 
 // Originalne fotografije transporta i dodatne slike
