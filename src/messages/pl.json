@@ -77,6 +77,33 @@
     "photo11": "Transport pojazdu – zdjęcie 11",
     "additional": "Transport pojazdu przez PKW Transport NRW"
   }
-}
-
+},
+  "Contact": {
+    "eyebrow": "KONTAKT I ZAPYTANIA",
+    "heading": "Potrzebujesz transportu pojazdu?",
+    "description": "Potrzebujesz pomocy drogowej lub planujesz transport auta? Działamy z Essen na terenie Niemiec i Unii Europejskiej. Zadzwoń, aby omówić szczegóły.",
+    "benefit1": "Pojazdy do 3,5 t",
+    "benefit2": "Niemcy i UE",
+    "benefit3": "Pomoc drogowa",
+    "callNow": "Zadzwoń teraz",
+    "viewServices": "Zobacz usługi",
+    "detailsHeading": "Kontakt bezpośredni",
+    "phoneLabel": "Telefon",
+    "locationLabel": "Siedziba",
+    "locationValue": "Essen, NRW",
+    "areaLabel": "Obszar działania",
+    "areaValue": "Niemcy i UE",
+    "availabilityLabel": "Dostępność",
+    "availabilityValue": "24/7"
+  },
+  "Footer": {
+    "home": "Strona główna",
+    "tagline": "Pomoc drogowa i transport pojazdów z Essen.",
+    "navigationLabel": "Nawigacja stopki",
+    "services": "Usługi",
+    "gallery": "Galeria",
+    "contact": "Kontakt",
+    "copyright": "© {year} PKW Transport NRW. Wszelkie prawa zastrzeżone.",
+    "location": "Essen, Nadrenia Północna-Westfalia"
+  }
 }
