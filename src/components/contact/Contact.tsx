@@ -73,7 +73,7 @@ export default function Contact() {
 
           <ul className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3">
             {benefits.map(({ icon: Icon, label }) => (
-              <li key={label} className="flex items-center gap-2 text-sm font-bold text-cyan-400 2xl:text-base">
+              <li key={label} className="flex items-center gap-2 text-sm font-bold text-white 2xl:text-base">
                 <Icon size={22} className="shrink-0 text-amber-400" aria-hidden="true" />
                 <span>{label}</span>
               </li>
