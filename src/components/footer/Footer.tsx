@@ -66,7 +66,7 @@ export default function Footer() {
                 href={href}
                 aria-label={label}
                 title={label}
-                className="flex size-12 items-center justify-center rounded-lg border border-amber-400/80 text-amber-400 transition-colors hover:bg-amber-400 hover:text-slate-950 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-400"
+                className="flex size-12 items-center justify-center rounded-lg border border-amber-400/80 text-cyan-400 transition-colors hover:bg-amber-400 hover:text-slate-950 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-400"
               >
                 <Icon size={24} aria-hidden="true" />
               </a>
@@ -76,7 +76,7 @@ export default function Footer() {
 
         <div className="mt-7 flex flex-col items-center gap-2 border-t border-white/10 pt-5 text-center text-xs text-slate-400 sm:flex-row sm:justify-between sm:pr-20 sm:text-start">
           <p>{t("copyright", { year: new Date().getFullYear() })}</p>
-          <p>{t("location")}</p>
+          <p className="font-bold text-cyan-400">{t("location")}</p>
         </div>
       </div>
     </footer>

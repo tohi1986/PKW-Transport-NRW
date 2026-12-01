@@ -53,7 +53,7 @@ export default function Contact() {
       <div className="mx-auto grid max-w-[1920px] gap-8 px-5 py-16 sm:px-8 md:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] md:items-center md:gap-10 md:py-20 xl:min-h-[clamp(30rem,35.6vw,47rem)] xl:grid-cols-[minmax(0,44fr)_minmax(0,28fr)_minmax(0,28fr)] xl:gap-x-[1.25vw] xl:px-[4vw] xl:py-[clamp(3rem,4vw,5rem)]">
         {/* CTA tekst */}
         <div className="relative z-10 min-w-0 md:col-span-2 xl:col-span-1">
-          <div className="mb-6 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.18em] text-amber-400 sm:text-sm">
+          <div className="mb-6 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.18em] text-cyan-400 sm:text-sm">
             <span className="h-px w-8 shrink-0 bg-amber-400 sm:w-12" aria-hidden="true" />
             <span>{t("eyebrow")}</span>
             <span className="h-px w-8 shrink-0 bg-amber-400 sm:w-12" aria-hidden="true" />
@@ -73,7 +73,7 @@ export default function Contact() {
 
           <ul className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3">
             {benefits.map(({ icon: Icon, label }) => (
-              <li key={label} className="flex items-center gap-2 text-sm font-bold text-slate-100 2xl:text-base">
+              <li key={label} className="flex items-center gap-2 text-sm font-bold text-cyan-400 2xl:text-base">
                 <Icon size={22} className="shrink-0 text-amber-400" aria-hidden="true" />
                 <span>{label}</span>
               </li>
@@ -91,9 +91,9 @@ export default function Contact() {
 
             <a
               href={contact.smsHref}
-              className="inline-flex min-h-14 flex-1 items-center justify-center gap-3 rounded-xl border border-amber-400 bg-slate-950/60 px-5 py-4 text-center text-base font-bold text-white transition-colors hover:bg-amber-400/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-400 2xl:text-lg"
+              className="inline-flex min-h-14 flex-1 items-center justify-center gap-3 rounded-xl border border-amber-400 bg-slate-950/60 px-5 py-4 text-center text-base font-bold text-cyan-400 transition-colors hover:bg-amber-400/10 hover:text-cyan-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-400 2xl:text-lg"
             >
-              <MessageSquare size={23} className="shrink-0 text-amber-400" aria-hidden="true" />
+              <MessageSquare size={23} className="shrink-0" aria-hidden="true" />
               {t("sendRequest")}
             </a>
           </div>
@@ -140,7 +140,7 @@ export default function Contact() {
                       <a
                         href={href}
                         dir="ltr"
-                        className="inline-block hover:text-amber-300 focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400"
+                        className="inline-block text-cyan-400 hover:text-cyan-300 focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400"
                       >
                         {value}
                       </a>
