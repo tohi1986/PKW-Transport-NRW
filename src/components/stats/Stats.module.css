@@ -9,12 +9,20 @@
   }
 }
 
+.pending {
+  opacity: 0;
+  transform: translateY(14px);
+}
+
 .reveal {
   animation: reveal 700ms ease-out both;
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .pending,
   .reveal {
+    opacity: 1;
+    transform: none;
     animation: none;
   }
 }

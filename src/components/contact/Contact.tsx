@@ -67,7 +67,7 @@ export default function Contact() {
             <span className="block">{t("heading")}</span>
           </h2>
 
-          <p className="mt-5 max-w-3xl text-base leading-relaxed text-slate-200 sm:text-lg xl:text-[clamp(1rem,1.25vw,1.35rem)]">
+          <p className="mt-5 max-w-3xl text-base leading-relaxed text-amber-400 sm:text-lg xl:text-[clamp(1rem,1.25vw,1.35rem)]">
             {t("description")}
           </p>
 
