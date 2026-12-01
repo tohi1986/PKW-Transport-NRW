@@ -21,7 +21,7 @@ export default function Services() {
         <div
           data-reveal
           data-visible="false"
-          className="translate-y-10 opacity-0 blur-sm transition-all duration-1000 delay-100 ease-out data-[visible=true]:translate-y-0 data-[visible=true]:opacity-100 data-[visible=true]:blur-none motion-reduce:translate-y-0 motion-reduce:opacity-100 motion-reduce:blur-none"
+          className="translate-y-10 opacity-0 blur-sm transition-all duration-1000 delay-700 ease-out data-[visible=true]:translate-y-0 data-[visible=true]:opacity-100 data-[visible=true]:blur-none motion-reduce:translate-y-0 motion-reduce:opacity-100 motion-reduce:blur-none"
         >
           <p className="mb-4 text-xs font-bold tracking-[0.3em] text-amber-400 md:text-sm">
             {t("eyebrow")}
