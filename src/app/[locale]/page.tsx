@@ -3,6 +3,8 @@ import ServiceMap from "@/components/map/ServiceMap";
 import Hero from "@/components/hero/Hero";
 import Services from "@/components/services/Services";
 import Gallery from "@/components/gallery/Gallery";
+import Contact from "@/components/contact/Contact";
+import Footer from "@/components/footer/Footer";
 
 export default function Home() {
   return (
@@ -15,6 +17,8 @@ export default function Home() {
 
       <Services />
       <Gallery />
+      <Contact />
+      <Footer />
     </div>
   );
 }
