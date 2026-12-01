@@ -4,6 +4,7 @@ import "../globals.css";
 import Navbar from "@/components/header/Navbar";
 import CallButton from "@/components/header/CallButton";
 import AnimationController from "@/components/header/AnimationController";
+import Footer from "@/components/footer/Footer";
 import { getTranslations } from "next-intl/server";
 import localFont from "next/font/local";
 
@@ -133,6 +134,7 @@ export default async function RootLayout({ children, params }: LayoutProps) {
               <CallButton />
             </div>
           </AnimationController>
+          <Footer />
         </NextIntlClientProvider>
       </body>
     </html>
