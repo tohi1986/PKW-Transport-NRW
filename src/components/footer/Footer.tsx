@@ -34,10 +34,10 @@ export default function Footer() {
             className="inline-flex shrink-0 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-400"
           >
             <Image
-              src="/images/Logo01.png"
+              src="/images/logo.webp"
               alt="PKW Transport NRW"
-              width={2172}
-              height={724}
+              width={1086}
+              height={362}
               sizes="(max-width: 1279px) 240px, 272px"
               className="h-auto w-60 max-w-full xl:w-68"
             />

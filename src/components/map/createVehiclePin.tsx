@@ -18,9 +18,9 @@ export function createVehiclePin(isMobile: boolean): HTMLDivElement {
   pinHead.className = "relative z-10 flex items-center justify-center rounded-full bg-slate-950 border-[1.5px] border-amber-500 shadow-[0_2px_8px_rgba(245,158,11,0.4)]";
 
   const vehicleImage = document.createElement("img");
-  vehicleImage.src = "/images/vehicle-marker.png";
+  vehicleImage.src = "/images/vehicle-marker.webp";
   vehicleImage.alt = "PKW Transport NRW vozilo";
-  vehicleImage.style.width = isMobile ? "22px" : "28px";
+  vehicleImage.style.width = isMobile ? "28px" : "34px";
   vehicleImage.style.height = "auto";
   vehicleImage.style.objectFit = "contain";
   
