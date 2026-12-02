@@ -2,6 +2,7 @@
 "use client";
 
 import { useState } from "react";
+import { contact } from "@/config/contact";
 
 
 export default function CallButton() {
@@ -12,7 +13,7 @@ export default function CallButton() {
     <div className="fixed bottom-6 right-6 z-50 pointer-events-auto">
       
 <a
-  href="tel:+491772215875"
+  href={contact.phoneHref}
   aria-label="Anrufen"
   data-call-initiated={callStarted ? "true" : undefined}
   onClick={() => setCallStarted(true)}

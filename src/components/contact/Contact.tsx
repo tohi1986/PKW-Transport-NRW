@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { MessageSquare, Phone } from "lucide-react";
-import { contact } from "./contact.data";
+import { contact } from "@/config/contact";
 
 export default function Contact() {
   const t = useTranslations("Contact");
