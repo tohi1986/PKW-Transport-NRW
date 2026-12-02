@@ -1,4 +1,3 @@
-
 import ServiceMap from "@/components/map/ServiceMap";
 import Hero from "@/components/hero/Hero";
 import Stats from "@/components/stats/Stats";
@@ -12,10 +11,8 @@ export default function Home() {
       <section id="assistent" className="h-[60svh] w-full md:h-[55svh]">
         <ServiceMap />
       </section>
-
       <Hero />
       <Stats />
-
       <Services />
       <Gallery />
       <Contact />
