@@ -1,4 +1,3 @@
-
 import {
   AttributionControl,
   type Map,
@@ -12,7 +11,6 @@ export function setupMapAttribution(
     "top-left"
   );
 
-  // Zatvori compact atribuciju pri učitavanju
   function closeAttribution() {
     const attribution = map
       .getContainer()
@@ -31,7 +29,6 @@ export function setupMapAttribution(
 
   map.once("load", closeAttribution);
 
-  // Pronađi naš header
   const header = document.getElementById("map-header");
 
   const infoCorner = map
@@ -63,7 +60,7 @@ export function setupMapAttribution(
 
   positionMapInfo();
 
-  // Prati promjene visine Navbara
+  // Keep attribution below the fixed header when its height changes.
   const headerObserver = new ResizeObserver(
     positionMapInfo
   );
@@ -77,7 +74,6 @@ export function setupMapAttribution(
     positionMapInfo
   );
 
-  // Cleanup
   return () => {
     map.off("load", closeAttribution);
 

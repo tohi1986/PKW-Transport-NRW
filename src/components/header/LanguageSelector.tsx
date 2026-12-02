@@ -62,8 +62,7 @@ export default function LanguageSelector() {
   const [isOpen, setIsOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
 
-  // Ako je korisnik ručno promijenio jezik,
-  // zadrži zastavice mirnima tijekom promjene rute.
+  // Preserve the selected flag across a manual locale change.
   useEffect(() => {
     if (sessionStorage.getItem("skipFlagAnimation") !== "true") {
       return;
@@ -110,7 +109,7 @@ export default function LanguageSelector() {
 
     if (nextLocale === locale) return;
 
-    // Zaustavi slot-machine animaciju zastavica.
+    // Persist this preference across the locale navigation.
     sessionStorage.setItem("skipFlagAnimation", "true");
 
     document.documentElement.setAttribute("data-skip-flag-animation", "true");
@@ -143,7 +142,6 @@ export default function LanguageSelector() {
         "
       >
         <div className="relative h-full w-full overflow-hidden">
-          {/* Zastava trenutno odabranog jezika */}
           <div
             aria-hidden="true"
             className="
@@ -161,7 +159,6 @@ export default function LanguageSelector() {
             />
           </div>
 
-          {/* Postojeća slot-machine animacija */}
           <div
             aria-hidden="true"
             className="
@@ -193,7 +190,6 @@ export default function LanguageSelector() {
         </div>
       </button>
 
-      {/* Izbornik jezika */}
       {isOpen && (
         <div
           id="language-options"

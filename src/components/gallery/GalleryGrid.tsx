@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useRef, useState } from "react";
@@ -24,16 +23,14 @@ type Frame = {
   revision: number;
 };
 
-// Početne fotografije za šest prozora
+// Seed the six slots with different photos.
 const starts = [0, 2, 4, 6, 8, 10];
 
-// Brzina domino vala
 const DOMINO_DELAY = 200;
 
-// Pauza između početaka valova
+// Time between the start of consecutive waves.
 const WAVE_INTERVAL = 10000;
 
-// Prvi val nakon ulaska galerije u ekran
 const FIRST_WAVE_DELAY = 1500;
 
 export default function GalleryGrid({
@@ -55,7 +52,6 @@ export default function GalleryGrid({
     })),
   );
 
-  // Pratimo je li galerija vidljiva na ekranu
   useEffect(() => {
     const element = gridRef.current;
 
@@ -73,7 +69,6 @@ export default function GalleryGrid({
     return () => observer.disconnect();
   }, []);
 
-  // Pauza kada korisnik napusti tab
   useEffect(() => {
     const handleVisibility = () => {
       setPageVisible(!document.hidden);
@@ -94,7 +89,6 @@ export default function GalleryGrid({
     };
   }, []);
 
-  // Poštujemo reduced-motion postavku
   useEffect(() => {
     const motion = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
@@ -116,7 +110,6 @@ export default function GalleryGrid({
     };
   }, []);
 
-  // Jedan timer pokreće cijeli domino val
   useEffect(() => {
     if (!isVisible || !pageVisible || !motionAllowed) {
       return;
@@ -129,8 +122,8 @@ export default function GalleryGrid({
         const timeout = window.setTimeout(() => {
           timeouts.delete(timeout);
 
-          // Nasumičan odabir bez ponavljanja već vidljivih slika.
-          // Math.random je izvan React state updatera.
+          // Choose a photo that is not already visible or fading out.
+          // Keep random sampling outside the React state updater so it remains pure.
           const random = Math.random();
 
           setFrames((previousFrames) => {
@@ -171,13 +164,11 @@ export default function GalleryGrid({
       });
     };
 
-    // Prvi val
     const firstWave = window.setTimeout(
       startWave,
       FIRST_WAVE_DELAY,
     );
 
-    // Sljedeći valovi
     const interval = window.setInterval(
       startWave,
       WAVE_INTERVAL,
@@ -214,7 +205,6 @@ export default function GalleryGrid({
             key={index}
             className="relative aspect-video overflow-hidden rounded-xl"
           >
-            {/* Nova fotografija */}
             <GalleryCard
               photo={currentPhoto}
               alt={getAlt(currentPhoto)}
@@ -224,7 +214,6 @@ export default function GalleryGrid({
               onSelect={onSelect}
             />
 
-            {/* Stara fotografija glatko izlazi */}
             {previousPhoto && (
               <div
                 key={frame.revision}
@@ -258,7 +247,6 @@ export default function GalleryGrid({
               </div>
             )}
 
-            {/* Amber border prati promjenu fotografije */}
             {previousPhoto && (
               <span
                 key={`border-${frame.revision}`}

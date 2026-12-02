@@ -9,6 +9,7 @@ import {
 } from "react";
 
 import { useLocale, useTranslations } from "next-intl";
+import { ESSEN_LOCATION } from "@/config/map";
 
 import { Map, Marker, setWorkerUrl } from "maplibre-gl";
 
@@ -19,60 +20,9 @@ import { createUserPin } from "./createUserPin";
 import { setupMapLongPress } from "./mapLongPress";
 import { setupMapAttribution } from "./mapAttribution";
 import LocationPanel from "./LocationPanel";
+import { readMapState, saveMapState } from "./mapState";
 
 setWorkerUrl("/maplibre/maplibre-gl-worker.mjs");
-
-const MAP_STORAGE_KEY = "pkw-service-map-state";
-
-type SavedMapState = {
-  center: [number, number];
-  zoom: number;
-  userPin: [number, number] | null;
-};
-
-function readMapState(): SavedMapState | null {
-  try {
-    const stored = sessionStorage.getItem(MAP_STORAGE_KEY);
-
-    if (!stored) return null;
-
-    const state: SavedMapState = JSON.parse(stored);
-
-    if (
-      !Array.isArray(state.center) ||
-      state.center.length !== 2 ||
-      !state.center.every(Number.isFinite) ||
-      !Number.isFinite(state.zoom) ||
-      (state.userPin !== null &&
-        (!Array.isArray(state.userPin) ||
-          state.userPin.length !== 2 ||
-          !state.userPin.every(Number.isFinite)))
-    ) {
-      return null;
-    }
-
-    return state;
-  } catch {
-    return null;
-  }
-}
-
-function saveMapState(map: Map, userMarker: Marker | null) {
-  const center = map.getCenter();
-  const pin = userMarker?.getLngLat();
-
-  const state: SavedMapState = {
-    center: [center.lng, center.lat],
-    zoom: map.getZoom(),
-    userPin: pin ? [pin.lng, pin.lat] : null,
-  };
-
-  try {
-    sessionStorage.setItem(MAP_STORAGE_KEY, JSON.stringify(state));
-  } catch {
-    // Ako browser blokira storage, karta i dalje radi.
-  }
-}
 
 export default function ServiceMap() {
   const t = useTranslations("Map");
@@ -89,29 +39,21 @@ export default function ServiceMap() {
   const [addressError, setAddressError] = useState("");
   const [gpsError, setGpsError] = useState(false);
 
-  // ----------------------------------------
-  // KORISNIKOV PIN
-  // ----------------------------------------
-
   const placeUserMarker = useCallback((lng: number, lat: number) => {
     const map = mapRef.current;
 
     if (!map) return;
 
-    // Ukloni prethodni korisnikov pin
     userMarkerRef.current?.remove();
 
-    // Postavi amber pin s cijan sredinom
     userMarkerRef.current = new Marker({
       element: createUserPin(),
       anchor: "bottom",
     })
       .setLngLat([lng, lat])
       .addTo(map);
-    // Zapamti korisnikov pin
     saveMapState(map, userMarkerRef.current);
 
-    // Centriraj kartu na odabranu lokaciju
     map.flyTo({
       center: [lng, lat],
       zoom: 14,
@@ -123,10 +65,6 @@ export default function ServiceMap() {
     setAddressOpen(false);
   }, []);
 
-  // ----------------------------------------
-  // INICIJALIZACIJA KARTE
-  // ----------------------------------------
-
   useEffect(() => {
     if (!mapContainer.current) return;
 
@@ -134,17 +72,17 @@ export default function ServiceMap() {
 
     const map = new Map({
       container: mapContainer.current,
-      center: savedState?.center ?? [7.0116, 51.4556],
+      center: savedState?.center ?? ESSEN_LOCATION,
       zoom: savedState?.zoom ?? 13,
       minZoom: 8,
       maxZoom: 18,
-      style: "/stamen.json",
+      style: "/map-style.json",
       attributionControl: false,
     });
 
     mapRef.current = map;
 
-    // Vrati korisnikov pin nakon promjene jezika
+    // Restore the selected location after navigation or a reload.
     if (savedState?.userPin) {
       userMarkerRef.current = new Marker({
         element: createUserPin(),
@@ -154,19 +92,13 @@ export default function ServiceMap() {
         .addTo(map);
     }
 
-    // Zapamti centar i zoom nakon pomicanja karte
     function handleMapMoveEnd() {
       saveMapState(map, userMarkerRef.current);
     }
 
     map.on("moveend", handleMapMoveEnd);
 
-    // MapLibre atribucija ispod Navbara
     const cleanupAttribution = setupMapAttribution(map);
-
-    // ----------------------------------------
-    // POSTOJEĆI PIN ŠLEP-VOZILA
-    // ----------------------------------------
 
     const isMobile = window.innerWidth < 640;
     const pinElement = createVehiclePin(isMobile);
@@ -176,15 +108,10 @@ export default function ServiceMap() {
       anchor: "bottom",
       rotationAlignment: "map",
     })
-      .setLngLat([7.0116, 51.4556])
+      .setLngLat(ESSEN_LOCATION)
       .addTo(map);
 
-    // Long press od 1 sekunde
     const cleanupLongPress = setupMapLongPress(map, placeUserMarker);
-
-    // ----------------------------------------
-    // CLEANUP
-    // ----------------------------------------
 
     return () => {
       saveMapState(map, userMarkerRef.current);
@@ -201,10 +128,6 @@ export default function ServiceMap() {
       map.remove();
     };
   }, [placeUserMarker]);
-
-  // ----------------------------------------
-  // GPS — BROWSER API
-  // ----------------------------------------
 
   function handleGps() {
     setGpsError(false);
@@ -231,10 +154,6 @@ export default function ServiceMap() {
       },
     );
   }
-
-  // ----------------------------------------
-  // RUČNI UNOS ADRESE
-  // ----------------------------------------
 
   async function handleAddressSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -274,10 +193,6 @@ export default function ServiceMap() {
       setIsSearchingAddress(false);
     }
   }
-
-  // ----------------------------------------
-  // MAPA + LOCATION PANEL
-  // ----------------------------------------
 
   return (
     <div className="relative h-full w-full min-w-0">

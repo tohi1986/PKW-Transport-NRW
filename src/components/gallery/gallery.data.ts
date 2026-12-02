@@ -1,18 +1,15 @@
-
 export type GalleryPhoto = {
   id: string;
   src: string;
   altKey: string;
 };
 
-// Glavna, stilizirana fotografija
 export const featuredPhoto: GalleryPhoto = {
   id: "featured",
   src: "/images/gallery/featured-red-sedan.png",
   altKey: "featured",
 };
 
-// Dodatne fotografije koje se nasumično prikazuju u gridu
 const additionalPhotoIds = [
   "IMG-20261201-WA0002",
   "IMG-20261201-WA0003",
@@ -44,7 +41,6 @@ const additionalPhotoIds = [
   "IMG-20261201-WA0029",
 ];
 
-// Originalne fotografije transporta i dodatne slike
 export const galleryPhotos: GalleryPhoto[] = [
   {
     id: "5559",

@@ -1,8 +1,3 @@
-
-/* Gallery - Domino Wave */
-
-/* Stara fotografija izlazi */
-
 .fadeOut {
   position: absolute;
   inset: 0;
@@ -25,8 +20,6 @@
     transform: translateY(-8px) scale(1.02);
   }
 }
-
-/* Amber border prati fotografiju */
 
 .waveBorder {
   position: absolute;
@@ -63,8 +56,6 @@
     opacity: 0;
   }
 }
-
-/* Accessibility */
 
 @media (prefers-reduced-motion: reduce) {
   .fadeOut,

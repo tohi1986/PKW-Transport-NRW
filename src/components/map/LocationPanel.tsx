@@ -1,4 +1,3 @@
-
 "use client";
 
 import type { FormEvent } from "react";
@@ -50,7 +49,6 @@ export default function LocationPanel({
       "
     >
       <div className="mx-auto w-full max-w-xl">
-        {/* Naslov + uputa za pin */}
         <div
           dir="ltr"
           className="
@@ -88,51 +86,49 @@ export default function LocationPanel({
               }
             `}
           >
-            
-{/* Mini verzija korisnikovog amber/cijan pina */}
-<svg
-  width="12"
-  height="13"
-  viewBox="0 0 44 62"
-  xmlns="http://www.w3.org/2000/svg"
-  aria-hidden="true"
-  className="shrink-0"
->
-  <defs>
-    <linearGradient
-      id="panel-pin-amber"
-      x1="0"
-      y1="0"
-      x2="1"
-      y2="1"
-    >
-      <stop offset="0%" stopColor="#f59e0b" />
-      <stop offset="100%" stopColor="#d97706" />
-    </linearGradient>
-  </defs>
 
-  <path
-    d="M22 2 C11 2 3 10 3 21
+            <svg
+              width="12"
+              height="13"
+              viewBox="0 0 44 62"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+              className="shrink-0"
+            >
+              <defs>
+                <linearGradient
+                  id="panel-pin-amber"
+                  x1="0"
+                  y1="0"
+                  x2="1"
+                  y2="1"
+                >
+                  <stop offset="0%" stopColor="#f59e0b" />
+                  <stop offset="100%" stopColor="#d97706" />
+                </linearGradient>
+              </defs>
+
+              <path
+                d="M22 2 C11 2 3 10 3 21
        C3 35 22 58 22 58
        S41 35 41 21
        C41 10 33 2 22 2Z"
-    fill="url(#panel-pin-amber)"
-    stroke="#06b6d4"
-    strokeWidth="1.5"
-  />
+                fill="url(#panel-pin-amber)"
+                stroke="#06b6d4"
+                strokeWidth="1.5"
+              />
 
-  <circle cx="22" cy="21" r="11" fill="#082032" />
+              <circle cx="22" cy="21" r="11" fill="#082032" />
 
-  <circle
-    cx="22"
-    cy="21"
-    r="8"
-    fill="#0891b2"
-    stroke="#22d3ee"
-    strokeWidth="1"
-  />
-</svg>
-
+              <circle
+                cx="22"
+                cy="21"
+                r="8"
+                fill="#0891b2"
+                stroke="#22d3ee"
+                strokeWidth="1"
+              />
+            </svg>
 
             <span
               dir={locale === "ar" ? "rtl" : "ltr"}
@@ -143,7 +139,6 @@ export default function LocationPanel({
           </div>
         </div>
 
-        {/* Unos adrese ili dva glavna gumba */}
         {addressOpen ? (
           <form
             onSubmit={onAddressSubmit}
@@ -245,14 +240,12 @@ export default function LocationPanel({
           </div>
         )}
 
-        {/* GPS greška */}
         {gpsError && (
           <p className="mt-1 text-[10px] text-red-300">
             {t("gpsError")}
           </p>
         )}
 
-        {/* Greška pri pretraživanju adrese */}
         {addressError && (
           <p className="mt-1 text-[10px] text-red-300">
             {addressError}

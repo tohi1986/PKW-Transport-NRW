@@ -1,15 +1,10 @@
-
 "use client";
 
 import { useEffect, type ReactNode } from "react";
 
-/* Animation Timing */
-
 const PAUSE = 5000;
 const INTRO_DELAY = 2000;
 const PING_DURATION = 1800;
-
-/* Animation Sequence */
 
 const sequence = [
   { name: "link1", duration: 2500 },

@@ -325,3 +325,15 @@ Znači:
 Znači:
 
 > "Osnovni HTML document."
+
+---
+
+# KONVENCIJE IMENOVANJA
+
+| Vrsta            | Konvencija | Primjer            |
+| ---------------- | ---------- | ------------------ |
+| React komponente | PascalCase | `SiteHeader.tsx`   |
+| Pomoćne funkcije | camelCase  | `mapState.ts`      |
+| Direktoriji      | lowercase  | `components/map/`  |
+| CSS moduli       | PascalCase | `Stats.module.css` |
+| Podaci           | lowercase  | `services.data.ts` |

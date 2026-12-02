@@ -1,4 +1,3 @@
-
 import type { Map } from "maplibre-gl";
 
 export function setupMapLongPress(
@@ -23,13 +22,12 @@ export function setupMapLongPress(
   }
 
   function handlePointerDown(event: PointerEvent) {
-    // Drugi prst otkazuje postavljanje pina
+    // Cancel the hold during multi-touch gestures.
     if (!event.isPrimary || activePointerId !== null) {
       cancelHold();
       return;
     }
 
-    // Na desktopu samo lijeva tipka miša
     if (
       event.pointerType === "mouse" &&
       event.button !== 0
@@ -42,7 +40,6 @@ export function setupMapLongPress(
     startX = event.clientX;
     startY = event.clientY;
 
-    // Mjesto na kojem je korisnik počeo držati
     const rect = canvas.getBoundingClientRect();
 
     const location = map.unproject([
@@ -68,7 +65,7 @@ export function setupMapLongPress(
       event.clientY - startY
     );
 
-    // Pomicanje karte otkazuje long press
+    // Distinguish a map drag from an intentional long press.
     if (distance > 12) {
       cancelHold();
     }
@@ -112,7 +109,6 @@ export function setupMapLongPress(
   map.on("dragstart", cancelHold);
   map.on("zoomstart", cancelHold);
 
-  // Cleanup: ukloni sve što smo registrirali
   return () => {
     cancelHold();
 

@@ -22,7 +22,6 @@ export default function Gallery() {
       className="bg-[#020714] px-4 py-20 text-white md:px-8 md:py-28"
     >
       <div className="mx-auto max-w-6xl">
-        {/* Naslov sekcije */}
         <div className="mb-10 text-center">
           <p className="mb-3 text-xs font-bold uppercase tracking-[0.3em] text-amber-400">
             {t("eyebrow")}
@@ -37,8 +36,6 @@ export default function Gallery() {
 
           <div className="mx-auto mt-5 h-0.5 w-24 bg-amber-400" />
         </div>
-
-        {/* Velika odabrana fotografija */}
 
         <div
           className="
@@ -63,7 +60,6 @@ export default function Gallery() {
           <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-linear-to-t from-black/70 to-transparent" />
         </div>
 
-        {/* Animirani grid */}
         <GalleryGrid
           selectedPhotoId={selectedPhoto.id}
           onSelect={setSelectedPhoto}
