@@ -21,7 +21,6 @@ export default function Hero() {
         className="object-cover object-bottom scale-[1.4] origin-bottom md:scale-100 md:object-[center_70%]"
       />
 
-      {/* Dark overlay for readable text */}
       <div className="pointer-events-none absolute inset-0 bg-linear-to-b from-slate-950/85 via-slate-950/25 to-transparent" />
 
       <div className="pointer-events-none absolute inset-x-0 top-0 z-10 px-5 pt-4 md:px-12 md:pt-12">
@@ -41,10 +40,9 @@ export default function Hero() {
           {t("heading")}
         </h1>
 
-        {/* Static accessible text for screen readers */}
+        {/* Provide a static alternative to the animated slogans for screen readers. */}
         <p className="sr-only">{t("slogan1")}</p>
 
-        {/* Animated visual slogans */}
         <div
           className="relative mt-2 h-20 max-w-2xl overflow-hidden text-xl font-bold leading-snug text-amber-400 md:h-24 md:text-3xl"
           aria-hidden="true"

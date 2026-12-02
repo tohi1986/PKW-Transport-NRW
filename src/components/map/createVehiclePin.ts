@@ -2,7 +2,6 @@ export function createVehiclePin(isMobile: boolean): HTMLDivElement {
   const pinContainer = document.createElement("div");
   pinContainer.className = "relative flex flex-col items-center cursor-pointer";
 
-  // Radarski echo val u cijan boji
   const radarWave = document.createElement("div");
   const headSizeNum = isMobile ? 36 : 44;
   radarWave.style.width = `${headSizeNum}px`;
@@ -10,7 +9,6 @@ export function createVehiclePin(isMobile: boolean): HTMLDivElement {
   radarWave.className = "absolute top-0 rounded-full border border-cyan-500 animate-radar-ping pointer-events-none";
   pinContainer.appendChild(radarWave);
 
-  // Glavni statični pin (jantarni rub i strelica za vozilo)
   const pinHead = document.createElement("div");
   const headSize = `${headSizeNum}px`;
   pinHead.style.width = headSize;
@@ -23,7 +21,7 @@ export function createVehiclePin(isMobile: boolean): HTMLDivElement {
   vehicleImage.style.width = isMobile ? "28px" : "34px";
   vehicleImage.style.height = "auto";
   vehicleImage.style.objectFit = "contain";
-  
+
   pinHead.appendChild(vehicleImage);
   pinContainer.appendChild(pinHead);
 

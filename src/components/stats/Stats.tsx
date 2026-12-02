@@ -22,7 +22,7 @@ export default function Stats() {
   const locale = useLocale();
   const sectionRef = useRef<HTMLElement>(null);
 
-  // The final values are rendered even when JavaScript or motion is disabled.
+  // Render the final values when JavaScript or motion is disabled.
   const [counts, setCounts] = useState(targets);
   const [phase, setPhase] = useState<"static" | "pending" | "revealed">("static");
 
@@ -52,7 +52,7 @@ export default function Stats() {
 
         setPhase("pending");
 
-        // Wait until the strip is almost entirely inside the visible area.
+        // Wait for the configured visibility threshold before starting the count-up.
         if (entry.intersectionRatio < visibilityThreshold) {
           clearDelay();
           return;

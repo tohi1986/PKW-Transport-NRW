@@ -1,11 +1,10 @@
-
 import type { MetadataRoute } from "next";
 import { routing } from "@/i18n/routing";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const siteUrl = process.env.SITE_URL?.replace(/\/+$/, "");
 
-  // Još nemamo produkcijsku domenu.
+  // Omit the sitemap entries until a production URL is configured.
   if (!siteUrl) {
     return [];
   }

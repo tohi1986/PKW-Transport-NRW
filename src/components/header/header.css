@@ -1,4 +1,4 @@
-/* Navbar Link Animations */
+/* Navbar link animations */
 
 @keyframes letterWaveClean {
   0%, 15%, 100% {
@@ -27,8 +27,6 @@ html[data-animation-stage="link2"]
   animation: letterWaveClean 12s linear both;
   animation-delay: calc(var(--char-index) * 0.05s);
 }
-
-/* Navbar Styles */
 
 .nav-link {
   display: inline-block;
@@ -67,7 +65,7 @@ html[data-animation-stage="link2"]
   }
 }
 
-/* Language Selector Slot Machine */
+/* Language selector animation */
 
 @keyframes slotSpin {
   0% {
@@ -88,7 +86,6 @@ html[data-animation-stage="flags"] .language-reel {
   will-change: transform;
 }
 
-/* Normalno prikazujemo odabranu zastavu */
 .language-selected {
   opacity: 1;
 }
@@ -97,7 +94,6 @@ html[data-animation-stage="flags"] .language-reel {
   opacity: 0;
 }
 
-/* Tijekom slot-machine animacije prikazujemo reel */
 html[data-animation-stage="flags"] .language-selected {
   opacity: 0;
 }
@@ -106,7 +102,7 @@ html[data-animation-stage="flags"] .language-reel {
   opacity: 1;
 }
 
-/* Zaustavi animaciju zastavica nakon ručne promjene jezika */
+/* Keep the selected flag visible after a manual language change. */
 html[data-skip-flag-animation="true"] .language-reel {
   animation: none !important;
   opacity: 0 !important;
@@ -116,14 +112,14 @@ html[data-skip-flag-animation="true"] .language-selected {
   opacity: 1 !important;
 }
 
-/* Spriječi prelijevanje sjaja linkova na mobitelu */
+/* Prevent animated link glow from overflowing on small screens. */
 @media (max-width: 639px) {
   .amber-letter-anim span {
     text-shadow: none !important;
   }
 }
 
-/* Call Button - Ringing Handset */
+/* Call button animation */
 
 @keyframes callPhoneBuzz {
   0%, 58%, 66%, 100% {
@@ -163,8 +159,6 @@ html[data-skip-flag-animation="true"] .language-selected {
   animation: callPhoneBuzz 10s linear 0.3s infinite both;
 }
 
-/* Cyan vibration lines */
-
 .call-ring-lines {
   position: absolute;
   inset: 0;
@@ -181,8 +175,6 @@ html[data-skip-flag-animation="true"] .language-selected {
   background: #22d3ee;
   box-shadow: 0 0 5px rgba(34, 211, 238, 0.8);
 }
-
-/* Left lines */
 
 .call-ring-left-top {
   left: -5px;
@@ -202,8 +194,6 @@ html[data-skip-flag-animation="true"] .language-selected {
   transform: rotate(-35deg);
 }
 
-/* Right lines */
-
 .call-ring-right-top {
   right: -5px;
   top: 3px;
@@ -222,8 +212,6 @@ html[data-skip-flag-animation="true"] .language-selected {
   transform: rotate(35deg);
 }
 
-/* Show lines during vibration */
-
 @keyframes callRingLines {
   0%, 58%, 65%, 100% {
     opacity: 0;
@@ -238,8 +226,6 @@ html[data-skip-flag-animation="true"] .language-selected {
   }
 }
 
-/* Reduced motion */
-
 @media (prefers-reduced-motion: reduce) {
   .call-phone-buzz,
   .call-ring-lines {
@@ -247,7 +233,7 @@ html[data-skip-flag-animation="true"] .language-selected {
   }
 }
 
-/* Stop ringing after call button click */
+/* Stop the radar and vibration after a call is initiated. */
 
 .call-button[data-call-initiated="true"] .call-phone-buzz,
 .call-button[data-call-initiated="true"] .call-ring-lines,
@@ -260,7 +246,6 @@ html[data-skip-flag-animation="true"] .language-selected {
   opacity: 0;
 }
 
-/* Reduced motion accessibility */
 @media (prefers-reduced-motion: reduce) {
   .amber-letter-anim span,
   .language-reel {

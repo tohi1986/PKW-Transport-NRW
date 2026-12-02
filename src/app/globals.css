@@ -3,8 +3,6 @@
 @import "../styles/animations.css";
 @import "../components/header/header.css";
 
-/* Global Styles */
-
 html {
   scroll-behavior: smooth;
 }
@@ -14,8 +12,6 @@ body {
   background-color: #000000;
   color: #ffffff;
 }
-
-/* Reduced Motion Accessibility */
 
 @media (prefers-reduced-motion: reduce) {
   html {

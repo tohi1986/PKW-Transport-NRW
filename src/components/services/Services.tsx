@@ -1,11 +1,11 @@
 import { useTranslations } from "next-intl";
 import Image from "next/image";
 import ServiceCard from "./ServiceCard";
-import ServicesReveal    from "./ServicesReveal";
+import ServicesReveal from "./ServicesReveal";
 import { services } from "./services.data";
 
 export default function Services() {
-    const t = useTranslations("Services");
+  const t = useTranslations("Services");
 
   return (
     <section
@@ -13,10 +13,8 @@ export default function Services() {
       aria-labelledby="services-heading"
       className="relative isolate bg-[#020714] text-white"
     >
-      {/* CLIENT: SCROLL REVEAL OBSERVER */}
       <ServicesReveal />
 
-      {/* BLACK INTRO + ANIMATED TITLE */}
       <div className="relative z-10 flex min-h-[35svh] flex-col items-center justify-center px-5 pb-12 pt-20 text-center md:min-h-[45svh]">
         <div
           data-reveal
@@ -38,9 +36,8 @@ export default function Services() {
         </div>
       </div>
 
-      {/* IMAGE SECTION */}
       <div className="relative">
-        {/* STICKY BACKGROUND */}
+        {/* Keep the photo in view while the service cards scroll over it. */}
         <div className="sticky top-0 h-svh overflow-hidden bg-[#020714]">
           <div className="relative h-full w-full">
             <Image
@@ -51,26 +48,21 @@ export default function Services() {
               className="object-cover object-center lg:object-[center_30%]"
             />
 
-            {/* TOP BLACK FADE */}
             <div className="pointer-events-none absolute inset-x-0 top-0 h-[35svh] bg-linear-to-b from-[#020714] via-[#020714]/65 to-transparent" />
 
-            {/* VERY LIGHT OVERLAY */}
             <div className="pointer-events-none absolute inset-0 bg-black/10" />
 
-            {/* BOTTOM FADE */}
             <div className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-linear-to-t from-[#020714]/65 to-transparent" />
           </div>
         </div>
 
-        {/* CONTENT OVER BACKGROUND */}
         <div className="relative z-10 mt-[-100svh]">
-          {/* SPACE TO ENJOY IMAGE */}
+          {/* Reserve space to reveal the photo before the cards enter. */}
           <div
             aria-hidden="true"
             className="min-h-[65svh] md:min-h-[85svh]"
           />
 
-          {/* SERVICES CARDS */}
           <div className="mx-auto max-w-7xl px-5 pb-28 md:px-12 md:pb-36">
             <div className="grid gap-5 lg:flex lg:flex-col lg:gap-10">
               {services.map((service, index) => (

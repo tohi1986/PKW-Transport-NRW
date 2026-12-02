@@ -1,12 +1,11 @@
-/* MapLibre Attribution — compact amber glass */
+/* MapLibre attribution overrides */
 
-/* Poziciju ispod Navbara računa ServiceMap.tsx */
+/* The vertical offset is calculated in mapAttribution.ts. */
 .maplibregl-ctrl-top-left {
   left: 8px;
 }
 
-/* Tamni glass izgled, dovoljno specifičan da
-   nadjača originalnu MapLibre bijelu pozadinu */
+/* Match MapLibre selector specificity to override its default white background. */
 .maplibregl-map .maplibregl-ctrl-top-left
 .maplibregl-ctrl-attrib {
   background-color: rgba(2, 6, 23, 0.9);
@@ -19,7 +18,6 @@
   margin: 0;
 }
 
-/* Zatvoren: samo mali info gumb */
 .maplibregl-map .maplibregl-ctrl-top-left
 .maplibregl-ctrl-attrib.maplibregl-compact:not(.maplibregl-compact-show) {
   width: 20px;
@@ -29,7 +27,6 @@
   box-sizing: border-box;
 }
 
-/* Otvoren: ostavlja prostor za info ikonicu */
 .maplibregl-map .maplibregl-ctrl-top-left
 .maplibregl-ctrl-attrib.maplibregl-compact-show {
   max-width: calc(100vw - 24px);
@@ -37,7 +34,6 @@
   box-sizing: border-box;
 }
 
-/* Mali crni MapLibre info gumb */
 .maplibregl-map .maplibregl-ctrl-top-left
 .maplibregl-ctrl-attrib .maplibregl-ctrl-attrib-button {
   width: 18px;
@@ -55,7 +51,6 @@
   justify-content: center;
 }
 
-/* Svijetla info ikonica */
 .maplibregl-map .maplibregl-ctrl-top-left
 .maplibregl-ctrl-attrib .maplibregl-ctrl-attrib-button::after {
   content: "i";
@@ -67,7 +62,6 @@
   line-height: 1;
 }
 
-/* Boje poveznica */
 .maplibregl-map .maplibregl-ctrl-top-left
 .maplibregl-ctrl-attrib a {
   color: #fbbf24;

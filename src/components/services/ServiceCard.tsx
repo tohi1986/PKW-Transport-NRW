@@ -39,7 +39,6 @@ export default function ServiceCard({
         }
       `}
     >
-      {/* GLASS CARD - SMOOTH FADE */}
       <div
         className="
           relative
@@ -70,7 +69,6 @@ export default function ServiceCard({
           hover:bg-slate-950/35
         "
       >
-        {/* ICON + TEXT LAYOUT */}
         <div
           style={{
             transitionDelay: revealDelay,
@@ -87,7 +85,6 @@ export default function ServiceCard({
             motion-reduce:transition-none
           "
         >
-          {/* ICON */}
           <div className="relative flex min-h-32 items-center justify-center sm:w-2/5">
             <Icon
               aria-hidden="true"
@@ -96,14 +93,11 @@ export default function ServiceCard({
             />
           </div>
 
-          {/* TEXT */}
           <div className="flex flex-1 flex-col p-5 md:p-6">
-            {/* NUMBER - CYAN */}
             <span className="mb-2 text-sm font-bold text-cyan-400">
               {service.number}
             </span>
 
-            {/* TITLE - WHITE */}
             <h3
               className="
                 mb-4
@@ -120,15 +114,12 @@ export default function ServiceCard({
               {t(`cards.${service.translationKey}.title`)}
             </h3>
 
-            {/* DESCRIPTION - AMBER */}
             <p className="mb-6 flex-1 text-sm leading-relaxed text-amber-400 font-bold drop-shadow-md">
               {t(`cards.${service.translationKey}.description`)}
             </p>
 
-            {/* AMBER LINE */}
             <div className="mb-2 h-0.5 w-14 bg-amber-400" />
 
-            {/* HIGHLIGHT - CYAN */}
             <p className="text-xs font-bold tracking-wide text-cyan-400">
               {t(`cards.${service.translationKey}.highlight`)}
             </p>

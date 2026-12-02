@@ -42,11 +42,10 @@ export default async function RootLayout({ children, params }: LayoutProps) {
       >
         <NextIntlClientProvider>
           <AnimationController>
-
-            <main id="home" className="relative z-0 w-full min-h-dvh">{children}</main>
-
-              <SiteHeader locale={locale} />
-
+            <main id="home" className="relative z-0 w-full min-h-dvh">
+              {children}
+            </main>
+            <SiteHeader locale={locale} />
           </AnimationController>
           <Footer />
         </NextIntlClientProvider>

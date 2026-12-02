@@ -48,6 +48,6 @@ export function saveMapState(map: Map, userMarker: Marker | null) {
   try {
     sessionStorage.setItem(MAP_STORAGE_KEY, JSON.stringify(state));
   } catch {
-    // Ako browser blokira storage, karta i dalje radi.
+    // Storage may be unavailable; the map must remain usable.
   }
 }
