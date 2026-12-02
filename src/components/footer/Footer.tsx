@@ -1,7 +1,6 @@
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { MessageSquare, Phone } from "lucide-react";
-import { Link } from "@/i18n/navigation";
 import { contact } from "@/components/contact/contact.data";
 
 export default function Footer() {
@@ -9,10 +8,10 @@ export default function Footer() {
   const tContact = useTranslations("Contact");
 
   const navigation = [
-    { href: "/" as const, label: t("navHome") },
-    { href: "/#services" as const, label: t("services") },
-    { href: "/#gallery" as const, label: t("gallery") },
-    { href: "/#contact" as const, label: t("contact") },
+    { href: "#home", label: t("navHome") },
+    { href: "#services", label: t("services") },
+    { href: "#gallery", label: t("gallery") },
+    { href: "#contact", label: t("contact") },
   ];
 
   const contactLinks = [
@@ -29,8 +28,8 @@ export default function Footer() {
 
       <div className="mx-auto max-w-[1920px] px-5 pb-24 pt-9 sm:px-8 sm:pb-10 xl:px-[4vw] xl:pt-10">
         <div className="flex flex-col items-center gap-7 md:flex-row md:flex-wrap md:justify-between xl:flex-nowrap">
-          <Link
-            href="/"
+          <a
+            href="#home"
             aria-label={t("home")}
             className="inline-flex shrink-0 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-400"
           >
@@ -42,18 +41,18 @@ export default function Footer() {
               sizes="(max-width: 1279px) 240px, 272px"
               className="h-auto w-60 max-w-full xl:w-68"
             />
-          </Link>
+          </a>
 
           <nav aria-label={t("navigationLabel")}>
             <ul className="flex flex-wrap justify-center gap-x-6 gap-y-3 xl:gap-x-8">
               {navigation.map(({ href, label }) => (
                 <li key={href}>
-                  <Link
+                  <a
                     href={href}
                     className="text-base font-medium text-slate-100 transition-colors hover:text-amber-400 focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-400"
                   >
                     {label}
-                  </Link>
+                  </a>
                 </li>
               ))}
             </ul>

@@ -9,7 +9,7 @@ import Contact from "@/components/contact/Contact";
 export default function Home() {
   return (
     <div className="h-full w-full">
-      <section className="h-[60svh] w-full md:h-[55svh]">
+      <section id="assistent" className="h-[60svh] w-full md:h-[55svh]">
         <ServiceMap />
       </section>
 

@@ -107,7 +107,7 @@ export default async function RootLayout({ children, params }: LayoutProps) {
       >
         <NextIntlClientProvider>
           <AnimationController>
-            <main className="relative z-0 w-full min-h-dvh">{children}</main>
+            <main id="home" className="relative z-0 w-full min-h-dvh">{children}</main>
 
             <div className="fixed inset-x-0 top-0 z-50 flex flex-col pointer-events-none">
               <div id="map-header" className="pointer-events-auto">
