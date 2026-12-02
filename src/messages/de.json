@@ -5,31 +5,31 @@
     "navigationLabel": "Hauptnavigation"
   },
   "Layout": {
-    "liveTracking": "LIVE-FAHRZEUGTRACKING"
+    "liveTracking": "LIVE-FAHRZEUGORTUNG"
   },
   "Metadata": {
     "title": "Abschleppdienst Essen 24/7 | PKW Transport NRW",
-    "description": "24/7 Abschleppdienst und Pannenhilfe in Essen und NRW. Fahrzeugtransport bis 3,5 t in Deutschland und der EU.",
+    "description": "Abschleppdienst und Pannenhilfe rund um die Uhr in Essen und NRW. Fahrzeugtransport bis 3,5 t in Deutschland und der EU.",
     "imageAlt": "Fahrzeugtransport mit Anhänger auf einer Straße bei Sonnenuntergang."
   },
 
   "Map": {
     "title": "IHR STANDORT",
     "gps": "GPS nutzen",
-    "pinHint": "Karte 1 Sek. halten, um Pin zu setzen",
+    "pinHint": "Pin setzen: 1 Sek. auf die Karte drücken.",
     "back": "Zurück",
-    "addressPlaceholder": "Adresse eingeben...",
+    "addressPlaceholder": "Adresse eingeben…",
     "useAddress": "Adresse",
     "addressNotFound": "Adresse nicht gefunden.",
-    "gpsError": "Standort konnte nicht ermittelt werden."
+    "gpsError": "Ihr Standort konnte nicht ermittelt werden."
   },
 
   "Hero": {
     "heading": "Abschleppdienst in Essen",
-    "slogan1": "Wenn das Auto stehen bleibt, fahren wir los!",
+    "slogan1": "Wenn Ihr Auto liegen bleibt, fahren wir los!",
     "slogan2": "Sie rufen. Wir kommen.",
-    "slogan3": "Wo Sie stehen bleiben, helfen wir weiter.",
-    "mapHint": "NUTZEN SIE UNSERE LIVE-KARTE, UM ZU SEHEN, WIE SCHNELL WIR BEI IHNEN SIND."
+    "slogan3": "Bei einer Panne sind wir für Sie da.",
+    "mapHint": "AUF DER LIVE-KARTE SEHEN SIE, WANN WIR BEI IHNEN SEIN KÖNNEN."
   },
 
   "Stats": {
@@ -41,28 +41,28 @@
   },
 
   "Services": {
-    "eyebrow": "UNSERE LEISTUNGEN",
+    "eyebrow": "RUND UM IHR FAHRZEUG",
     "heading": "Unsere Leistungen",
     "cards": {
       "recovery": {
         "title": "Abschleppdienst & Bergung",
-        "description": "Wir schleppen Fahrzeuge ab und bergen sie aus Gräben sowie aus Garagen mit niedriger Durchfahrtshöhe.",
+        "description": "Wir schleppen Fahrzeuge ab und bergen sie auch aus Gräben und Garagen mit geringer Durchfahrtshöhe.",
         "highlight": "BERGUNG AUCH BEI SCHWIERIGER ZUFAHRT"
       },
       "roadsideAssistance": {
         "title": "Pannenhilfe & Notdienst",
-        "description": "Reifen- und Batteriewechsel sowie Kraftstofflieferung direkt vor Ort. In unserer Werkstatt steht ein diensthabender Mechaniker zur Verfügung.",
-        "highlight": "HILFE BEI PANNEN VOR ORT"
+        "description": "Wir wechseln Reifen und Batterien direkt vor Ort und bringen Kraftstoff, wenn der Tank leer ist. In unserer Werkstatt steht Ihnen ein Mechaniker zur Verfügung.",
+        "highlight": "PANNENHILFE VOR ORT"
       },
       "transport": {
-        "title": "Fahrzeug- & Maschinentransport",
-        "description": "Transport von Fahrzeugen bis 3,5 t, Motorrädern und verschiedenen Maschinen nach Absprache – deutschlandweit und in der EU.",
+        "title": "Fahrzeug- und Maschinentransport",
+        "description": "Nach Absprache transportieren wir Fahrzeuge bis 3,5 t, Motorräder und verschiedene Maschinen – deutschlandweit und in der EU.",
         "highlight": "DEUTSCHLAND & EU"
       },
       "storage": {
-        "title": "Fahrzeugaufbewahrung",
-        "description": "Bei Bedarf können wir Ihr Fahrzeug vorübergehend bei uns unterbringen, bis die Abholung oder der weitere Transport organisiert ist.",
-        "highlight": "AUFBEWAHRUNG NACH ABSPRACHE"
+        "title": "Fahrzeugunterbringung",
+        "description": "Bei Bedarf stellen wir Ihr Fahrzeug vorübergehend bei uns ab, bis die Abholung oder der Weitertransport organisiert ist.",
+        "highlight": "UNTERBRINGUNG NACH ABSPRACHE"
       }
     }
   },
@@ -72,25 +72,25 @@
     "viewAll": "Alle Fotos ansehen",
     "alts": {
       "featured": "Stilisierte Darstellung eines Fahrzeugtransports bei Nacht",
-      "photo1": "Transport eines SUV auf einem Anhänger",
-      "photo2": "Transport eines roten Fahrzeugs",
-      "photo3": "Fahrzeugtransport bei Nacht",
-      "photo4": "Fahrzeugtransport bei Dunkelheit",
-      "photo5": "Transport eines weißen Fahrzeugs",
-      "photo6": "Transport eines schwarzen Audi",
-      "photo7": "Fahrzeug auf einem Transportanhänger",
-      "photo8": "Transport eines Nutzfahrzeugs",
-      "photo9": "Fahrzeugtransport – Aufnahme 9",
-      "photo10": "Fahrzeugtransport – Aufnahme 10",
-      "photo11": "Fahrzeugtransport – Aufnahme 11",
+      "photo1": "SUV auf einem Transportanhänger",
+      "photo2": "Roter Pkw auf einem Transportanhänger",
+      "photo3": "Transport eines Pkw bei Nacht, Ansicht von vorn",
+      "photo4": "Roter Pkw auf einem Anhänger bei Nacht, Seitenansicht",
+      "photo5": "Weißer Kleintransporter mit Kofferaufbau auf einem Anhänger",
+      "photo6": "Dunkler Pkw auf einem Transportanhänger",
+      "photo7": "Transport eines weißen Nutzfahrzeugs, Seitenansicht",
+      "photo8": "Weißer Transporter auf einem Anhänger, Heckansicht",
+      "photo9": "Roter Pkw auf einem Anhänger in einer Parkgarage",
+      "photo10": "Weißes Nutzfahrzeug mit Kofferaufbau auf einem Anhänger",
+      "photo11": "Weißer Pkw auf einem Anhänger vor einer Halle",
       "additional": "Fahrzeugtransport von PKW Transport NRW"
     }
   },
   "Contact": {
     "eyebrow": "KONTAKT & ANFRAGE",
     "headingLead": "Kontakt aufnehmen –",
-    "heading": "Fahrzeugtransport buchen",
-    "description": "Ob Pannenhilfe oder geplanter Fahrzeugtransport: Von Essen aus sind wir in Deutschland und der EU für Sie unterwegs. Rufen Sie uns an und besprechen Sie Ihr Anliegen direkt.",
+    "heading": "Fahrzeugtransport anfragen",
+    "description": "Pannenhilfe in Essen und NRW, Fahrzeugtransporte in Deutschland und der EU – wir sind für Sie da. Rufen Sie uns an und besprechen Sie Ihr Anliegen direkt mit uns.",
     "callNow": "Jetzt anrufen",
     "sendRequest": "Anfrage per SMS"
   },
@@ -98,7 +98,7 @@
     "home": "Zur Startseite",
     "navHome": "Startseite",
     "tagline": "Abschleppdienst, Pannenhilfe und Fahrzeugtransport aus Essen.",
-    "navigationLabel": "Navigation im Footer",
+    "navigationLabel": "Navigation im Seitenfuß",
     "services": "Leistungen",
     "gallery": "Galerie",
     "contact": "Kontakt",
