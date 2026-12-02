@@ -17,7 +17,7 @@ export function createVehiclePin(isMobile: boolean): HTMLDivElement {
 
   const vehicleImage = document.createElement("img");
   vehicleImage.src = "/images/vehicle-marker.webp";
-  vehicleImage.alt = "PKW Transport NRW vozilo";
+  vehicleImage.alt = "PKW Transport NRW";
   vehicleImage.style.width = isMobile ? "28px" : "34px";
   vehicleImage.style.height = "auto";
   vehicleImage.style.objectFit = "contain";
