@@ -176,7 +176,7 @@ export default function Stats() {
                 className="inline-block whitespace-nowrap text-[clamp(0.95rem,5.25vw,3.75rem)] font-bold leading-none tracking-tight text-amber-400 tabular-nums"
               >
                 {stat.number}
-                <span className="text-cyan-400">{stat.suffix}</span>
+                <span className="text-white">{stat.suffix}</span>
               </span>
             </dd>
           </div>

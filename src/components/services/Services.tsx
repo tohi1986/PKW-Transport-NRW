@@ -29,7 +29,7 @@ export default function Services() {
 
           <h2
             id="services-heading"
-            className="text-5xl font-extrabold tracking-tight md:text-7xl lg:text-8xl"
+            className="text-4xl font-extrabold md:text-6xl"
           >
             {t("heading")}
           </h2>
