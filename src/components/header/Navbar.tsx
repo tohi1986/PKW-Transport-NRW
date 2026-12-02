@@ -1,6 +1,5 @@
 
 import Logo from "./Logo";
-import Link from "next/link";
 import LanguageSelector from "./LanguageSelector";
 import { useTranslations, useLocale } from "next-intl";
 
@@ -9,7 +8,7 @@ export default function Navbar() {
   const locale = useLocale();
 
   const navItems = [
-    { label: t("services"), href: "#leistungen" },
+    { label: t("services"), href: "#services" },
     { label: t("assistant"), href: "#assistent" },
   ];
 
@@ -22,7 +21,7 @@ export default function Navbar() {
 
             <div className="flex min-w-0 flex-nowrap items-center gap-1 min-[350px]:gap-2 sm:gap-5 lg:gap-10">
               {navItems.map((item, itemIndex) => (
-                <Link
+                <a
                   key={item.href}
                   href={item.href}
                   aria-label={item.label}
@@ -53,7 +52,7 @@ export default function Navbar() {
                       </span>
                     ))
                   )}
-                </Link>
+                </a>
               ))}
 
               <LanguageSelector />

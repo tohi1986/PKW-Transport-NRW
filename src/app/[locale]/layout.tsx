@@ -4,6 +4,7 @@ import "../globals.css";
 import Navbar from "@/components/header/Navbar";
 import CallButton from "@/components/header/CallButton";
 import AnimationController from "@/components/header/AnimationController";
+import Footer from "@/components/footer/Footer";
 import { getTranslations } from "next-intl/server";
 import localFont from "next/font/local";
 
@@ -106,7 +107,7 @@ export default async function RootLayout({ children, params }: LayoutProps) {
       >
         <NextIntlClientProvider>
           <AnimationController>
-            <main className="relative z-0 w-full min-h-dvh">{children}</main>
+            <main id="home" className="relative z-0 w-full min-h-dvh">{children}</main>
 
             <div className="fixed inset-x-0 top-0 z-50 flex flex-col pointer-events-none">
               <div id="map-header" className="pointer-events-auto">
@@ -133,6 +134,7 @@ export default async function RootLayout({ children, params }: LayoutProps) {
               <CallButton />
             </div>
           </AnimationController>
+          <Footer />
         </NextIntlClientProvider>
       </body>
     </html>

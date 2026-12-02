@@ -31,29 +31,37 @@
     "mapHint": "USE OUR LIVE MAP TO SEE HOW QUICKLY WE CAN GET TO YOU."
   },
 
+  "Stats": {
+    "label": "PKW Transport NRW in numbers",
+    "experience": "Years of experience",
+    "availability": "Availability",
+    "interventions": "Successful jobs",
+    "international": "International transport"
+  },
+
 "Services": {
   "eyebrow": "WHAT WE OFFER",
   "heading": "Our Services",
   "cards": {
-    "germanyEu": {
-      "title": "Germany & EU Transport",
-      "description": "Based in Essen, we provide vehicle transport locally, throughout Germany and across the EU.",
-      "highlight": "FROM ESSEN TO EUROPE"
+    "recovery": {
+      "title": "Towing & Vehicle Recovery",
+      "description": "We tow vehicles and recover them from ditches and garages with low clearance.",
+      "highlight": "RECOVERY FROM DIFFICULT LOCATIONS"
     },
-    "mechanic": {
-      "title": "On-Call Mechanic",
-      "description": "Technical assistance when you need help with your vehicle on the road.",
-      "highlight": "HELP WHEN YOU NEED IT"
+    "roadsideAssistance": {
+      "title": "Roadside Assistance & Workshop",
+      "description": "Tyre and battery replacement and fuel delivery at the breakdown location. A duty mechanic is available at our workshop.",
+      "highlight": "ROADSIDE HELP ON THE SPOT"
     },
     "transport": {
-      "title": "Vehicle Transport",
-      "description": "Reliable transportation of vehicles up to 3.5 tonnes using a dedicated trailer.",
-      "highlight": "UP TO 3.5 TONNES"
+      "title": "Vehicle & Machinery Transport",
+      "description": "Transport of vehicles up to 3.5 tonnes, motorcycles and various types of machinery by arrangement, across Germany and the EU.",
+      "highlight": "GERMANY & EU"
     },
-    "experience": {
-      "title": "Experience & Versatility",
-      "description": "Years of experience transporting different types of vehicles with care and attention.",
-      "highlight": "EXPERIENCE YOU CAN TRUST"
+    "storage": {
+      "title": "Vehicle Storage",
+      "description": "If needed, we can temporarily store your vehicle until collection or onward transport has been arranged.",
+      "highlight": "STORAGE BY ARRANGEMENT"
     }
   }
 },
@@ -77,6 +85,23 @@
     "photo11": "Vehicle transport – photo 11",
     "additional": "Vehicle transport by PKW Transport NRW"
   }
-}
-
+},
+  "Contact": {
+    "eyebrow": "CONTACT & ENQUIRIES",
+    "headingLead": "Get in touch –",
+    "heading": "Book your vehicle transport",
+    "description": "Whether you need roadside assistance or a planned vehicle transport, we're based in Essen and work across Germany and the EU. Give us a call to discuss your needs.",
+    "callNow": "Call now",
+    "sendRequest": "Send an SMS enquiry"
+  },
+  "Footer": {
+    "home": "Back to home",
+    "navHome": "Home",
+    "tagline": "Towing, roadside assistance and vehicle transport from Essen.",
+    "navigationLabel": "Footer navigation",
+    "services": "Services",
+    "gallery": "Gallery",
+    "contact": "Contact",
+    "copyright": "© {year} PKW Transport NRW. All rights reserved."
+  }
 }

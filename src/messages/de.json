@@ -31,29 +31,37 @@
     "mapHint": "NUTZEN SIE UNSERE LIVE-KARTE, UM ZU SEHEN, WIE SCHNELL WIR BEI IHNEN SIND."
   },
 
+  "Stats": {
+    "label": "PKW Transport NRW in Zahlen",
+    "experience": "Jahre Erfahrung",
+    "availability": "Erreichbarkeit",
+    "interventions": "Erfolgreiche Einsätze",
+    "international": "Internationaler Transport"
+  },
+
   "Services": {
     "eyebrow": "UNSERE LEISTUNGEN",
     "heading": "Unsere Leistungen",
     "cards": {
-      "germanyEu": {
-        "title": "Transport in Deutschland & der EU",
-        "description": "Von Essen aus transportieren wir Fahrzeuge vor Ort, deutschlandweit und in der gesamten EU.",
-        "highlight": "VON ESSEN DURCH EUROPA"
+      "recovery": {
+        "title": "Abschleppdienst & Bergung",
+        "description": "Wir schleppen Fahrzeuge ab und bergen sie aus Gräben sowie aus Garagen mit niedriger Durchfahrtshöhe.",
+        "highlight": "BERGUNG AUCH BEI SCHWIERIGER ZUFAHRT"
       },
-      "mechanic": {
-        "title": "Mechaniker im Notdienst",
-        "description": "Technische Hilfe, wenn Sie unterwegs Unterstützung für Ihr Fahrzeug benötigen.",
-        "highlight": "HILFE, WENN SIE SIE BRAUCHEN"
+      "roadsideAssistance": {
+        "title": "Pannenhilfe & Notdienst",
+        "description": "Reifen- und Batteriewechsel sowie Kraftstofflieferung direkt vor Ort. In unserer Werkstatt steht ein diensthabender Mechaniker zur Verfügung.",
+        "highlight": "HILFE BEI PANNEN VOR ORT"
       },
       "transport": {
-        "title": "Fahrzeugtransport",
-        "description": "Zuverlässiger Transport von Fahrzeugen bis 3,5 Tonnen mit einem geeigneten Anhänger.",
-        "highlight": "BIS 3,5 TONNEN"
+        "title": "Fahrzeug- & Maschinentransport",
+        "description": "Transport von Fahrzeugen bis 3,5 t, Motorrädern und verschiedenen Maschinen nach Absprache – deutschlandweit und in der EU.",
+        "highlight": "DEUTSCHLAND & EU"
       },
-      "experience": {
-        "title": "Erfahrung & Vielseitigkeit",
-        "description": "Langjährige Erfahrung beim sorgfältigen Transport verschiedenster Fahrzeugarten.",
-        "highlight": "ERFAHRUNG, AUF DIE SIE ZÄHLEN KÖNNEN"
+      "storage": {
+        "title": "Fahrzeugaufbewahrung",
+        "description": "Bei Bedarf können wir Ihr Fahrzeug vorübergehend bei uns unterbringen, bis die Abholung oder der weitere Transport organisiert ist.",
+        "highlight": "AUFBEWAHRUNG NACH ABSPRACHE"
       }
     }
   },
@@ -76,5 +84,23 @@
       "photo11": "Fahrzeugtransport – Aufnahme 11",
       "additional": "Fahrzeugtransport von PKW Transport NRW"
     }
+  },
+  "Contact": {
+    "eyebrow": "KONTAKT & ANFRAGE",
+    "headingLead": "Kontakt aufnehmen –",
+    "heading": "Fahrzeugtransport buchen",
+    "description": "Ob Pannenhilfe oder geplanter Fahrzeugtransport: Von Essen aus sind wir in Deutschland und der EU für Sie unterwegs. Rufen Sie uns an und besprechen Sie Ihr Anliegen direkt.",
+    "callNow": "Jetzt anrufen",
+    "sendRequest": "Anfrage per SMS"
+  },
+  "Footer": {
+    "home": "Zur Startseite",
+    "navHome": "Startseite",
+    "tagline": "Abschleppdienst, Pannenhilfe und Fahrzeugtransport aus Essen.",
+    "navigationLabel": "Navigation im Footer",
+    "services": "Leistungen",
+    "gallery": "Galerie",
+    "contact": "Kontakt",
+    "copyright": "© {year} PKW Transport NRW. Alle Rechte vorbehalten."
   }
 }

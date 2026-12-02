@@ -31,7 +31,7 @@ const starts = [0, 2, 4, 6, 8, 10];
 const DOMINO_DELAY = 200;
 
 // Pauza između početaka valova
-const WAVE_INTERVAL = 16000;
+const WAVE_INTERVAL = 10000;
 
 // Prvi val nakon ulaska galerije u ekran
 const FIRST_WAVE_DELAY = 1500;

@@ -1,20 +1,14 @@
-
-import {
-  MapPinned,
-  Wrench,
-  CarFront,
-  ShieldCheck,
-} from "lucide-react";
+import { Truck, Wrench, CarFront, Warehouse } from "lucide-react";
 
 export const services = [
   {
     number: "01",
-    translationKey: "germanyEu",
-    icon: MapPinned,
+    translationKey: "recovery",
+    icon: Truck,
   },
   {
     number: "02",
-    translationKey: "mechanic",
+    translationKey: "roadsideAssistance",
     icon: Wrench,
   },
   {
@@ -24,8 +18,8 @@ export const services = [
   },
   {
     number: "04",
-    translationKey: "experience",
-    icon: ShieldCheck,
+    translationKey: "storage",
+    icon: Warehouse,
   },
 ] as const;
 
