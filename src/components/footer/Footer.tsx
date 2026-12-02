@@ -41,7 +41,7 @@ export default function Footer() {
                 <li key={href}>
                   <a
                     href={href}
-                    className="text-base font-medium text-slate-100 transition-colors hover:text-amber-400 focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-400"
+                    className="text-base font-medium text-cyan-400 transition-colors hover:text-amber-400 focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-400"
                   >
                     {label}
                   </a>

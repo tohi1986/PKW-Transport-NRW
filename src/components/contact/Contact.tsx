@@ -38,23 +38,20 @@ export default function Contact() {
           <div className="relative z-10 order-3 grid grid-cols-2 gap-3 md:order-none md:mt-8 md:flex md:flex-wrap xl:gap-4">
             <a
               href={contact.phoneHref}
-              className="inline-flex min-h-14 min-w-0 flex-1 flex-col items-center justify-center gap-1.5 rounded-xl md:min-w-auto md:flex-row md:gap-3 bg-amber-400 px-2 py-3 text-center text-xs font-bold min-[380px]:text-sm md:px-5 md:py-4 md:text-base text-slate-950 shadow-[0_8px_32px_rgba(245,158,11,0.2)] transition-colors hover:bg-amber-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-400 2xl:text-lg"
+              className="inline-flex min-h-11 min-w-0 flex-1 items-center justify-center gap-2 rounded-lg bg-amber-400 px-2 py-2 text-center text-xs font-bold leading-snug text-slate-950 shadow-[0_8px_24px_rgba(245,158,11,0.16)] transition-colors hover:bg-amber-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-400 min-[380px]:text-sm md:min-w-auto md:text-sm lg:px-4 lg:py-2.5 lg:text-base"
             >
-              <Phone size={23} className="shrink-0" aria-hidden="true" />
-              <span className="flex flex-col items-center gap-0.5">
-                <span>{t("callNow")}</span>
-                <span dir="ltr" className="whitespace-nowrap text-[11px] font-semibold min-[380px]:text-xs md:text-sm">
-                  {contact.phoneDisplay}
-                </span>
+              <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-slate-950 text-cyan-400" aria-hidden="true">
+                <Phone size={15} fill="currentColor" />
               </span>
+              <span className="min-w-0">{t("callNow")}</span>
             </a>
 
             <a
               href={contact.smsHref}
-              className="inline-flex min-h-14 min-w-0 flex-1 flex-col items-center justify-center gap-1.5 rounded-xl md:min-w-auto md:flex-row md:gap-3 border border-amber-400 bg-slate-950/60 px-2 py-3 text-center text-xs font-bold min-[380px]:text-sm md:px-5 md:py-4 md:text-base text-cyan-400 transition-colors hover:bg-amber-400/10 hover:text-cyan-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-400 2xl:text-lg"
+              className="inline-flex min-h-11 min-w-0 flex-1 items-center justify-center gap-2 rounded-lg border border-amber-400 bg-slate-950/60 px-2 py-2 text-center text-xs font-bold leading-snug text-cyan-400 transition-colors hover:bg-amber-400/10 hover:text-cyan-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-400 min-[380px]:text-sm md:min-w-auto md:text-sm lg:px-4 lg:py-2.5 lg:text-base"
             >
-              <MessageSquare size={23} className="shrink-0" aria-hidden="true" />
-              {t("sendRequest")}
+              <MessageSquare size={18} className="shrink-0" aria-hidden="true" />
+              <span className="min-w-0">{t("sendRequest")}</span>
             </a>
           </div>
         </div>
