@@ -48,7 +48,7 @@ export default function Services() {
               alt=""
               fill
               sizes="100vw"
-              className="object-cover object-center lg:object-[center_25%]"
+              className="object-cover object-center lg:object-[center_30%]"
             />
 
             {/* TOP BLACK FADE */}

@@ -7,8 +7,8 @@ import styles from "./Stats.module.css";
 const targets = { experience: 5, interventions: 9000 };
 const duration = 2600;
 const stepDelay = 120;
-const startDelay = 500;
-const visibilityThreshold = 0.8;
+const startDelay = 300;
+const visibilityThreshold = 0.25;
 
 function countAt(elapsed: number, target: number, delay = 0) {
   const progress = Math.min(1, Math.max(0, (elapsed - delay) / duration));
@@ -162,7 +162,7 @@ export default function Stats() {
             className={`flex min-w-0 flex-col items-center justify-start px-1.5 text-center sm:px-5 ${index > 0 ? "border-s border-amber-400/20" : ""} ${phase === "pending" ? styles.pending : phase === "revealed" ? styles.reveal : ""}`}
             style={{ animationDelay: `${index * stepDelay}ms` }}
           >
-            <dt className="order-2 mt-2 text-[10px] font-semibold leading-snug text-cyan-400 [overflow-wrap:anywhere] min-[380px]:text-[11px] sm:mt-3 sm:text-sm md:text-base">
+            <dt className="order-2 mt-2 text-[10px] font-semibold leading-snug text-cyan-400 wrap-anywhere min-[380px]:text-[11px] sm:mt-3 sm:text-sm md:text-base">
               {t(stat.key)}
             </dt>
 
