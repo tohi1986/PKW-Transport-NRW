@@ -9,6 +9,7 @@ import {
 } from "react";
 
 import { useLocale, useTranslations } from "next-intl";
+import { ESSEN_LOCATION } from "@/config/map";
 
 import { Map, Marker, setWorkerUrl } from "maplibre-gl";
 
@@ -83,7 +84,7 @@ export default function ServiceMap() {
 
     const map = new Map({
       container: mapContainer.current,
-      center: savedState?.center ?? [7.0116, 51.4556],
+      center: savedState?.center ?? ESSEN_LOCATION,
       zoom: savedState?.zoom ?? 13,
       minZoom: 8,
       maxZoom: 18,
@@ -125,7 +126,7 @@ export default function ServiceMap() {
       anchor: "bottom",
       rotationAlignment: "map",
     })
-      .setLngLat([7.0116, 51.4556])
+      .setLngLat(ESSEN_LOCATION)
       .addTo(map);
 
     // Long press od 1 sekunde
