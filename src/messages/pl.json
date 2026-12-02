@@ -43,25 +43,25 @@
   "eyebrow": "NASZA OFERTA",
   "heading": "Nasze usługi",
   "cards": {
-    "germanyEu": {
-      "title": "Transport w Niemczech i UE",
-      "description": "Z siedzibą w Essen realizujemy transport pojazdów lokalnie, na terenie całych Niemiec i Unii Europejskiej.",
-      "highlight": "Z ESSEN DO CAŁEJ EUROPY"
+    "recovery": {
+      "title": "Holowanie i wydobywanie pojazdów",
+      "description": "Holujemy pojazdy oraz wydobywamy je z rowów i garaży o niskim prześwicie wjazdu.",
+      "highlight": "POMOC TAKŻE W TRUDNO DOSTĘPNYCH MIEJSCACH"
     },
-    "mechanic": {
-      "title": "Mechanik na wezwanie",
-      "description": "Pomoc techniczna, gdy potrzebujesz wsparcia z pojazdem w trasie.",
-      "highlight": "POMOC, GDY JEJ POTRZEBUJESZ"
+    "roadsideAssistance": {
+      "title": "Pomoc drogowa i mechanik na wezwanie",
+      "description": "Wymiana opon i akumulatorów, dostawa paliwa oraz pomoc dyżurnego mechanika – bezpośrednio na miejscu.",
+      "highlight": "POMOC W RAZIE AWARII"
     },
     "transport": {
-      "title": "Transport pojazdów",
-      "description": "Niezawodny transport pojazdów o masie do 3,5 tony na odpowiedniej przyczepie.",
-      "highlight": "DO 3,5 TONY"
+      "title": "Transport pojazdów i maszyn",
+      "description": "Transport pojazdów do 3,5 tony, motocykli i różnego rodzaju maszyn po uzgodnieniu – w Niemczech i UE.",
+      "highlight": "NIEMCY I UE"
     },
-    "experience": {
-      "title": "Doświadczenie i wszechstronność",
-      "description": "Wieloletnie doświadczenie w starannym transporcie różnych typów pojazdów.",
-      "highlight": "DOŚWIADCZENIE, KTÓREMU MOŻESZ ZAUFAĆ"
+    "storage": {
+      "title": "Przechowywanie pojazdów",
+      "description": "W razie potrzeby możemy tymczasowo przechować Twój pojazd do czasu odbioru lub zorganizowania dalszego transportu.",
+      "highlight": "PRZECHOWYWANIE PO UZGODNIENIU"
     }
   }
 },

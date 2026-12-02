@@ -43,25 +43,25 @@
   "eyebrow": "SUNDUĞUMUZ HİZMETLER",
   "heading": "Hizmetlerimiz",
   "cards": {
-    "germanyEu": {
-      "title": "Almanya ve AB'de Araç Taşıma",
-      "description": "Essen merkezli olarak şehir içinde, Almanya genelinde ve Avrupa Birliği ülkelerinde araç taşıma hizmeti sunuyoruz.",
-      "highlight": "ESSEN'DEN AVRUPA'YA"
+    "recovery": {
+      "title": "Çekici ve Araç Kurtarma",
+      "description": "Araçları çekiyor, hendeklerden ve alçak girişli garajlardan kurtarıyoruz.",
+      "highlight": "ZOR ULAŞILAN YERLERDEN KURTARMA"
     },
-    "mechanic": {
-      "title": "Çağrı Üzerine Tamirci",
-      "description": "Yolda aracınız için teknik yardıma ihtiyaç duyduğunuzda destek sağlıyoruz.",
-      "highlight": "İHTİYACINIZ OLDUĞUNDA YANINIZDAYIZ"
+    "roadsideAssistance": {
+      "title": "Yol Yardımı ve Acil Servis",
+      "description": "Lastik ve akü değişimi, yakıt ulaştırma ve nöbetçi tamirci ile bulunduğunuz yerde yardım.",
+      "highlight": "YOLDA KALDIĞINIZDA YARDIM"
     },
     "transport": {
-      "title": "Araç Taşıma",
-      "description": "Uygun bir römorkla 3,5 tona kadar araçların güvenilir şekilde taşınması.",
-      "highlight": "3,5 TONA KADAR"
+      "title": "Araç ve Makine Taşımacılığı",
+      "description": "3,5 tona kadar araçlar, motosikletler ve çeşitli makineler için anlaşmaya bağlı olarak Almanya ve AB genelinde taşıma.",
+      "highlight": "ALMANYA VE AB"
     },
-    "experience": {
-      "title": "Deneyim ve Çok Yönlülük",
-      "description": "Farklı araç türlerini özenle taşıma konusunda uzun yıllara dayanan deneyim.",
-      "highlight": "GÜVENEBİLECEĞİNİZ DENEYİM"
+    "storage": {
+      "title": "Araç Muhafazası",
+      "description": "Gerektiğinde aracınızı teslim alma veya sonraki taşıma işlemi düzenlenene kadar geçici olarak muhafaza edebiliriz.",
+      "highlight": "ANLAŞMAYA BAĞLI MUHAFAZA"
     }
   }
 },

@@ -39,8 +39,8 @@ export default function Footer() {
               alt="PKW Transport NRW"
               width={2172}
               height={724}
-              sizes="(max-width: 640px) 192px, (max-width: 1280px) 224px, 272px"
-              className="h-auto w-48 sm:w-56 xl:w-68"
+              sizes="(max-width: 1279px) 240px, 272px"
+              className="h-auto w-60 max-w-full xl:w-68"
             />
           </Link>
 
