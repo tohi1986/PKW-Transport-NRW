@@ -91,19 +91,8 @@
     "headingLead": "Get in touch –",
     "heading": "Book your vehicle transport",
     "description": "Whether you need roadside assistance or a planned vehicle transport, we're based in Essen and work across Germany and the EU. Give us a call to discuss your needs.",
-    "benefit1": "Vehicles up to 3.5 t",
-    "benefit2": "Germany & EU",
-    "benefit3": "Roadside assistance",
     "callNow": "Call now",
-    "sendRequest": "Send an SMS enquiry",
-    "detailsHeading": "Get in touch",
-    "phoneLabel": "Phone",
-    "locationLabel": "Based in",
-    "locationValue": "Essen, NRW",
-    "areaLabel": "Service area",
-    "areaValue": "Germany & EU",
-    "availabilityLabel": "Availability",
-    "availabilityValue": "24/7"
+    "sendRequest": "Send an SMS enquiry"
   },
   "Footer": {
     "home": "Back to home",
@@ -113,7 +102,6 @@
     "services": "Services",
     "gallery": "Gallery",
     "contact": "Contact",
-    "copyright": "© {year} PKW Transport NRW. All rights reserved.",
-    "location": "Essen, North Rhine-Westphalia"
+    "copyright": "© {year} PKW Transport NRW. All rights reserved."
   }
 }

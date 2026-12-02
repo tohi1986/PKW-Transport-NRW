@@ -91,19 +91,8 @@
     "headingLead": "Bize ulaşın –",
     "heading": "Araç taşımanızı planlayın",
     "description": "Yol yardımı veya planlı araç taşıma için Essen merkezli olarak Almanya ve AB genelinde hizmet veriyoruz. İhtiyaçlarınızı görüşmek için bizi arayın.",
-    "benefit1": "3,5 tona kadar araçlar",
-    "benefit2": "Almanya ve AB",
-    "benefit3": "Yol yardımı",
     "callNow": "Hemen ara",
-    "sendRequest": "SMS ile talep gönder",
-    "detailsHeading": "Doğrudan iletişim",
-    "phoneLabel": "Telefon",
-    "locationLabel": "Merkez",
-    "locationValue": "Essen, NRW",
-    "areaLabel": "Hizmet bölgesi",
-    "areaValue": "Almanya ve AB",
-    "availabilityLabel": "Ulaşılabilirlik",
-    "availabilityValue": "7/24"
+    "sendRequest": "SMS ile talep gönder"
   },
   "Footer": {
     "home": "Ana sayfaya dön",
@@ -113,7 +102,6 @@
     "services": "Hizmetler",
     "gallery": "Galeri",
     "contact": "İletişim",
-    "copyright": "© {year} PKW Transport NRW. Tüm hakları saklıdır.",
-    "location": "Essen, Kuzey Ren-Vestfalya"
+    "copyright": "© {year} PKW Transport NRW. Tüm hakları saklıdır."
   }
 }

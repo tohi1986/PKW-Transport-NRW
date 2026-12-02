@@ -1,22 +1,14 @@
 import Image from "next/image";
 import { useTranslations } from "next-intl";
-import { MessageSquare, Phone } from "lucide-react";
-import { contact } from "@/components/contact/contact.data";
 
 export default function Footer() {
   const t = useTranslations("Footer");
-  const tContact = useTranslations("Contact");
 
   const navigation = [
     { href: "#home", label: t("navHome") },
     { href: "#services", label: t("services") },
     { href: "#gallery", label: t("gallery") },
     { href: "#contact", label: t("contact") },
-  ];
-
-  const contactLinks = [
-    { href: contact.phoneHref, icon: Phone, label: tContact("callNow") },
-    { href: contact.smsHref, icon: MessageSquare, label: tContact("sendRequest") },
   ];
 
   return (
@@ -57,25 +49,10 @@ export default function Footer() {
               ))}
             </ul>
           </nav>
-
-          <div className="flex shrink-0 items-center gap-3 xl:border-s xl:border-white/25 xl:ps-8">
-            {contactLinks.map(({ href, icon: Icon, label }) => (
-              <a
-                key={href}
-                href={href}
-                aria-label={label}
-                title={label}
-                className="flex size-12 items-center justify-center rounded-lg border border-amber-400/80 text-cyan-400 transition-colors hover:bg-amber-400 hover:text-slate-950 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-400"
-              >
-                <Icon size={24} aria-hidden="true" />
-              </a>
-            ))}
-          </div>
         </div>
 
-        <div className="mt-7 flex flex-col items-center gap-2 border-t border-white/10 pt-5 text-center text-xs text-slate-400 sm:flex-row sm:justify-between sm:pr-20 sm:text-start">
+        <div className="mt-7 border-t border-white/10 pt-5 text-center text-xs text-slate-400">
           <p>{t("copyright", { year: new Date().getFullYear() })}</p>
-          <p className="font-bold text-cyan-400">{t("location")}</p>
         </div>
       </div>
     </footer>
