@@ -6,6 +6,21 @@ UVIJEK SE SJETI: u novoj komponenti krenuti od **mobile-first** pristupa.
 
 
 
+
+# KONVENCIJE IMENOVANJA
+
+| Vrsta            | Konvencija | Primjer            |
+| ---------------- | ---------- | ------------------ |
+| React komponente | PascalCase | `SiteHeader.tsx`   |
+| Pomoćne funkcije | camelCase  | `mapState.ts`      |
+| Direktoriji      | lowercase  | `components/map/`  |
+| CSS moduli       | PascalCase | `Stats.module.css` |
+| Podaci           | lowercase  | `services.data.ts` |
+
+
+
+
+
 Koristiš oboje, ali za različite stvari:
 
 Container
@@ -328,12 +343,3 @@ Znači:
 
 ---
 
-# KONVENCIJE IMENOVANJA
-
-| Vrsta            | Konvencija | Primjer            |
-| ---------------- | ---------- | ------------------ |
-| React komponente | PascalCase | `SiteHeader.tsx`   |
-| Pomoćne funkcije | camelCase  | `mapState.ts`      |
-| Direktoriji      | lowercase  | `components/map/`  |
-| CSS moduli       | PascalCase | `Stats.module.css` |
-| Podaci           | lowercase  | `services.data.ts` |
