@@ -55,14 +55,13 @@ export default function ServiceMap() {
   const [gpsError, setGpsError] = useState(false);
   const [userCoordinates, setUserCoordinates] = useState<Coordinates | null>(null);
   const vehicleLive = tracking.status === "live";
-  const { state: routeState, calculate: calculateRoute, reset: resetRoute } = useRouteEstimate(vehicleLive);
+  const routeState = useRouteEstimate(vehicleLive, userCoordinates);
 
   const placeUserMarker = useCallback((lng: number, lat: number) => {
     const map = mapRef.current;
 
     if (!map || !isCoordinates([lng, lat])) return;
 
-    resetRoute();
     setUserCoordinates([lng, lat]);
     userMarkerRef.current?.remove();
 
@@ -83,7 +82,7 @@ export default function ServiceMap() {
     setGpsError(false);
     setAddressError("");
     setAddressOpen(false);
-  }, [resetRoute]);
+  }, []);
 
   useEffect(() => {
     if (!mapContainer.current || !mapRoot.current) return;
@@ -114,13 +113,6 @@ export default function ServiceMap() {
         .addTo(map);
     }
 
-    function restoreUserCoordinates() {
-      const point = userMarkerRef.current?.getLngLat();
-      if (point) setUserCoordinates([point.lng, point.lat]);
-    }
-
-    map.once("load", restoreUserCoordinates);
-
     function handleMapMoveEnd(event: MapEventType["moveend"] & { vehicleTrackingMove?: boolean }) {
       if (!event.vehicleTrackingMove) saveMapState(map, userMarkerRef.current);
     }
@@ -131,7 +123,6 @@ export default function ServiceMap() {
     const cleanupLongPress = setupMapLongPress(map, placeUserMarker);
 
     return () => {
-      map.off("load", restoreUserCoordinates);
       map.off("moveend", handleMapMoveEnd);
       cleanupLongPress();
       cleanupAttribution();
@@ -213,16 +204,6 @@ export default function ServiceMap() {
     else map.once("idle", renderRoute);
     return () => { map.off("idle", renderRoute); };
   }, [routeState]);
-
-  function handleFocusVehicle() {
-    const map = mapRef.current;
-    if (!map || tracking.status !== "live") return;
-
-    map.easeTo(
-      { center: tracking.coordinates, zoom: Math.max(map.getZoom(), 13) },
-      { vehicleTrackingMove: true },
-    );
-  }
 
   function handleGps() {
     setGpsError(false);
@@ -328,15 +309,9 @@ export default function ServiceMap() {
         isSearchingAddress={isSearchingAddress}
         addressError={addressError}
         gpsError={gpsError}
-        vehicleLive={vehicleLive}
-        routePanel={userCoordinates && !addressOpen && (
-          <RouteEstimatePanel
-            vehicleLive={vehicleLive}
-            state={routeState}
-            onCalculate={() => calculateRoute(userCoordinates)}
-          />
+        routeOverlay={userCoordinates && (
+          <RouteEstimatePanel vehicleLive={vehicleLive} state={routeState} />
         )}
-        onFocusVehicle={handleFocusVehicle}
         onGpsClick={handleGps}
         onAddressOpen={() => {
           setAddressError("");

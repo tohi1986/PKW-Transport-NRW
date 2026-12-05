@@ -7,19 +7,16 @@ import {
   Keyboard,
   LocateFixed,
   Search,
-  Truck,
 } from "lucide-react";
 
 type LocationPanelProps = {
   controls: ReactNode;
-  routePanel: ReactNode;
+  routeOverlay: ReactNode;
   addressOpen: boolean;
   address: string;
   isSearchingAddress: boolean;
   addressError: string;
   gpsError: boolean;
-  vehicleLive: boolean;
-  onFocusVehicle: () => void;
 
   onGpsClick: () => void;
   onAddressOpen: () => void;
@@ -30,14 +27,12 @@ type LocationPanelProps = {
 
 export default function LocationPanel({
   controls,
-  routePanel,
+  routeOverlay,
   addressOpen,
   address,
   isSearchingAddress,
   addressError,
   gpsError,
-  vehicleLive,
-  onFocusVehicle,
   onGpsClick,
   onAddressOpen,
   onAddressClose,
@@ -57,6 +52,11 @@ export default function LocationPanel({
         shadow-[0_-6px_24px_rgba(0,0,0,0.25)]
       "
     >
+      {routeOverlay && (
+        <div className="pointer-events-none absolute inset-x-2 bottom-full mb-14 flex justify-center">
+          {routeOverlay}
+        </div>
+      )}
       <div className="absolute right-2 bottom-full mb-2 flex items-center gap-2">
         {controls}
       </div>
@@ -209,7 +209,7 @@ export default function LocationPanel({
             </button>
           </form>
         ) : (
-          <div className={`grid gap-2 ${vehicleLive ? "grid-cols-3" : "grid-cols-2"}`}>
+          <div className="grid grid-cols-2 gap-2">
             <button
               type="button"
               onClick={onGpsClick}
@@ -249,21 +249,17 @@ export default function LocationPanel({
 
               {t("useAddress")}
             </button>
-            {vehicleLive && (
-              <button
-                type="button"
-                onClick={onFocusVehicle}
-                aria-label={t("showVehicle")}
-                className="flex h-8 min-w-0 items-center justify-center gap-1.5 rounded-md border border-cyan-500/40 bg-slate-950/25 px-2 text-xs font-semibold text-cyan-300 transition-colors hover:bg-cyan-500/15"
-              >
-                <Truck size={14} className="shrink-0 text-cyan-400" aria-hidden="true" />
-                {t("vehicle")}
-              </button>
-            )}
+
           </div>
         )}
 
-        {routePanel}
+        <p className="mt-1 text-center text-[10px] leading-snug text-slate-300">
+          {t.rich("routePrivacyAuto", {
+            provider: (chunks) => (
+              <a href="https://www.geoapify.com/privacy-policy/" target="_blank" rel="noopener noreferrer" className="text-cyan-300 underline">{chunks}</a>
+            ),
+          })}
+        </p>
 
         {gpsError && (
           <p className="mt-1 text-[10px] text-red-300">

@@ -33,7 +33,8 @@ export function showMapRoute(map: Map, route: RouteEstimate) {
   }
   const height = map.getContainer().clientHeight;
   const panel = map.getContainer().parentElement?.querySelector(".map-location-panel");
-  const bottom = Math.min((panel?.clientHeight ?? 50) + 32, Math.floor(height * 0.42));
+  const overlay = panel?.querySelector("[data-route-estimate-overlay]");
+  const bottom = Math.min((panel?.clientHeight ?? 50) + 64 + (overlay?.clientHeight ?? 0), Math.floor(height * 0.45));
   const top = Math.min(115, Math.floor(height * 0.3));
   map.fitBounds(bounds, { padding: { left: 36, right: 36, top, bottom }, maxZoom: 14, duration: 500 });
 }

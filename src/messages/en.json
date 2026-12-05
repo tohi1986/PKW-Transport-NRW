@@ -25,23 +25,20 @@
     "useAddress": "Address",
     "addressNotFound": "Address not found.",
     "gpsError": "Could not determine your location.",
-    "vehicle": "Vehicle",
-    "showVehicle": "Show the live vehicle location",
     "fullscreenMap": "Fullscreen map",
     "enterFullscreen": "Enter fullscreen",
     "exitFullscreen": "Exit fullscreen",
-    "routeCalculate": "Calculate route",
-    "routeRefresh": "Refresh",
     "routeLoading": "Calculating…",
     "routeOffline": "Live vehicle position currently unavailable.",
     "routeMinutes": "approx. {minutes} min",
     "routeHours": "approx. {hours} h {minutes} min",
     "routeEstimateNote": "Estimated driving time if departing now",
-    "routePrivacy": "Both GPS points are shared for routing with",
     "routeError_vehicle_offline": "Live vehicle position currently unavailable.",
     "routeError_rate_limited": "Please wait and try again.",
     "routeError_no_route": "No route found.",
-    "routeError_unavailable": "Route calculation currently unavailable."
+    "routeError_unavailable": "Route calculation currently unavailable.",
+    "routePrivacyAuto": "Selecting a location shares GPS points with <provider>Geoapify</provider>.",
+    "routeExpired": "Select your location again for a new estimate."
   },
 
   "Hero": {

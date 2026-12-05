@@ -1,21 +1,17 @@
 "use client";
 
-import { Route } from "lucide-react";
+import { Clock, Route } from "lucide-react";
 import { useFormatter, useTranslations } from "next-intl";
 import type { useRouteEstimate } from "./useRouteEstimate";
 
 type Props = {
   vehicleLive: boolean;
-  state: ReturnType<typeof useRouteEstimate>["state"];
-  onCalculate: () => void;
+  state: ReturnType<typeof useRouteEstimate>;
 };
 
-export default function RouteEstimatePanel({ vehicleLive, state, onCalculate }: Props) {
+export default function RouteEstimatePanel({ vehicleLive, state }: Props) {
   const t = useTranslations("Map");
   const format = useFormatter();
-
-  if (!vehicleLive) return <p className="mt-1 text-[10px] text-slate-300">{t("routeOffline")}</p>;
-
   const result = state.status === "ok" ? state.estimate : null;
   const minutes = result ? Math.ceil(result.durationSeconds / 60) : 0;
   const duration = minutes >= 60
@@ -23,33 +19,37 @@ export default function RouteEstimatePanel({ vehicleLive, state, onCalculate }: 
     : t("routeMinutes", { minutes: format.number(minutes) });
 
   return (
-    <div className="mt-1.5 border-t border-cyan-400/25 pt-1.5">
-      <div className="flex items-center justify-between gap-2">
-        <button
-          type="button"
-          disabled={state.status === "loading"}
-          onClick={onCalculate}
-          className="flex min-h-8 shrink-0 items-center justify-center gap-1.5 rounded-md border border-cyan-400/60 bg-slate-950/60 px-2 text-xs font-semibold text-cyan-300 hover:bg-cyan-500/15 disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-cyan-400"
-        >
-          <Route size={15} aria-hidden="true" />
-          {t(state.status === "loading" ? "routeLoading" : result ? "routeRefresh" : "routeCalculate")}
-        </button>
-        <div className="min-w-0 text-end text-[11px] leading-snug" role="status" aria-live="polite">
-          {result && (
-            <>
-              <span className="font-bold text-amber-400">{format.number(result.distanceMeters / 1000, { maximumFractionDigits: 1 })} km</span>
-              <span className="mx-1.5 text-slate-400" aria-hidden="true">·</span>
-              <span className="font-bold text-cyan-300">{duration}</span>
-              <p className="text-[10px] text-slate-200">{t("routeEstimateNote")}</p>
-            </>
-          )}
-          {state.status === "error" && <p className="text-[10px] text-amber-200">{t(`routeError_${state.error}`)}</p>}
-        </div>
-      </div>
-      <p className="mt-1 text-[10px] leading-snug text-slate-300">
-        {t("routePrivacy")} <a href="https://www.geoapify.com/privacy-policy/" target="_blank" rel="noopener noreferrer" className="text-cyan-300 underline">Geoapify</a>.
-        {result && <> · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer" className="text-cyan-300 underline">© OpenStreetMap</a></>}
-      </p>
+    <div
+      data-route-estimate-overlay
+      role="status"
+      aria-live="polite"
+      className="w-fit max-w-full rounded-lg border border-cyan-400/50 bg-slate-950/85 px-3 py-1.5 text-center shadow-[0_0_14px_rgba(34,211,238,0.12)] backdrop-blur-md"
+    >
+      {!vehicleLive ? (
+        <p className="text-[11px] font-semibold text-amber-300">{t("routeOffline")}</p>
+      ) : result ? (
+        <>
+          <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-sm font-bold sm:text-base">
+            <span className="inline-flex items-center gap-1.5 text-amber-400">
+              <Route size={16} aria-hidden="true" />
+              <span dir="ltr">{format.number(result.distanceMeters / 1000, { maximumFractionDigits: 1 })} km</span>
+            </span>
+            <span className="inline-flex items-center gap-1.5 text-cyan-400">
+              <Clock size={16} aria-hidden="true" />
+              {duration}
+            </span>
+          </div>
+          <p className="mt-0.5 text-[10px] leading-snug text-slate-200">{t("routeEstimateNote")}</p>
+        </>
+      ) : state.status === "error" ? (
+        <p className="text-[11px] font-semibold text-amber-200">{t(`routeError_${state.error}`)}</p>
+      ) : state.status === "expired" ? (
+        <p className="text-[11px] font-semibold text-slate-200">{t("routeExpired")}</p>
+      ) : (
+        <p className="inline-flex items-center gap-1.5 text-xs font-semibold text-cyan-300">
+          <Route size={15} aria-hidden="true" /> {t("routeLoading")}
+        </p>
+      )}
     </div>
   );
 }

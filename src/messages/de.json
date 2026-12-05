@@ -25,23 +25,20 @@
     "useAddress": "Adresse",
     "addressNotFound": "Adresse nicht gefunden.",
     "gpsError": "Ihr Standort konnte nicht ermittelt werden.",
-    "vehicle": "Fahrzeug",
-    "showVehicle": "Live-Position des Fahrzeugs anzeigen",
     "fullscreenMap": "Karte im Vollbild",
     "enterFullscreen": "Vollbild öffnen",
     "exitFullscreen": "Vollbild beenden",
-    "routeCalculate": "Route berechnen",
-    "routeRefresh": "Aktualisieren",
     "routeLoading": "Berechne …",
     "routeOffline": "Live-Position derzeit nicht verfügbar.",
     "routeMinutes": "ca. {minutes} Min.",
     "routeHours": "ca. {hours} Std. {minutes} Min.",
     "routeEstimateNote": "Fahrzeit bei sofortiger Abfahrt (Schätzung)",
-    "routePrivacy": "Zur Routenberechnung gehen beide GPS-Punkte an",
     "routeError_vehicle_offline": "Das Fahrzeug ist derzeit nicht live verfügbar.",
     "routeError_rate_limited": "Bitte warten und erneut versuchen.",
     "routeError_no_route": "Keine Route gefunden.",
-    "routeError_unavailable": "Berechnung derzeit nicht verfügbar."
+    "routeError_unavailable": "Berechnung derzeit nicht verfügbar.",
+    "routePrivacyAuto": "Bei Standortwahl werden GPS-Punkte an <provider>Geoapify</provider> übermittelt.",
+    "routeExpired": "Für eine neue Schätzung Standort erneut wählen."
   },
 
   "Hero": {
