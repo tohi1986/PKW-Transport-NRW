@@ -5,7 +5,10 @@
     "navigationLabel": "Hauptnavigation"
   },
   "Layout": {
-    "liveTracking": "LIVE-FAHRZEUGORTUNG"
+    "liveTracking": "LIVE-FAHRZEUGORTUNG",
+    "trackingChecking": "ORTUNG WIRD GEPRÜFT",
+    "trackingOffline": "ORTUNG OFFLINE",
+    "trackingUnavailable": "ORTUNG NICHT VERFÜGBAR"
   },
   "Metadata": {
     "title": "Abschleppdienst Essen 24/7 | PKW Transport NRW",
@@ -21,7 +24,9 @@
     "addressPlaceholder": "Adresse eingeben…",
     "useAddress": "Adresse",
     "addressNotFound": "Adresse nicht gefunden.",
-    "gpsError": "Ihr Standort konnte nicht ermittelt werden."
+    "gpsError": "Ihr Standort konnte nicht ermittelt werden.",
+    "vehicle": "Fahrzeug",
+    "showVehicle": "Live-Position des Fahrzeugs anzeigen"
   },
 
   "Hero": {

@@ -5,7 +5,10 @@
     "navigationLabel": "التنقل الرئيسي"
   },
   "Layout": {
-    "liveTracking": "تتبع المركبة المباشر"
+    "liveTracking": "تتبع المركبة المباشر",
+    "trackingChecking": "جارٍ التحقق من التتبع",
+    "trackingOffline": "التتبع غير نشط",
+    "trackingUnavailable": "التتبع غير متاح"
   },
   "Metadata": {
     "title": "خدمة سحب السيارات في إيسن 24/7 | PKW Transport NRW",
@@ -21,7 +24,9 @@
     "addressPlaceholder": "أدخل عنوانك...",
     "useAddress": "العنوان",
     "addressNotFound": "لم يتم العثور على العنوان.",
-    "gpsError": "تعذر تحديد موقعك."
+    "gpsError": "تعذر تحديد موقعك.",
+    "vehicle": "المركبة",
+    "showVehicle": "عرض موقع المركبة المباشر"
   },
 
   "Hero": {

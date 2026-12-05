@@ -5,7 +5,10 @@
     "navigationLabel": "Nawigacja główna"
   },
   "Layout": {
-    "liveTracking": "ŚLEDZENIE POJAZDU NA ŻYWO"
+    "liveTracking": "ŚLEDZENIE POJAZDU NA ŻYWO",
+    "trackingChecking": "SPRAWDZANIE LOKALIZACJI",
+    "trackingOffline": "LOKALIZACJA OFFLINE",
+    "trackingUnavailable": "LOKALIZACJA NIEDOSTĘPNA"
   },
   "Metadata": {
     "title": "Pomoc drogowa Essen 24/7 | PKW Transport NRW",
@@ -21,7 +24,9 @@
     "addressPlaceholder": "Wpisz adres...",
     "useAddress": "Adres",
     "addressNotFound": "Nie znaleziono adresu.",
-    "gpsError": "Nie udało się ustalić lokalizacji."
+    "gpsError": "Nie udało się ustalić lokalizacji.",
+    "vehicle": "Pojazd",
+    "showVehicle": "Pokaż aktualną lokalizację pojazdu"
   },
 
   "Hero": {

@@ -27,6 +27,20 @@ Start returns a `session_id` UUID. Send JSON with `session_id`, numeric `latitud
 
 The Worker rejects expired, invalid, duplicate, or out-of-order fixes. It keeps one row per vehicle and considers positions older than 45 seconds offline. If the driver loses connectivity, the last published location expires rather than remaining live. No location history is intentionally collected; D1's built-in recovery may retain prior database states. Public GET data is public, not a private driver-only endpoint; publish a real location only with the driver's informed agreement while sharing is enabled. Do not record locations in logs. CORS is a browser policy, not an authorization boundary.
 
+## Website integration
+
+The Next.js site polls the public location endpoint every 15 seconds while its tab is visible. The header and MapLibre marker share one polling provider. The vehicle marker is removed for offline, stale, malformed, or failed responses. Polling resumes immediately when the tab becomes visible.
+
+The default location URL is configured in `src/config/map.ts`. For a different deployment, set `NEXT_PUBLIC_VEHICLE_LOCATION_URL` to the public GET endpoint before building. Do not set a tracker token in the frontend.
+
+For local testing, visit `http://localhost:3000` or `http://127.0.0.1:3000`. For a production domain or another test origin, configure the Worker's `WEB_ORIGINS` with the exact comma-separated origins (scheme, hostname and port, without a trailing slash). Include localhost if local testing should continue to work.
+
+Run the frontend response-validation tests with Node.js 24+:
+
+```bash
+node --test tests/vehicleTracking.test.mjs
+```
+
 ## Local tests
 
 From the repository root with Node.js 24+:

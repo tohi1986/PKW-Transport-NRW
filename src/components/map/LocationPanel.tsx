@@ -7,6 +7,7 @@ import {
   Keyboard,
   LocateFixed,
   Search,
+  Truck,
 } from "lucide-react";
 
 type LocationPanelProps = {
@@ -15,6 +16,8 @@ type LocationPanelProps = {
   isSearchingAddress: boolean;
   addressError: string;
   gpsError: boolean;
+  vehicleLive: boolean;
+  onFocusVehicle: () => void;
 
   onGpsClick: () => void;
   onAddressOpen: () => void;
@@ -29,6 +32,8 @@ export default function LocationPanel({
   isSearchingAddress,
   addressError,
   gpsError,
+  vehicleLive,
+  onFocusVehicle,
   onGpsClick,
   onAddressOpen,
   onAddressClose,
@@ -197,7 +202,7 @@ export default function LocationPanel({
             </button>
           </form>
         ) : (
-          <div className="grid grid-cols-2 gap-2">
+          <div className={`grid gap-2 ${vehicleLive ? "grid-cols-3" : "grid-cols-2"}`}>
             <button
               type="button"
               onClick={onGpsClick}
@@ -237,6 +242,17 @@ export default function LocationPanel({
 
               {t("useAddress")}
             </button>
+            {vehicleLive && (
+              <button
+                type="button"
+                onClick={onFocusVehicle}
+                aria-label={t("showVehicle")}
+                className="flex h-8 min-w-0 items-center justify-center gap-1.5 rounded-md border border-cyan-500/40 bg-slate-950/25 px-2 text-xs font-semibold text-cyan-300 transition-colors hover:bg-cyan-500/15"
+              >
+                <Truck size={14} className="shrink-0 text-cyan-400" aria-hidden="true" />
+                {t("vehicle")}
+              </button>
+            )}
           </div>
         )}
 

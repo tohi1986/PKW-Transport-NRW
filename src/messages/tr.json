@@ -5,7 +5,10 @@
     "navigationLabel": "Ana navigasyon"
   },
   "Layout": {
-    "liveTracking": "CANLI ARAÇ TAKİBİ"
+    "liveTracking": "CANLI ARAÇ TAKİBİ",
+    "trackingChecking": "KONUM KONTROL EDİLİYOR",
+    "trackingOffline": "TAKİP ÇEVRİMDIŞI",
+    "trackingUnavailable": "TAKİP KULLANILAMIYOR"
   },
   "Metadata": {
     "title": "Essen 7/24 Çekici Hizmeti | PKW Transport NRW",
@@ -21,7 +24,9 @@
     "addressPlaceholder": "Adresinizi girin...",
     "useAddress": "Adres",
     "addressNotFound": "Adres bulunamadı.",
-    "gpsError": "Konumunuz belirlenemedi."
+    "gpsError": "Konumunuz belirlenemedi.",
+    "vehicle": "Araç",
+    "showVehicle": "Aracın canlı konumunu göster"
   },
 
   "Hero": {

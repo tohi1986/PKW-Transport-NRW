@@ -11,7 +11,7 @@ import {
 import { useLocale, useTranslations } from "next-intl";
 import { ESSEN_LOCATION } from "@/config/map";
 
-import { Map, Marker, setWorkerUrl } from "maplibre-gl";
+import { Map, Marker, setWorkerUrl, type MapEventType } from "maplibre-gl";
 
 import "maplibre-gl/dist/maplibre-gl.css";
 
@@ -21,16 +21,21 @@ import { setupMapLongPress } from "./mapLongPress";
 import { setupMapAttribution } from "./mapAttribution";
 import LocationPanel from "./LocationPanel";
 import { readMapState, saveMapState } from "./mapState";
+import { useVehicleTracking } from "./VehicleTrackingProvider";
 
 setWorkerUrl("/maplibre/maplibre-gl-worker.mjs");
 
 export default function ServiceMap() {
   const t = useTranslations("Map");
   const locale = useLocale();
+  const tracking = useVehicleTracking();
 
   const mapContainer = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<Map | null>(null);
   const userMarkerRef = useRef<Marker | null>(null);
+  const vehicleMarkerRef = useRef<Marker | null>(null);
+  const userHasInteracted = useRef(false);
+  const didAutoCenter = useRef(false);
 
   const [addressOpen, setAddressOpen] = useState(false);
   const [address, setAddress] = useState("");
@@ -44,6 +49,7 @@ export default function ServiceMap() {
 
     if (!map) return;
 
+    userHasInteracted.current = true;
     userMarkerRef.current?.remove();
 
     userMarkerRef.current = new Marker({
@@ -81,6 +87,8 @@ export default function ServiceMap() {
     });
 
     mapRef.current = map;
+    userHasInteracted.current = Boolean(savedState?.userPin);
+    didAutoCenter.current = false;
 
     // Restore the selected location after navigation or a reload.
     if (savedState?.userPin) {
@@ -92,42 +100,82 @@ export default function ServiceMap() {
         .addTo(map);
     }
 
-    function handleMapMoveEnd() {
-      saveMapState(map, userMarkerRef.current);
+    function handleMapMoveEnd(event: MapEventType["moveend"] & { vehicleTrackingMove?: boolean }) {
+      if (!event.vehicleTrackingMove) saveMapState(map, userMarkerRef.current);
+    }
+
+    function handleMapInteraction() {
+      userHasInteracted.current = true;
     }
 
     map.on("moveend", handleMapMoveEnd);
+    map.on("dragstart", handleMapInteraction);
+    map.getCanvas().addEventListener("pointerdown", handleMapInteraction);
+    map.getCanvas().addEventListener("wheel", handleMapInteraction, { passive: true });
 
     const cleanupAttribution = setupMapAttribution(map);
-
-    const isMobile = window.innerWidth < 640;
-    const pinElement = createVehiclePin(isMobile);
-
-    const vehicleMarker = new Marker({
-      element: pinElement,
-      anchor: "bottom",
-      rotationAlignment: "map",
-    })
-      .setLngLat(ESSEN_LOCATION)
-      .addTo(map);
 
     const cleanupLongPress = setupMapLongPress(map, placeUserMarker);
 
     return () => {
-      saveMapState(map, userMarkerRef.current);
-
       map.off("moveend", handleMapMoveEnd);
+      map.off("dragstart", handleMapInteraction);
+      map.getCanvas().removeEventListener("pointerdown", handleMapInteraction);
+      map.getCanvas().removeEventListener("wheel", handleMapInteraction);
       cleanupLongPress();
       cleanupAttribution();
 
       userMarkerRef.current?.remove();
-      vehicleMarker.remove();
-
+      vehicleMarkerRef.current?.remove();
+      userMarkerRef.current = null;
+      vehicleMarkerRef.current = null;
       mapRef.current = null;
 
       map.remove();
     };
   }, [placeUserMarker]);
+
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map) return;
+
+    if (tracking.status !== "live") {
+      vehicleMarkerRef.current?.remove();
+      vehicleMarkerRef.current = null;
+      return;
+    }
+
+    if (!vehicleMarkerRef.current) {
+      vehicleMarkerRef.current = new Marker({
+        element: createVehiclePin(window.innerWidth < 640),
+        anchor: "bottom",
+        rotationAlignment: "map",
+      })
+        .setLngLat(tracking.coordinates)
+        .addTo(map);
+    } else {
+      vehicleMarkerRef.current.setLngLat(tracking.coordinates);
+    }
+
+    if (!didAutoCenter.current && !userHasInteracted.current) {
+      didAutoCenter.current = true;
+      map.jumpTo(
+        { center: tracking.coordinates, zoom: 13 },
+        { vehicleTrackingMove: true },
+      );
+    }
+  }, [tracking]);
+
+  function handleFocusVehicle() {
+    const map = mapRef.current;
+    if (!map || tracking.status !== "live") return;
+
+    userHasInteracted.current = true;
+    map.easeTo(
+      { center: tracking.coordinates, zoom: Math.max(map.getZoom(), 13) },
+      { vehicleTrackingMove: true },
+    );
+  }
 
   function handleGps() {
     setGpsError(false);
@@ -204,6 +252,8 @@ export default function ServiceMap() {
         isSearchingAddress={isSearchingAddress}
         addressError={addressError}
         gpsError={gpsError}
+        vehicleLive={tracking.status === "live"}
+        onFocusVehicle={handleFocusVehicle}
         onGpsClick={handleGps}
         onAddressOpen={() => {
           setAddressError("");

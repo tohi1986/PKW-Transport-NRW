@@ -1,13 +1,8 @@
 import Navbar from "./Navbar";
 import CallButton from "./CallButton";
-import { getTranslations } from "next-intl/server";
+import VehicleTrackingStatus from "./VehicleTrackingStatus";
 
-export default async function SiteHeader({ locale }: { locale: string }) {
-  const t = await getTranslations({
-    locale,
-    namespace: "Layout",
-  });
-
+export default function SiteHeader() {
   return (
     <div className="fixed inset-x-0 top-0 z-50 flex flex-col pointer-events-none">
       <div id="map-header" className="pointer-events-auto">
@@ -25,9 +20,7 @@ export default async function SiteHeader({ locale }: { locale: string }) {
             24/7 &nbsp;&nbsp;&nbsp; ESSEN
           </span>
 
-          <span className="flex items-center gap-1.5 text-[9px] font-bold tracking-widest text-amber-500">
-            {t("liveTracking")}
-          </span>
+          <VehicleTrackingStatus />
         </section>
       </div>
 

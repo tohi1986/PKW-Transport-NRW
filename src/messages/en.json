@@ -5,7 +5,10 @@
     "navigationLabel": "Main navigation"
   },
   "Layout": {
-    "liveTracking": "LIVE VEHICLE TRACKING"
+    "liveTracking": "LIVE VEHICLE TRACKING",
+    "trackingChecking": "CHECKING TRACKING",
+    "trackingOffline": "TRACKING OFFLINE",
+    "trackingUnavailable": "TRACKING UNAVAILABLE"
   },
   "Metadata": {
     "title": "24/7 Towing Service in Essen | PKW Transport NRW",
@@ -21,7 +24,9 @@
     "addressPlaceholder": "Enter your address...",
     "useAddress": "Address",
     "addressNotFound": "Address not found.",
-    "gpsError": "Could not determine your location."
+    "gpsError": "Could not determine your location.",
+    "vehicle": "Vehicle",
+    "showVehicle": "Show the live vehicle location"
   },
 
   "Hero": {
