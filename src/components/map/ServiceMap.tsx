@@ -45,6 +45,7 @@ export default function ServiceMap() {
   const vehicleMarkerRef = useRef<Marker | null>(null);
   const didAutoCenter = useRef(false);
   const lastPulsedAt = useRef<number | null>(null);
+  const locationRequestId = useRef(0);
 
   const [addressOpen, setAddressOpen] = useState(false);
   const [address, setAddress] = useState("");
@@ -52,6 +53,7 @@ export default function ServiceMap() {
 
   const [addressError, setAddressError] = useState("");
   const [gpsError, setGpsError] = useState(false);
+  const [hasUserPin, setHasUserPin] = useState(false);
   const [userCoordinates, setUserCoordinates] = useState<Coordinates | null>(null);
   const vehicleLive = tracking.status === "live";
   const routeState = useRouteEstimate(vehicleLive, userCoordinates);
@@ -61,6 +63,8 @@ export default function ServiceMap() {
 
     if (!map || !isCoordinates([lng, lat])) return;
 
+    locationRequestId.current++;
+    setHasUserPin(true);
     setUserCoordinates([lng, lat]);
     userMarkerRef.current?.remove();
 
@@ -81,6 +85,7 @@ export default function ServiceMap() {
     setGpsError(false);
     setAddressError("");
     setAddressOpen(false);
+    setIsSearchingAddress(false);
   }, []);
 
   useEffect(() => {
@@ -112,6 +117,12 @@ export default function ServiceMap() {
         .addTo(map);
     }
 
+    function syncRestoredPin() {
+      setHasUserPin(Boolean(userMarkerRef.current));
+    }
+
+    map.once("load", syncRestoredPin);
+
     function handleMapMoveEnd(event: MapEventType["moveend"] & { vehicleTrackingMove?: boolean }) {
       if (!event.vehicleTrackingMove) saveMapState(map, userMarkerRef.current);
     }
@@ -122,6 +133,7 @@ export default function ServiceMap() {
     const cleanupLongPress = setupMapLongPress(map, placeUserMarker);
 
     return () => {
+      map.off("load", syncRestoredPin);
       map.off("moveend", handleMapMoveEnd);
       cleanupLongPress();
       cleanupAttribution();
@@ -204,7 +216,33 @@ export default function ServiceMap() {
     return () => { map.off("idle", renderRoute); };
   }, [routeState]);
 
+  function handleClearRoute() {
+    locationRequestId.current++;
+    setHasUserPin(false);
+    setUserCoordinates(null);
+    setAddress("");
+    setAddressOpen(false);
+    setAddressError("");
+    setGpsError(false);
+    setIsSearchingAddress(false);
+
+    userMarkerRef.current?.remove();
+    userMarkerRef.current = null;
+
+    const map = mapRef.current;
+    if (!map) return;
+
+    clearMapRoute(map);
+    map.jumpTo({
+      center: tracking.status === "live" ? tracking.coordinates : ESSEN_LOCATION,
+      zoom: 13,
+    });
+    saveMapState(map, null);
+  }
+
   function handleGps() {
+    const requestId = ++locationRequestId.current;
+    setIsSearchingAddress(false);
     setGpsError(false);
     setAddressError("");
 
@@ -215,11 +253,12 @@ export default function ServiceMap() {
 
     navigator.geolocation.getCurrentPosition(
       (position) => {
+        if (requestId !== locationRequestId.current) return;
         placeUserMarker(position.coords.longitude, position.coords.latitude);
       },
 
       () => {
-        setGpsError(true);
+        if (requestId === locationRequestId.current) setGpsError(true);
       },
 
       {
@@ -237,6 +276,7 @@ export default function ServiceMap() {
 
     if (!query) return;
 
+    const requestId = ++locationRequestId.current;
     setIsSearchingAddress(true);
     setAddressError("");
 
@@ -254,6 +294,7 @@ export default function ServiceMap() {
         lon: string;
       }> = await response.json();
 
+      if (requestId !== locationRequestId.current) return;
       if (!results.length) {
         setAddressError(t("addressNotFound"));
         return;
@@ -263,9 +304,9 @@ export default function ServiceMap() {
 
       placeUserMarker(Number(result.lon), Number(result.lat));
     } catch {
-      setAddressError(t("addressNotFound"));
+      if (requestId === locationRequestId.current) setAddressError(t("addressNotFound"));
     } finally {
-      setIsSearchingAddress(false);
+      if (requestId === locationRequestId.current) setIsSearchingAddress(false);
     }
   }
 
@@ -301,8 +342,8 @@ export default function ServiceMap() {
         isSearchingAddress={isSearchingAddress}
         addressError={addressError}
         gpsError={gpsError}
-        routeOverlay={userCoordinates && (
-          <RouteEstimatePanel vehicleLive={vehicleLive} state={routeState} />
+        routeOverlay={hasUserPin && (
+          <RouteEstimatePanel vehicleLive={vehicleLive} state={routeState} onClear={handleClearRoute} />
         )}
         onGpsClick={handleGps}
         onAddressOpen={() => {
@@ -310,6 +351,8 @@ export default function ServiceMap() {
           setAddressOpen(true);
         }}
         onAddressClose={() => {
+          locationRequestId.current++;
+          setIsSearchingAddress(false);
           setAddressOpen(false);
         }}
         onAddressChange={setAddress}

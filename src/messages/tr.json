@@ -38,7 +38,8 @@
     "routeError_no_route": "Rota bulunamadı.",
     "routeError_unavailable": "Rota şu anda hesaplanamıyor.",
     "routePrivacyAuto": "Konum seçildiğinde GPS noktaları <provider>Geoapify</provider> ile paylaşılır.",
-    "routeExpired": "Yeni bir tahmin için konumunuzu tekrar seçin."
+    "routeExpired": "Yeni bir tahmin için konumunuzu tekrar seçin.",
+    "routeClear": "Konumu ve rotayı temizle"
   },
 
   "Hero": {

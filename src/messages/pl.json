@@ -38,7 +38,8 @@
     "routeError_no_route": "Nie znaleziono trasy.",
     "routeError_unavailable": "Obliczanie trasy jest obecnie niedostępne.",
     "routePrivacyAuto": "Wybór lokalizacji przekazuje punkty GPS do <provider>Geoapify</provider>.",
-    "routeExpired": "Wybierz lokalizację ponownie, aby zaktualizować szacunek."
+    "routeExpired": "Wybierz lokalizację ponownie, aby zaktualizować szacunek.",
+    "routeClear": "Wyczyść lokalizację i trasę"
   },
 
   "Hero": {

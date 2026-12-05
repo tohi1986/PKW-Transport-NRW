@@ -38,7 +38,8 @@
     "routeError_no_route": "No route found.",
     "routeError_unavailable": "Route calculation currently unavailable.",
     "routePrivacyAuto": "Selecting a location shares GPS points with <provider>Geoapify</provider>.",
-    "routeExpired": "Select your location again for a new estimate."
+    "routeExpired": "Select your location again for a new estimate.",
+    "routeClear": "Clear location and route"
   },
 
   "Hero": {

@@ -7,7 +7,7 @@ The map sends a single `POST /api/route-estimate` automatically after a visitor 
 1. Create a Geoapify project and API key.
 2. Add `GEOAPIFY_API_KEY=your-key` to `.env.local` (ignored by Git). Restart Next.js.
 3. Start the GPS tracker, set a customer pin using GPS, address, or a long press. The route and travel-time overlay appear automatically.
-4. Test offline mode and moving the customer pin. An old route must disappear immediately; the latest selected pin automatically triggers a new estimate when the vehicle is live.
+4. Use the small close button in the estimate card to clear the pin and route and recenter on the live vehicle or Essen. Test offline mode and moving the customer pin. An old route must disappear immediately; the latest selected pin automatically triggers a new estimate when the vehicle is live.
 
 The API key is server-only. Never prefix it with `NEXT_PUBLIC_` or include it in the Android app. Rotate exposed keys before public deployment.
 

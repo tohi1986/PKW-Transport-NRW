@@ -38,7 +38,8 @@
     "routeError_no_route": "لم يتم العثور على مسار.",
     "routeError_unavailable": "حساب المسار غير متاح حاليًا.",
     "routePrivacyAuto": "عند اختيار الموقع، تتم مشاركة إحداثيات GPS مع <provider>Geoapify</provider>.",
-    "routeExpired": "اختر موقعك مجددًا للحصول على تقدير جديد."
+    "routeExpired": "اختر موقعك مجددًا للحصول على تقدير جديد.",
+    "routeClear": "مسح الموقع والمسار"
   },
 
   "Hero": {

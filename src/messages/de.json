@@ -38,7 +38,8 @@
     "routeError_no_route": "Keine Route gefunden.",
     "routeError_unavailable": "Berechnung derzeit nicht verfügbar.",
     "routePrivacyAuto": "Bei Standortwahl werden GPS-Punkte an <provider>Geoapify</provider> übermittelt.",
-    "routeExpired": "Für eine neue Schätzung Standort erneut wählen."
+    "routeExpired": "Für eine neue Schätzung Standort erneut wählen.",
+    "routeClear": "Standort und Route zurücksetzen"
   },
 
   "Hero": {
