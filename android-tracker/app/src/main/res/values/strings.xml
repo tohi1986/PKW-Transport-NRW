@@ -1,0 +1,37 @@
+<resources>
+    <string name="app_name">PKW Transport Tracker</string>
+    <string name="subtitle">VEHICLE LOCATION • DRIVER APP</string>
+    <string name="status_label">TRACKING STATUS</string>
+    <string name="idle">Tracking is off</string>
+    <string name="starting">Connecting to Cloudflare…</string>
+    <string name="waiting_gps">Waiting for a fresh GPS fix…</string>
+    <string name="live">Location sent successfully</string>
+    <string name="network_error">Connection interrupted. Retrying…</string>
+    <string name="invalid_token">Token rejected. Check your token and start again.</string>
+    <string name="session_expired">Session replaced or expired. Start tracking again.</string>
+    <string name="stopping">Stopping tracking…</string>
+    <string name="stopped">Tracking stopped</string>
+    <string name="stopped_offline">Tracking stopped on this phone. Public location expires automatically.</string>
+    <string name="gps_disabled">Enable GPS in your phone settings.</string>
+    <string name="permission_required">Precise location and notifications are required to share your position.</string>
+    <string name="permission_denied">Permission not granted. Change it in app settings.</string>
+    <string name="token_label">PRIVATE TRACKER TOKEN</string>
+    <string name="token_hint">Enter the 64-character token</string>
+    <string name="token_invalid">Enter the 64-character hexadecimal token from Cloudflare.</string>
+    <string name="save_token">Remember token securely on this device</string>
+    <string name="token_storage_error">Token could not be saved securely. It will only be used for this session.</string>
+    <string name="start">START TRACKING</string>
+    <string name="stop">STOP TRACKING</string>
+    <string name="last_update">Last successful update: %1$s</string>
+    <string name="no_update">Last successful update: —</string>
+    <string name="interval">15 s • GPS updates</string>
+    <string name="privacy">Only start during service operations. Your vehicle location becomes publicly visible on the website while tracking is active. Stop sharing when you finish. If connection is lost, the public location expires after 45 seconds.</string>
+    <string name="notification_channel">Vehicle tracking</string>
+    <string name="notification_title">PKW Transport NRW • location sharing</string>
+    <string name="notification_stop">Stop sharing</string>
+    <string name="confirm_title">Share your vehicle location?</string>
+    <string name="confirm_start">Start sharing</string>
+    <string name="cancel">Cancel</string>
+    <string name="reject_fix">GPS fix rejected. Check device time and GPS.</string>
+    <string name="service_error">Tracking could not start. Check GPS and permissions.</string>
+</resources>

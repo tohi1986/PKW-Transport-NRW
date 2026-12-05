@@ -1,0 +1,37 @@
+<resources>
+    <string name="app_name">PKW Transport Tracker</string>
+    <string name="subtitle">LOKACIJA VOZILA • APLIKACIJA ZA VOZAČA</string>
+    <string name="status_label">STATUS PRAĆENJA</string>
+    <string name="idle">Praćenje je isključeno</string>
+    <string name="starting">Povezivanje s Cloudflareom…</string>
+    <string name="waiting_gps">Čekanje svježeg GPS signala…</string>
+    <string name="live">Lokacija uspješno poslana</string>
+    <string name="network_error">Veza prekinuta. Pokušavam ponovno…</string>
+    <string name="invalid_token">Token odbijen. Provjeri token i pokušaj ponovno.</string>
+    <string name="session_expired">Sesija je zamijenjena ili završena. Pokreni ponovno.</string>
+    <string name="stopping">Zaustavljanje praćenja…</string>
+    <string name="stopped">Praćenje zaustavljeno</string>
+    <string name="stopped_offline">Praćenje na mobitelu zaustavljeno. Javna lokacija automatski istječe.</string>
+    <string name="gps_disabled">Uključi GPS u postavkama mobitela.</string>
+    <string name="permission_required">Za dijeljenje lokacije potrebni su precizna lokacija i obavijesti.</string>
+    <string name="permission_denied">Dozvola nije odobrena. Promijeni je u postavkama aplikacije.</string>
+    <string name="token_label">PRIVATNI TOKEN</string>
+    <string name="token_hint">Unesi token od 64 znaka</string>
+    <string name="token_invalid">Unesi heksadecimalni token od 64 znaka iz Cloudflarea.</string>
+    <string name="save_token">Sigurno zapamti token na ovom uređaju</string>
+    <string name="token_storage_error">Token nije sigurno spremljen. Koristit će se samo u ovoj sesiji.</string>
+    <string name="start">POKRENI PRAĆENJE</string>
+    <string name="stop">ZAUSTAVI PRAĆENJE</string>
+    <string name="last_update">Posljednje uspješno slanje: %1$s</string>
+    <string name="no_update">Posljednje uspješno slanje: —</string>
+    <string name="interval">15 s • GPS ažuriranje</string>
+    <string name="privacy">Pokreni samo tijekom poslovne vožnje. Dok je praćenje aktivno, lokacija vozila javno je vidljiva na web-stranici. Zaustavi dijeljenje nakon posla. Ako se veza prekine, javna lokacija istječe nakon 45 sekundi.</string>
+    <string name="notification_channel">Praćenje vozila</string>
+    <string name="notification_title">PKW Transport NRW • dijeljenje lokacije</string>
+    <string name="notification_stop">Zaustavi dijeljenje</string>
+    <string name="confirm_title">Podijeli lokaciju vozila?</string>
+    <string name="confirm_start">Pokreni dijeljenje</string>
+    <string name="cancel">Odustani</string>
+    <string name="reject_fix">GPS lokacija odbijena. Provjeri vrijeme i GPS.</string>
+    <string name="service_error">Praćenje nije pokrenuto. Provjeri GPS i dozvole.</string>
+</resources>
