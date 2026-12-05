@@ -31,7 +31,7 @@ setWorkerUrl("/maplibre/maplibre-gl-worker.mjs");
 export default function ServiceMap() {
   const t = useTranslations("Map");
   const locale = useLocale();
-  const tracking = useVehicleTracking();
+  const { tracking, pulseStartedAt } = useVehicleTracking();
 
   const mapRoot = useRef<HTMLDivElement | null>(null);
   const mapContainer = useRef<HTMLDivElement | null>(null);
@@ -164,11 +164,11 @@ export default function ServiceMap() {
       );
     }
 
-    if (lastPulsedAt.current !== tracking.updatedAt) {
-      lastPulsedAt.current = tracking.updatedAt;
-      pulseVehiclePin(vehicleMarkerRef.current.getElement());
+    if (pulseStartedAt !== null && lastPulsedAt.current !== pulseStartedAt) {
+      lastPulsedAt.current = pulseStartedAt;
+      pulseVehiclePin(vehicleMarkerRef.current.getElement(), pulseStartedAt);
     }
-  }, [tracking]);
+  }, [tracking, pulseStartedAt]);
 
   useEffect(() => {
     const frame = requestAnimationFrame(() => {
@@ -278,11 +278,11 @@ export default function ServiceMap() {
               title={t(fullscreen ? "exitFullscreen" : "enterFullscreen")}
               aria-pressed={fullscreen}
               onClick={toggleFullscreen}
-              className="flex size-11 shrink-0 items-center justify-center rounded-lg border border-amber-500/60 bg-slate-950/90 text-cyan-400 shadow-md transition-colors hover:bg-slate-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400"
+              className="flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-md text-amber-400 transition-colors hover:text-amber-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400"
             >
               {fullscreen
-                ? <Minimize size={20} aria-hidden="true" />
-                : <Maximize size={20} aria-hidden="true" />}
+                ? <Minimize size={26} strokeWidth={3} className="drop-shadow-[0_1px_2px_#000]" aria-hidden="true" />
+                : <Maximize size={26} strokeWidth={3} className="drop-shadow-[0_1px_2px_#000]" aria-hidden="true" />}
             </button>
           </>
         }

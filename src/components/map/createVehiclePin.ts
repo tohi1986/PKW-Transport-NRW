@@ -1,3 +1,5 @@
+import { playTrackingPulse } from "./trackingPulse";
+
 export function createVehiclePin(isMobile: boolean): HTMLDivElement {
   const pinContainer = document.createElement("div");
   pinContainer.className = "relative flex flex-col items-center cursor-pointer";
@@ -32,12 +34,7 @@ export function createVehiclePin(isMobile: boolean): HTMLDivElement {
   return pinContainer;
 }
 
-export function pulseVehiclePin(pin: HTMLElement) {
+export function pulseVehiclePin(pin: HTMLElement, startedAt: number) {
   const wave = pin.querySelector<HTMLElement>(".vehicle-radar-wave");
-  if (!wave || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-  // Restart the CSS animation only when a new GPS update arrives.
-  wave.classList.remove("is-pulsing");
-  void wave.offsetWidth;
-  wave.classList.add("is-pulsing");
+  if (wave) playTrackingPulse(wave, startedAt);
 }

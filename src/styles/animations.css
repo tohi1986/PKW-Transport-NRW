@@ -41,11 +41,33 @@ html[data-intro-ping="true"] .animate-radar-ping {
 }
 
 .vehicle-radar-wave.is-pulsing {
-  animation: radar-ping 1800ms linear 1;
+  animation: radar-ping var(--tracking-pulse-duration, 1800ms) linear 1;
+}
+
+@keyframes tracking-status-pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  35% {
+    opacity: 0.18;
+    transform: scale(0.8);
+  }
+
+  70% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+.tracking-live-dot.is-pulsing {
+  animation: tracking-status-pulse var(--tracking-pulse-duration, 1800ms) ease-in-out 1;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .vehicle-radar-wave.is-pulsing {
+  .vehicle-radar-wave.is-pulsing,
+  .tracking-live-dot.is-pulsing {
     animation: none;
   }
 }

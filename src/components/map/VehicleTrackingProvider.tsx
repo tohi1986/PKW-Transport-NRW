@@ -8,22 +8,46 @@ import {
 } from "@/config/map";
 import { parsePolledVehicleTracking, type VehicleTracking } from "./vehicleTracking";
 
-const VehicleTrackingContext = createContext<VehicleTracking>({
-  status: "checking",
-});
+type TrackingState = {
+  tracking: VehicleTracking;
+  pulseStartedAt: number | null;
+};
+
+const initialState: TrackingState = {
+  tracking: { status: "checking" },
+  pulseStartedAt: null,
+};
+
+const VehicleTrackingContext = createContext<TrackingState>(initialState);
 
 export function useVehicleTracking() {
   return useContext(VehicleTrackingContext);
 }
 
 export default function VehicleTrackingProvider({ children }: { children: ReactNode }) {
-  const [tracking, setTracking] = useState<VehicleTracking>({ status: "checking" });
+  const [state, setState] = useState<TrackingState>(initialState);
 
   useEffect(() => {
     let generation = 0;
     let pollTimer: number | undefined;
     let expiryTimer: number | undefined;
     let request: AbortController | undefined;
+    let lastUpdatedAt: number | null = null;
+    let pulseStartedAt: number | null = null;
+
+    function publish(tracking: VehicleTracking) {
+      if (tracking.status === "live") {
+        if (tracking.updatedAt !== lastUpdatedAt) {
+          lastUpdatedAt = tracking.updatedAt;
+          pulseStartedAt = performance.now();
+        }
+      } else {
+        pulseStartedAt = null;
+        if (tracking.status === "offline") lastUpdatedAt = null;
+      }
+
+      setState({ tracking, pulseStartedAt });
+    }
 
     function clearPending() {
       generation++;
@@ -60,17 +84,17 @@ export default function VehicleTrackingProvider({ children }: { children: ReactN
         if (currentGeneration !== generation) return;
 
         window.clearTimeout(expiryTimer);
-        setTracking(result);
+        publish(result);
 
         if (result.status === "live") {
           expiryTimer = window.setTimeout(() => {
-            if (currentGeneration === generation) setTracking({ status: "offline" });
+            if (currentGeneration === generation) publish({ status: "offline" });
           }, expiresInMs);
         }
       } catch {
         if (currentGeneration !== generation) return;
         window.clearTimeout(expiryTimer);
-        setTracking({ status: "unavailable" });
+        publish({ status: "unavailable" });
       } finally {
         window.clearTimeout(timeout);
 
@@ -86,7 +110,7 @@ export default function VehicleTrackingProvider({ children }: { children: ReactN
 
     function handleVisibilityChange() {
       clearPending();
-      setTracking({ status: "checking" });
+      publish({ status: "checking" });
 
       if (!document.hidden) void poll();
     }
@@ -101,7 +125,7 @@ export default function VehicleTrackingProvider({ children }: { children: ReactN
   }, []);
 
   return (
-    <VehicleTrackingContext.Provider value={tracking}>
+    <VehicleTrackingContext.Provider value={state}>
       {children}
     </VehicleTrackingContext.Provider>
   );
