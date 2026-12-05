@@ -26,7 +26,10 @@
     "addressNotFound": "Adres bulunamadı.",
     "gpsError": "Konumunuz belirlenemedi.",
     "vehicle": "Araç",
-    "showVehicle": "Aracın canlı konumunu göster"
+    "showVehicle": "Aracın canlı konumunu göster",
+    "fullscreenMap": "Tam ekran harita",
+    "enterFullscreen": "Tam ekrana geç",
+    "exitFullscreen": "Tam ekrandan çık"
   },
 
   "Hero": {

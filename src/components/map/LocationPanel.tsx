@@ -46,7 +46,7 @@ export default function LocationPanel({
   return (
     <div
       className="
-        absolute inset-x-0 bottom-0 z-10
+        map-location-panel absolute inset-x-0 bottom-0 z-10
         border-y border-amber-400/50
         bg-slate-950/25 px-3 py-1.5
         text-white backdrop-blur-md

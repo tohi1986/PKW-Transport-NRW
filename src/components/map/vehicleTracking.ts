@@ -4,6 +4,7 @@ export type VehicleTracking =
       status: "live";
       coordinates: [longitude: number, latitude: number];
       expiresAt: number;
+      updatedAt: number;
     };
 
 export function parseVehicleTracking(
@@ -48,5 +49,5 @@ export function parseVehicleTracking(
     return { status: "offline" };
   }
 
-  return { status: "live", coordinates: [longitude, latitude], expiresAt };
+  return { status: "live", coordinates: [longitude, latitude], expiresAt, updatedAt: updated_at };
 }

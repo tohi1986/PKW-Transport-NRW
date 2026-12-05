@@ -26,7 +26,10 @@
     "addressNotFound": "Adresse nicht gefunden.",
     "gpsError": "Ihr Standort konnte nicht ermittelt werden.",
     "vehicle": "Fahrzeug",
-    "showVehicle": "Live-Position des Fahrzeugs anzeigen"
+    "showVehicle": "Live-Position des Fahrzeugs anzeigen",
+    "fullscreenMap": "Karte im Vollbild",
+    "enterFullscreen": "Vollbild öffnen",
+    "exitFullscreen": "Vollbild beenden"
   },
 
   "Hero": {

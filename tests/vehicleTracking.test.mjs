@@ -18,6 +18,7 @@ test("live position uses MapLibre longitude-latitude order and the oldest timest
     status: "live",
     coordinates: [7.01, 51.45],
     expiresAt: now + 43_000,
+    updatedAt: now - 1_000,
   });
 });
 

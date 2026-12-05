@@ -26,7 +26,10 @@
     "addressNotFound": "لم يتم العثور على العنوان.",
     "gpsError": "تعذر تحديد موقعك.",
     "vehicle": "المركبة",
-    "showVehicle": "عرض موقع المركبة المباشر"
+    "showVehicle": "عرض موقع المركبة المباشر",
+    "fullscreenMap": "الخريطة بملء الشاشة",
+    "enterFullscreen": "عرض بملء الشاشة",
+    "exitFullscreen": "الخروج من ملء الشاشة"
   },
 
   "Hero": {

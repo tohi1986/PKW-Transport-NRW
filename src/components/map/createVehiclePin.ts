@@ -6,7 +6,7 @@ export function createVehiclePin(isMobile: boolean): HTMLDivElement {
   const headSizeNum = isMobile ? 36 : 44;
   radarWave.style.width = `${headSizeNum}px`;
   radarWave.style.height = `${headSizeNum}px`;
-  radarWave.className = "absolute top-0 rounded-full border border-cyan-500 animate-radar-ping pointer-events-none";
+  radarWave.className = "absolute top-0 rounded-full border border-cyan-500 vehicle-radar-wave pointer-events-none";
   pinContainer.appendChild(radarWave);
 
   const pinHead = document.createElement("div");
@@ -30,4 +30,14 @@ export function createVehiclePin(isMobile: boolean): HTMLDivElement {
   pinContainer.appendChild(pinArrow);
 
   return pinContainer;
+}
+
+export function pulseVehiclePin(pin: HTMLElement) {
+  const wave = pin.querySelector<HTMLElement>(".vehicle-radar-wave");
+  if (!wave || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  // Restart the CSS animation only when a new GPS update arrives.
+  wave.classList.remove("is-pulsing");
+  void wave.offsetWidth;
+  wave.classList.add("is-pulsing");
 }

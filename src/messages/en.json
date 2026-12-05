@@ -26,7 +26,10 @@
     "addressNotFound": "Address not found.",
     "gpsError": "Could not determine your location.",
     "vehicle": "Vehicle",
-    "showVehicle": "Show the live vehicle location"
+    "showVehicle": "Show the live vehicle location",
+    "fullscreenMap": "Fullscreen map",
+    "enterFullscreen": "Enter fullscreen",
+    "exitFullscreen": "Exit fullscreen"
   },
 
   "Hero": {

@@ -9,19 +9,22 @@ import {
 } from "react";
 
 import { useLocale, useTranslations } from "next-intl";
+import { Maximize, Minimize } from "lucide-react";
 import { ESSEN_LOCATION } from "@/config/map";
 
 import { Map, Marker, setWorkerUrl, type MapEventType } from "maplibre-gl";
 
 import "maplibre-gl/dist/maplibre-gl.css";
 
-import { createVehiclePin } from "./createVehiclePin";
+import { createVehiclePin, pulseVehiclePin } from "./createVehiclePin";
 import { createUserPin } from "./createUserPin";
 import { setupMapLongPress } from "./mapLongPress";
 import { setupMapAttribution } from "./mapAttribution";
 import LocationPanel from "./LocationPanel";
 import { readMapState, saveMapState } from "./mapState";
 import { useVehicleTracking } from "./VehicleTrackingProvider";
+import { useMapFullscreen } from "./useMapFullscreen";
+import VehicleTrackingStatus from "@/components/header/VehicleTrackingStatus";
 
 setWorkerUrl("/maplibre/maplibre-gl-worker.mjs");
 
@@ -30,12 +33,15 @@ export default function ServiceMap() {
   const locale = useLocale();
   const tracking = useVehicleTracking();
 
+  const mapRoot = useRef<HTMLDivElement | null>(null);
   const mapContainer = useRef<HTMLDivElement | null>(null);
+  const { mode: fullscreenMode, toggleFullscreen } = useMapFullscreen(mapRoot);
+  const fullscreen = fullscreenMode !== "none";
   const mapRef = useRef<Map | null>(null);
   const userMarkerRef = useRef<Marker | null>(null);
   const vehicleMarkerRef = useRef<Marker | null>(null);
-  const userHasInteracted = useRef(false);
   const didAutoCenter = useRef(false);
+  const lastPulsedAt = useRef<number | null>(null);
 
   const [addressOpen, setAddressOpen] = useState(false);
   const [address, setAddress] = useState("");
@@ -49,7 +55,6 @@ export default function ServiceMap() {
 
     if (!map) return;
 
-    userHasInteracted.current = true;
     userMarkerRef.current?.remove();
 
     userMarkerRef.current = new Marker({
@@ -72,7 +77,7 @@ export default function ServiceMap() {
   }, []);
 
   useEffect(() => {
-    if (!mapContainer.current) return;
+    if (!mapContainer.current || !mapRoot.current) return;
 
     const savedState = readMapState();
 
@@ -87,8 +92,8 @@ export default function ServiceMap() {
     });
 
     mapRef.current = map;
-    userHasInteracted.current = Boolean(savedState?.userPin);
     didAutoCenter.current = false;
+    lastPulsedAt.current = null;
 
     // Restore the selected location after navigation or a reload.
     if (savedState?.userPin) {
@@ -104,24 +109,13 @@ export default function ServiceMap() {
       if (!event.vehicleTrackingMove) saveMapState(map, userMarkerRef.current);
     }
 
-    function handleMapInteraction() {
-      userHasInteracted.current = true;
-    }
-
     map.on("moveend", handleMapMoveEnd);
-    map.on("dragstart", handleMapInteraction);
-    map.getCanvas().addEventListener("pointerdown", handleMapInteraction);
-    map.getCanvas().addEventListener("wheel", handleMapInteraction, { passive: true });
-
-    const cleanupAttribution = setupMapAttribution(map);
+    const cleanupAttribution = setupMapAttribution(map, mapRoot.current);
 
     const cleanupLongPress = setupMapLongPress(map, placeUserMarker);
 
     return () => {
       map.off("moveend", handleMapMoveEnd);
-      map.off("dragstart", handleMapInteraction);
-      map.getCanvas().removeEventListener("pointerdown", handleMapInteraction);
-      map.getCanvas().removeEventListener("wheel", handleMapInteraction);
       cleanupLongPress();
       cleanupAttribution();
 
@@ -140,6 +134,11 @@ export default function ServiceMap() {
     if (!map) return;
 
     if (tracking.status !== "live") {
+      if (tracking.status === "offline") {
+        didAutoCenter.current = false;
+        lastPulsedAt.current = null;
+      }
+
       vehicleMarkerRef.current?.remove();
       vehicleMarkerRef.current = null;
       return;
@@ -157,20 +156,31 @@ export default function ServiceMap() {
       vehicleMarkerRef.current.setLngLat(tracking.coordinates);
     }
 
-    if (!didAutoCenter.current && !userHasInteracted.current) {
+    if (!didAutoCenter.current) {
       didAutoCenter.current = true;
       map.jumpTo(
         { center: tracking.coordinates, zoom: 13 },
         { vehicleTrackingMove: true },
       );
     }
+
+    if (lastPulsedAt.current !== tracking.updatedAt) {
+      lastPulsedAt.current = tracking.updatedAt;
+      pulseVehiclePin(vehicleMarkerRef.current.getElement());
+    }
   }, [tracking]);
+
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => {
+      mapRef.current?.resize({ vehicleTrackingMove: true });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [fullscreenMode]);
 
   function handleFocusVehicle() {
     const map = mapRef.current;
     if (!map || tracking.status !== "live") return;
 
-    userHasInteracted.current = true;
     map.easeTo(
       { center: tracking.coordinates, zoom: Math.max(map.getZoom(), 13) },
       { vehicleTrackingMove: true },
@@ -243,8 +253,36 @@ export default function ServiceMap() {
   }
 
   return (
-    <div className="relative h-full w-full min-w-0">
+    <div
+      ref={mapRoot}
+      data-fullscreen={fullscreenMode}
+      role={fullscreen ? "dialog" : undefined}
+      aria-modal={fullscreen ? true : undefined}
+      aria-label={fullscreen ? t("fullscreenMap") : undefined}
+      className="service-map relative h-full w-full min-w-0 overflow-hidden bg-slate-950"
+    >
       <div ref={mapContainer} className="h-full w-full min-w-0" />
+
+      <div className="map-top-controls absolute end-2 z-10 flex items-center gap-2">
+        {fullscreen && (
+          <div className="rounded-md border border-amber-400/50 bg-slate-950/90 px-2 py-1.5">
+            <VehicleTrackingStatus />
+          </div>
+        )}
+        <button
+          type="button"
+          data-fullscreen-toggle
+          aria-label={t(fullscreen ? "exitFullscreen" : "enterFullscreen")}
+          title={t(fullscreen ? "exitFullscreen" : "enterFullscreen")}
+          aria-pressed={fullscreen}
+          onClick={toggleFullscreen}
+          className="flex size-11 shrink-0 items-center justify-center rounded-lg border border-amber-500/60 bg-slate-950/90 text-cyan-400 shadow-md transition-colors hover:bg-slate-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400"
+        >
+          {fullscreen
+            ? <Minimize size={20} aria-hidden="true" />
+            : <Maximize size={20} aria-hidden="true" />}
+        </button>
+      </div>
 
       <LocationPanel
         addressOpen={addressOpen}

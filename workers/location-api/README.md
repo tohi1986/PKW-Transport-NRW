@@ -29,7 +29,7 @@ The Worker rejects expired, invalid, duplicate, or out-of-order fixes. It keeps 
 
 ## Website integration
 
-The Next.js site polls the public location endpoint every 15 seconds while its tab is visible. The header and MapLibre marker share one polling provider. The vehicle marker is removed for offline, stale, malformed, or failed responses. Polling resumes immediately when the tab becomes visible.
+The Next.js site polls the public location endpoint every 15 seconds while its tab is visible. The header and MapLibre marker share one polling provider. The vehicle marker is removed for offline, stale, malformed, or failed responses. Polling resumes immediately when the tab becomes visible. The map centers on the vehicle when tracking first becomes live (or resumes after an offline response), pulses only when a new GPS update arrives, and offers native fullscreen with a viewport fallback.
 
 The default location URL is configured in `src/config/map.ts`. For a different deployment, set `NEXT_PUBLIC_VEHICLE_LOCATION_URL` to the public GET endpoint before building. Do not set a tracker token in the frontend.
 

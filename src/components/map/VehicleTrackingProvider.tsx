@@ -35,6 +35,7 @@ export default function VehicleTrackingProvider({ children }: { children: ReactN
 
     async function poll() {
       const currentGeneration = generation;
+      const startedAt = performance.now();
       const controller = new AbortController();
       request = controller;
       const timeout = window.setTimeout(() => controller.abort(), 8_000);
@@ -74,7 +75,10 @@ export default function VehicleTrackingProvider({ children }: { children: ReactN
 
         if (currentGeneration === generation) {
           request = undefined;
-          pollTimer = window.setTimeout(poll, TRACKING_POLL_INTERVAL_MS);
+          pollTimer = window.setTimeout(
+            poll,
+            Math.max(0, TRACKING_POLL_INTERVAL_MS - (performance.now() - startedAt)),
+          );
         }
       }
     }
