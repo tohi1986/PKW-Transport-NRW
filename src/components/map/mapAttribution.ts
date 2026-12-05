@@ -44,7 +44,6 @@ export function setupMapAttribution(
     const mapTop = map.getContainer().getBoundingClientRect().top;
     const offset = Math.max(8, headerBottom - mapTop + 8);
 
-    root.style.setProperty("--map-control-top", `${offset}px`);
     infoCorner?.style.setProperty("top", `${offset}px`, "important");
   }
 

@@ -73,10 +73,6 @@
   text-decoration: underline;
 }
 
-.map-top-controls {
-  top: max(var(--map-control-top, 4rem), env(safe-area-inset-top, 0px));
-}
-
 .service-map:fullscreen {
   width: 100%;
   height: 100%;

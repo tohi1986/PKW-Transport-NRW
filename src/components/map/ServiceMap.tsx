@@ -263,28 +263,29 @@ export default function ServiceMap() {
     >
       <div ref={mapContainer} className="h-full w-full min-w-0" />
 
-      <div className="map-top-controls absolute end-2 z-10 flex items-center gap-2">
-        {fullscreen && (
-          <div className="rounded-md border border-amber-400/50 bg-slate-950/90 px-2 py-1.5">
-            <VehicleTrackingStatus />
-          </div>
-        )}
-        <button
-          type="button"
-          data-fullscreen-toggle
-          aria-label={t(fullscreen ? "exitFullscreen" : "enterFullscreen")}
-          title={t(fullscreen ? "exitFullscreen" : "enterFullscreen")}
-          aria-pressed={fullscreen}
-          onClick={toggleFullscreen}
-          className="flex size-11 shrink-0 items-center justify-center rounded-lg border border-amber-500/60 bg-slate-950/90 text-cyan-400 shadow-md transition-colors hover:bg-slate-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400"
-        >
-          {fullscreen
-            ? <Minimize size={20} aria-hidden="true" />
-            : <Maximize size={20} aria-hidden="true" />}
-        </button>
-      </div>
-
       <LocationPanel
+        controls={
+          <>
+            {fullscreen && (
+              <div className="rounded-md border border-amber-400/50 bg-slate-950/90 px-2 py-1.5">
+                <VehicleTrackingStatus />
+              </div>
+            )}
+            <button
+              type="button"
+              data-fullscreen-toggle
+              aria-label={t(fullscreen ? "exitFullscreen" : "enterFullscreen")}
+              title={t(fullscreen ? "exitFullscreen" : "enterFullscreen")}
+              aria-pressed={fullscreen}
+              onClick={toggleFullscreen}
+              className="flex size-11 shrink-0 items-center justify-center rounded-lg border border-amber-500/60 bg-slate-950/90 text-cyan-400 shadow-md transition-colors hover:bg-slate-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400"
+            >
+              {fullscreen
+                ? <Minimize size={20} aria-hidden="true" />
+                : <Maximize size={20} aria-hidden="true" />}
+            </button>
+          </>
+        }
         addressOpen={addressOpen}
         address={address}
         isSearchingAddress={isSearchingAddress}

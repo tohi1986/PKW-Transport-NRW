@@ -29,11 +29,11 @@ The Worker rejects expired, invalid, duplicate, or out-of-order fixes. It keeps 
 
 ## Website integration
 
-The Next.js site polls the public location endpoint every 15 seconds while its tab is visible. The header and MapLibre marker share one polling provider. The vehicle marker is removed for offline, stale, malformed, or failed responses. Polling resumes immediately when the tab becomes visible. The map centers on the vehicle when tracking first becomes live (or resumes after an offline response), pulses only when a new GPS update arrives, and offers native fullscreen with a viewport fallback.
+The Next.js site polls its same-origin `/api/vehicle-location` route every 15 seconds while its tab is visible. The server reads the public Worker endpoint without exposing a tracker token. The header and MapLibre marker share one polling provider. The vehicle marker is removed for offline, stale, malformed, or failed responses. Polling resumes immediately when the tab becomes visible. The map centers on the vehicle when tracking first becomes live (or resumes after an offline response), pulses only when a new GPS update arrives, and offers native fullscreen with a viewport fallback.
 
-The default location URL is configured in `src/config/map.ts`. For a different deployment, set `NEXT_PUBLIC_VEHICLE_LOCATION_URL` to the public GET endpoint before building. Do not set a tracker token in the frontend.
+The location route is configured in `src/app/api/vehicle-location/route.ts`. For a different deployment, set the server-side `VEHICLE_LOCATION_API_URL` to the public GET endpoint. The previous `NEXT_PUBLIC_VEHICLE_LOCATION_URL` setting remains supported as an upstream override. Do not set a tracker token in the frontend.
 
-For local testing, visit `http://localhost:3000` or `http://127.0.0.1:3000`. For a production domain or another test origin, configure the Worker's `WEB_ORIGINS` with the exact comma-separated origins (scheme, hostname and port, without a trailing slash). Include localhost if local testing should continue to work.
+The same-origin route works from localhost, mobile test URLs, and the production domain without browser CORS changes. It validates freshness using the server clock, returns only the fields needed by the map, and never caches positions. `WEB_ORIGINS` is only required for other browser clients that call the Worker directly.
 
 Run the frontend response-validation tests with Node.js 24+:
 

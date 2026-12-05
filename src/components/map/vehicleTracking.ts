@@ -5,6 +5,7 @@ export type VehicleTracking =
       coordinates: [longitude: number, latitude: number];
       expiresAt: number;
       updatedAt: number;
+      recordedAt: number;
     };
 
 export function parseVehicleTracking(
@@ -49,5 +50,37 @@ export function parseVehicleTracking(
     return { status: "offline" };
   }
 
-  return { status: "live", coordinates: [longitude, latitude], expiresAt, updatedAt: updated_at };
+  return {
+    status: "live",
+    coordinates: [longitude, latitude],
+    expiresAt,
+    updatedAt: updated_at,
+    recordedAt: recorded_at,
+  };
+}
+
+export function parsePolledVehicleTracking(
+  payload: unknown,
+  requestElapsed: number,
+  maxAge: number,
+): { tracking: VehicleTracking; expiresInMs: number } {
+  if (!payload || typeof payload !== "object") {
+    return { tracking: { status: "unavailable" }, expiresInMs: 0 };
+  }
+
+  const serverTime = (payload as Record<string, unknown>).server_time;
+  if (typeof serverTime !== "number" || !Number.isSafeInteger(serverTime)) {
+    return { tracking: { status: "unavailable" }, expiresInMs: 0 };
+  }
+
+  // Use the server clock, not the phone's clock, to determine freshness.
+  const tracking = parseVehicleTracking(payload, serverTime, maxAge);
+  if (tracking.status !== "live") return { tracking, expiresInMs: 0 };
+
+  const expiresInMs = tracking.expiresAt - serverTime - Math.max(0, requestElapsed);
+  if (expiresInMs <= 0) {
+    return { tracking: { status: "offline" }, expiresInMs: 0 };
+  }
+
+  return { tracking, expiresInMs };
 }

@@ -6,7 +6,7 @@ import {
   TRACKING_POLL_INTERVAL_MS,
   VEHICLE_LOCATION_URL,
 } from "@/config/map";
-import { parseVehicleTracking, type VehicleTracking } from "./vehicleTracking";
+import { parsePolledVehicleTracking, type VehicleTracking } from "./vehicleTracking";
 
 const VehicleTrackingContext = createContext<VehicleTracking>({
   status: "checking",
@@ -43,16 +43,17 @@ export default function VehicleTrackingProvider({ children }: { children: ReactN
       try {
         const response = await fetch(VEHICLE_LOCATION_URL, {
           cache: "no-store",
-          credentials: "omit",
+          credentials: "same-origin",
           redirect: "error",
           signal: controller.signal,
         });
 
         if (!response.ok) throw new Error("Location service unavailable");
 
-        const result = parseVehicleTracking(
-          await response.json(),
-          Date.now(),
+        const payload: unknown = await response.json();
+        const { tracking: result, expiresInMs } = parsePolledVehicleTracking(
+          payload,
+          performance.now() - startedAt,
           TRACKING_MAX_AGE_MS,
         );
 
@@ -64,7 +65,7 @@ export default function VehicleTrackingProvider({ children }: { children: ReactN
         if (result.status === "live") {
           expiryTimer = window.setTimeout(() => {
             if (currentGeneration === generation) setTracking({ status: "offline" });
-          }, Math.max(0, result.expiresAt - Date.now()));
+          }, expiresInMs);
         }
       } catch {
         if (currentGeneration !== generation) return;

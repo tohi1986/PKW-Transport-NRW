@@ -1,6 +1,6 @@
 "use client";
 
-import type { FormEvent } from "react";
+import type { FormEvent, ReactNode } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import {
   ArrowLeft,
@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 
 type LocationPanelProps = {
+  controls: ReactNode;
   addressOpen: boolean;
   address: string;
   isSearchingAddress: boolean;
@@ -27,6 +28,7 @@ type LocationPanelProps = {
 };
 
 export default function LocationPanel({
+  controls,
   addressOpen,
   address,
   isSearchingAddress,
@@ -53,6 +55,9 @@ export default function LocationPanel({
         shadow-[0_-6px_24px_rgba(0,0,0,0.25)]
       "
     >
+      <div className="absolute right-2 bottom-full mb-2 flex items-center gap-2">
+        {controls}
+      </div>
       <div className="mx-auto w-full max-w-xl">
         <div
           dir="ltr"

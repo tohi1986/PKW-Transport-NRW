@@ -23,8 +23,8 @@ export default function VehicleTrackingStatus() {
     >
       <span
         aria-hidden="true"
-        className={`size-1.5 shrink-0 rounded-full ${
-          status === "live" ? "bg-cyan-400 shadow-[0_0_6px_#22d3ee]" : "bg-slate-400"
+        className={`size-2 shrink-0 rounded-full ${
+          status === "live" ? "bg-cyan-500 shadow-[0_0_9px_#06b6d4]" : "bg-slate-400"
         }`}
       />
       {labels[status]}
