@@ -3,14 +3,12 @@
 import { useEffect, type ReactNode } from "react";
 
 const PAUSE = 5000;
-const INTRO_DELAY = 2000;
-const PING_DURATION = 1800;
 
 const sequence = [
   { name: "link1", duration: 2500 },
   { name: "link2", duration: 2500 },
   { name: "flags", duration: 2400 },
-  { name: "ping", duration: PING_DURATION },
+  { name: "pause", duration: 1800 },
 ] as const;
 
 export default function AnimationController({
@@ -26,17 +24,10 @@ export default function AnimationController({
 
     let index = 0;
     let timer: ReturnType<typeof setTimeout>;
-    let introTimer: ReturnType<typeof setTimeout>;
-    let introEndTimer: ReturnType<typeof setTimeout>;
-    let introPlayed = false;
 
     const stop = () => {
       clearTimeout(timer);
-      clearTimeout(introTimer);
-      clearTimeout(introEndTimer);
-
       root.dataset.animationStage = "pause";
-      delete root.dataset.introPing;
     };
 
     const run = () => {
@@ -61,17 +52,6 @@ export default function AnimationController({
       if (motion.matches || document.hidden) return;
 
       run();
-
-      if (!introPlayed) {
-        introTimer = setTimeout(() => {
-          introPlayed = true;
-          root.dataset.introPing = "true";
-
-          introEndTimer = setTimeout(() => {
-            delete root.dataset.introPing;
-          }, PING_DURATION);
-        }, INTRO_DELAY);
-      }
     };
 
     sync();

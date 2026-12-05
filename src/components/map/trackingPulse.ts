@@ -10,7 +10,7 @@ export function playTrackingPulse(element: HTMLElement, startedAt: number) {
     return;
   }
 
-  // Both the marker and status dot follow the same update timestamp.
+  // Every tracking pulse follows the same update timestamp.
   element.classList.remove("is-pulsing");
   element.style.setProperty("--tracking-pulse-duration", `${TRACKING_PULSE_DURATION_MS}ms`);
   element.style.animationDelay = `-${elapsed}ms`;
