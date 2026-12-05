@@ -278,7 +278,7 @@ export default function ServiceMap() {
               title={t(fullscreen ? "exitFullscreen" : "enterFullscreen")}
               aria-pressed={fullscreen}
               onClick={toggleFullscreen}
-              className="flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-md text-amber-400 transition-colors hover:text-amber-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400"
+              className="flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-md text-amber-500 transition-colors hover:text-amber-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500"
             >
               {fullscreen
                 ? <Minimize size={26} strokeWidth={3} className="drop-shadow-[0_1px_2px_#000]" aria-hidden="true" />

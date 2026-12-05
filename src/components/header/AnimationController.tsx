@@ -3,6 +3,7 @@
 import { useEffect, type ReactNode } from "react";
 
 const PAUSE = 5000;
+const FLAG_ANIMATION_LIMIT = 7;
 
 const sequence = [
   { name: "link1", duration: 2500 },
@@ -23,6 +24,7 @@ export default function AnimationController({
     );
 
     let index = 0;
+    let flagRuns = 0;
     let timer: ReturnType<typeof setTimeout>;
 
     const stop = () => {
@@ -33,7 +35,16 @@ export default function AnimationController({
     const run = () => {
       const current = sequence[index];
 
-      root.dataset.animationStage = current.name;
+      if (current.name === "flags") {
+        const shouldSpin =
+          flagRuns < FLAG_ANIMATION_LIMIT &&
+          root.dataset.skipFlagAnimation !== "true";
+
+        if (shouldSpin) flagRuns++;
+        root.dataset.animationStage = shouldSpin ? "flags" : "pause";
+      } else {
+        root.dataset.animationStage = current.name;
+      }
 
       timer = setTimeout(() => {
         root.dataset.animationStage = "pause";
