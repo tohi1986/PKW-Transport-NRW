@@ -1,6 +1,6 @@
 "use client";
 
-import type { FormEvent } from "react";
+import type { FormEvent, ReactNode } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import {
   ArrowLeft,
@@ -10,6 +10,8 @@ import {
 } from "lucide-react";
 
 type LocationPanelProps = {
+  controls: ReactNode;
+  routeOverlay: ReactNode;
   addressOpen: boolean;
   address: string;
   isSearchingAddress: boolean;
@@ -24,6 +26,8 @@ type LocationPanelProps = {
 };
 
 export default function LocationPanel({
+  controls,
+  routeOverlay,
   addressOpen,
   address,
   isSearchingAddress,
@@ -41,13 +45,21 @@ export default function LocationPanel({
   return (
     <div
       className="
-        absolute inset-x-0 bottom-0 z-10
+        map-location-panel absolute inset-x-0 bottom-0 z-10
         border-y border-amber-400/50
         bg-slate-950/25 px-3 py-1.5
         text-white backdrop-blur-md
         shadow-[0_-6px_24px_rgba(0,0,0,0.25)]
       "
     >
+      {routeOverlay && (
+        <div className="pointer-events-none absolute inset-x-2 bottom-full mb-14 flex justify-center">
+          {routeOverlay}
+        </div>
+      )}
+      <div className="absolute right-2 bottom-full mb-2 flex items-center gap-2">
+        {controls}
+      </div>
       <div className="mx-auto w-full max-w-xl">
         <div
           dir="ltr"
@@ -237,8 +249,17 @@ export default function LocationPanel({
 
               {t("useAddress")}
             </button>
+
           </div>
         )}
+
+        <p className="mt-1 text-center text-[10px] leading-snug text-slate-300">
+          {t.rich("routePrivacyAuto", {
+            provider: (chunks) => (
+              <a href="https://www.geoapify.com/privacy-policy/" target="_blank" rel="noopener noreferrer" className="text-cyan-300 underline">{chunks}</a>
+            ),
+          })}
+        </p>
 
         {gpsError && (
           <p className="mt-1 text-[10px] text-red-300">

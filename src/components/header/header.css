@@ -237,12 +237,12 @@ html[data-skip-flag-animation="true"] .language-selected {
 
 .call-button[data-call-initiated="true"] .call-phone-buzz,
 .call-button[data-call-initiated="true"] .call-ring-lines,
-.call-button[data-call-initiated="true"] .animate-radar-ping {
+.call-button[data-call-initiated="true"] .call-radar-wave {
   animation: none;
 }
 
 .call-button[data-call-initiated="true"] .call-ring-lines,
-.call-button[data-call-initiated="true"] .animate-radar-ping {
+.call-button[data-call-initiated="true"] .call-radar-wave {
   opacity: 0;
 }
 

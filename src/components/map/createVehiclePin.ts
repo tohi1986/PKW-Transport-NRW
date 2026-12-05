@@ -1,3 +1,5 @@
+import { playTrackingPulse } from "./trackingPulse";
+
 export function createVehiclePin(isMobile: boolean): HTMLDivElement {
   const pinContainer = document.createElement("div");
   pinContainer.className = "relative flex flex-col items-center cursor-pointer";
@@ -6,7 +8,7 @@ export function createVehiclePin(isMobile: boolean): HTMLDivElement {
   const headSizeNum = isMobile ? 36 : 44;
   radarWave.style.width = `${headSizeNum}px`;
   radarWave.style.height = `${headSizeNum}px`;
-  radarWave.className = "absolute top-0 rounded-full border border-cyan-500 animate-radar-ping pointer-events-none";
+  radarWave.className = "absolute top-0 rounded-full border border-cyan-500 vehicle-radar-wave pointer-events-none";
   pinContainer.appendChild(radarWave);
 
   const pinHead = document.createElement("div");
@@ -30,4 +32,9 @@ export function createVehiclePin(isMobile: boolean): HTMLDivElement {
   pinContainer.appendChild(pinArrow);
 
   return pinContainer;
+}
+
+export function pulseVehiclePin(pin: HTMLElement, startedAt: number) {
+  const wave = pin.querySelector<HTMLElement>(".vehicle-radar-wave");
+  if (wave) playTrackingPulse(wave, startedAt);
 }

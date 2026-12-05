@@ -1,0 +1,12 @@
+<resources>
+    <style name="TrackerTheme" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:windowBackground">#020714</item>
+        <item name="android:colorAccent">#22D3EE</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="android:statusBarColor">#020714</item>
+        <item name="android:navigationBarColor">#020714</item>
+        <item name="android:windowActionModeOverlay">true</item>
+    </style>
+</resources>

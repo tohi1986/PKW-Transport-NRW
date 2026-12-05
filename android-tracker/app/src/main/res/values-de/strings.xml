@@ -1,0 +1,37 @@
+<resources>
+    <string name="app_name">PKW Transport Tracker</string>
+    <string name="subtitle">FAHRZEUGORTUNG • FAHRER-APP</string>
+    <string name="status_label">ORTUNGSSTATUS</string>
+    <string name="idle">Ortung ist ausgeschaltet</string>
+    <string name="starting">Verbindung zu Cloudflare…</string>
+    <string name="waiting_gps">Warten auf ein aktuelles GPS-Signal…</string>
+    <string name="live">Standort erfolgreich übermittelt</string>
+    <string name="network_error">Verbindung unterbrochen. Neuer Versuch…</string>
+    <string name="invalid_token">Token abgelehnt. Bitte prüfen und erneut starten.</string>
+    <string name="session_expired">Sitzung beendet oder ersetzt. Bitte neu starten.</string>
+    <string name="stopping">Ortung wird beendet…</string>
+    <string name="stopped">Ortung beendet</string>
+    <string name="stopped_offline">Ortung auf diesem Gerät beendet. Der öffentliche Standort läuft automatisch ab.</string>
+    <string name="gps_disabled">Bitte GPS in den Geräteeinstellungen aktivieren.</string>
+    <string name="permission_required">Genauer Standort und Benachrichtigungen sind für die Freigabe erforderlich.</string>
+    <string name="permission_denied">Berechtigung fehlt. Bitte in den App-Einstellungen ändern.</string>
+    <string name="token_label">PRIVATER TRACKER-TOKEN</string>
+    <string name="token_hint">64-stelligen Token eingeben</string>
+    <string name="token_invalid">Geben Sie den 64-stelligen Hex-Token aus Cloudflare ein.</string>
+    <string name="save_token">Token sicher auf diesem Gerät speichern</string>
+    <string name="token_storage_error">Token konnte nicht sicher gespeichert werden. Er gilt nur für diese Sitzung.</string>
+    <string name="start">ORTUNG STARTEN</string>
+    <string name="stop">ORTUNG STOPPEN</string>
+    <string name="last_update">Letzte erfolgreiche Übermittlung: %1$s</string>
+    <string name="no_update">Letzte erfolgreiche Übermittlung: —</string>
+    <string name="interval">15 s • GPS-Aktualisierung</string>
+    <string name="privacy">Nur während des Einsatzes starten. Bei aktiver Ortung ist der Fahrzeugstandort auf der Website öffentlich sichtbar. Beenden Sie die Freigabe nach dem Einsatz. Bei Verbindungsverlust läuft der öffentliche Standort nach 45 Sekunden ab.</string>
+    <string name="notification_channel">Fahrzeugortung</string>
+    <string name="notification_title">PKW Transport NRW • Standortfreigabe</string>
+    <string name="notification_stop">Freigabe beenden</string>
+    <string name="confirm_title">Fahrzeugstandort freigeben?</string>
+    <string name="confirm_start">Freigabe starten</string>
+    <string name="cancel">Abbrechen</string>
+    <string name="reject_fix">GPS-Position abgelehnt. Uhrzeit und GPS prüfen.</string>
+    <string name="service_error">Ortung konnte nicht starten. GPS und Berechtigungen prüfen.</string>
+</resources>

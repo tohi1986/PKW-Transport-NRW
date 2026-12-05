@@ -3,14 +3,13 @@
 import { useEffect, type ReactNode } from "react";
 
 const PAUSE = 5000;
-const INTRO_DELAY = 2000;
-const PING_DURATION = 1800;
+const FLAG_ANIMATION_LIMIT = 7;
 
 const sequence = [
   { name: "link1", duration: 2500 },
   { name: "link2", duration: 2500 },
   { name: "flags", duration: 2400 },
-  { name: "ping", duration: PING_DURATION },
+  { name: "pause", duration: 1800 },
 ] as const;
 
 export default function AnimationController({
@@ -25,24 +24,27 @@ export default function AnimationController({
     );
 
     let index = 0;
+    let flagRuns = 0;
     let timer: ReturnType<typeof setTimeout>;
-    let introTimer: ReturnType<typeof setTimeout>;
-    let introEndTimer: ReturnType<typeof setTimeout>;
-    let introPlayed = false;
 
     const stop = () => {
       clearTimeout(timer);
-      clearTimeout(introTimer);
-      clearTimeout(introEndTimer);
-
       root.dataset.animationStage = "pause";
-      delete root.dataset.introPing;
     };
 
     const run = () => {
       const current = sequence[index];
 
-      root.dataset.animationStage = current.name;
+      if (current.name === "flags") {
+        const shouldSpin =
+          flagRuns < FLAG_ANIMATION_LIMIT &&
+          root.dataset.skipFlagAnimation !== "true";
+
+        if (shouldSpin) flagRuns++;
+        root.dataset.animationStage = shouldSpin ? "flags" : "pause";
+      } else {
+        root.dataset.animationStage = current.name;
+      }
 
       timer = setTimeout(() => {
         root.dataset.animationStage = "pause";
@@ -61,17 +63,6 @@ export default function AnimationController({
       if (motion.matches || document.hidden) return;
 
       run();
-
-      if (!introPlayed) {
-        introTimer = setTimeout(() => {
-          introPlayed = true;
-          root.dataset.introPing = "true";
-
-          introEndTimer = setTimeout(() => {
-            delete root.dataset.introPing;
-          }, PING_DURATION);
-        }, INTRO_DELAY);
-      }
     };
 
     sync();

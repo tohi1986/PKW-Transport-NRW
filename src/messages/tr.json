@@ -5,7 +5,10 @@
     "navigationLabel": "Ana navigasyon"
   },
   "Layout": {
-    "liveTracking": "CANLI ARAÇ TAKİBİ"
+    "liveTracking": "CANLI ARAÇ TAKİBİ",
+    "trackingChecking": "KONUM KONTROL EDİLİYOR",
+    "trackingOffline": "TAKİP ÇEVRİMDIŞI",
+    "trackingUnavailable": "TAKİP KULLANILAMIYOR"
   },
   "Metadata": {
     "title": "Essen 7/24 Çekici Hizmeti | PKW Transport NRW",
@@ -21,7 +24,22 @@
     "addressPlaceholder": "Adresinizi girin...",
     "useAddress": "Adres",
     "addressNotFound": "Adres bulunamadı.",
-    "gpsError": "Konumunuz belirlenemedi."
+    "gpsError": "Konumunuz belirlenemedi.",
+    "fullscreenMap": "Tam ekran harita",
+    "enterFullscreen": "Tam ekrana geç",
+    "exitFullscreen": "Tam ekrandan çık",
+    "routeLoading": "Hesaplanıyor…",
+    "routeOffline": "Canlı araç konumu şu anda kullanılamıyor.",
+    "routeMinutes": "yaklaşık {minutes} dk",
+    "routeHours": "yaklaşık {hours} sa {minutes} dk",
+    "routeEstimateNote": "Hemen yola çıkılırsa tahmini sürüş süresi",
+    "routeError_vehicle_offline": "Canlı araç konumu şu anda kullanılamıyor.",
+    "routeError_rate_limited": "Lütfen bekleyip tekrar deneyin.",
+    "routeError_no_route": "Rota bulunamadı.",
+    "routeError_unavailable": "Rota şu anda hesaplanamıyor.",
+    "routePrivacyAuto": "Konum seçildiğinde GPS noktaları <provider>Geoapify</provider> ile paylaşılır.",
+    "routeExpired": "Yeni bir tahmin için konumunuzu tekrar seçin.",
+    "routeClear": "Konumu ve rotayı temizle"
   },
 
   "Hero": {

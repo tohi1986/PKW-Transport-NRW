@@ -9,28 +9,43 @@ import {
 } from "react";
 
 import { useLocale, useTranslations } from "next-intl";
+import { Maximize, Minimize } from "lucide-react";
 import { ESSEN_LOCATION } from "@/config/map";
 
-import { Map, Marker, setWorkerUrl } from "maplibre-gl";
+import { Map, Marker, setWorkerUrl, type MapEventType } from "maplibre-gl";
 
 import "maplibre-gl/dist/maplibre-gl.css";
 
-import { createVehiclePin } from "./createVehiclePin";
+import { createVehiclePin, pulseVehiclePin } from "./createVehiclePin";
 import { createUserPin } from "./createUserPin";
 import { setupMapLongPress } from "./mapLongPress";
 import { setupMapAttribution } from "./mapAttribution";
 import LocationPanel from "./LocationPanel";
 import { readMapState, saveMapState } from "./mapState";
+import { useVehicleTracking } from "./VehicleTrackingProvider";
+import { useMapFullscreen } from "./useMapFullscreen";
+import { clearMapRoute, showMapRoute } from "./mapRoute";
+import { useRouteEstimate } from "./useRouteEstimate";
+import RouteEstimatePanel from "./RouteEstimatePanel";
+import { isCoordinates, type Coordinates } from "@/lib/routeEstimate";
 
 setWorkerUrl("/maplibre/maplibre-gl-worker.mjs");
 
 export default function ServiceMap() {
   const t = useTranslations("Map");
   const locale = useLocale();
+  const { tracking, pulseStartedAt } = useVehicleTracking();
 
+  const mapRoot = useRef<HTMLDivElement | null>(null);
   const mapContainer = useRef<HTMLDivElement | null>(null);
+  const { mode: fullscreenMode, toggleFullscreen } = useMapFullscreen(mapRoot);
+  const fullscreen = fullscreenMode !== "none";
   const mapRef = useRef<Map | null>(null);
   const userMarkerRef = useRef<Marker | null>(null);
+  const vehicleMarkerRef = useRef<Marker | null>(null);
+  const didAutoCenter = useRef(false);
+  const lastPulsedAt = useRef<number | null>(null);
+  const locationRequestId = useRef(0);
 
   const [addressOpen, setAddressOpen] = useState(false);
   const [address, setAddress] = useState("");
@@ -38,12 +53,19 @@ export default function ServiceMap() {
 
   const [addressError, setAddressError] = useState("");
   const [gpsError, setGpsError] = useState(false);
+  const [hasUserPin, setHasUserPin] = useState(false);
+  const [userCoordinates, setUserCoordinates] = useState<Coordinates | null>(null);
+  const vehicleLive = tracking.status === "live";
+  const routeState = useRouteEstimate(vehicleLive, userCoordinates);
 
   const placeUserMarker = useCallback((lng: number, lat: number) => {
     const map = mapRef.current;
 
-    if (!map) return;
+    if (!map || !isCoordinates([lng, lat])) return;
 
+    locationRequestId.current++;
+    setHasUserPin(true);
+    setUserCoordinates([lng, lat]);
     userMarkerRef.current?.remove();
 
     userMarkerRef.current = new Marker({
@@ -63,10 +85,11 @@ export default function ServiceMap() {
     setGpsError(false);
     setAddressError("");
     setAddressOpen(false);
+    setIsSearchingAddress(false);
   }, []);
 
   useEffect(() => {
-    if (!mapContainer.current) return;
+    if (!mapContainer.current || !mapRoot.current) return;
 
     const savedState = readMapState();
 
@@ -74,16 +97,18 @@ export default function ServiceMap() {
       container: mapContainer.current,
       center: savedState?.center ?? ESSEN_LOCATION,
       zoom: savedState?.zoom ?? 13,
-      minZoom: 8,
+      minZoom: 3,
       maxZoom: 18,
       style: "/map-style.json",
       attributionControl: false,
     });
 
     mapRef.current = map;
+    didAutoCenter.current = false;
+    lastPulsedAt.current = null;
 
     // Restore the selected location after navigation or a reload.
-    if (savedState?.userPin) {
+    if (isCoordinates(savedState?.userPin)) {
       userMarkerRef.current = new Marker({
         element: createUserPin(),
         anchor: "bottom",
@@ -92,44 +117,132 @@ export default function ServiceMap() {
         .addTo(map);
     }
 
-    function handleMapMoveEnd() {
-      saveMapState(map, userMarkerRef.current);
+    function syncRestoredPin() {
+      setHasUserPin(Boolean(userMarkerRef.current));
+    }
+
+    map.once("load", syncRestoredPin);
+
+    function handleMapMoveEnd(event: MapEventType["moveend"] & { vehicleTrackingMove?: boolean }) {
+      if (!event.vehicleTrackingMove) saveMapState(map, userMarkerRef.current);
     }
 
     map.on("moveend", handleMapMoveEnd);
-
-    const cleanupAttribution = setupMapAttribution(map);
-
-    const isMobile = window.innerWidth < 640;
-    const pinElement = createVehiclePin(isMobile);
-
-    const vehicleMarker = new Marker({
-      element: pinElement,
-      anchor: "bottom",
-      rotationAlignment: "map",
-    })
-      .setLngLat(ESSEN_LOCATION)
-      .addTo(map);
+    const cleanupAttribution = setupMapAttribution(map, mapRoot.current);
 
     const cleanupLongPress = setupMapLongPress(map, placeUserMarker);
 
     return () => {
-      saveMapState(map, userMarkerRef.current);
-
+      map.off("load", syncRestoredPin);
       map.off("moveend", handleMapMoveEnd);
       cleanupLongPress();
       cleanupAttribution();
 
       userMarkerRef.current?.remove();
-      vehicleMarker.remove();
-
+      vehicleMarkerRef.current?.remove();
+      userMarkerRef.current = null;
+      vehicleMarkerRef.current = null;
       mapRef.current = null;
 
       map.remove();
     };
   }, [placeUserMarker]);
 
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map) return;
+
+    if (tracking.status !== "live") {
+      if (tracking.status === "offline") {
+        didAutoCenter.current = false;
+        lastPulsedAt.current = null;
+      }
+
+      vehicleMarkerRef.current?.remove();
+      vehicleMarkerRef.current = null;
+      return;
+    }
+
+    if (!vehicleMarkerRef.current) {
+      vehicleMarkerRef.current = new Marker({
+        element: createVehiclePin(window.innerWidth < 640),
+        anchor: "bottom",
+        rotationAlignment: "map",
+      })
+        .setLngLat(tracking.coordinates)
+        .addTo(map);
+    } else {
+      vehicleMarkerRef.current.setLngLat(tracking.coordinates);
+    }
+
+    if (!didAutoCenter.current) {
+      didAutoCenter.current = true;
+      map.jumpTo(
+        { center: tracking.coordinates, zoom: 13 },
+        { vehicleTrackingMove: true },
+      );
+    }
+
+    if (pulseStartedAt !== null && lastPulsedAt.current !== pulseStartedAt) {
+      lastPulsedAt.current = pulseStartedAt;
+      pulseVehiclePin(vehicleMarkerRef.current.getElement(), pulseStartedAt);
+    }
+  }, [tracking, pulseStartedAt]);
+
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => {
+      mapRef.current?.resize({ vehicleTrackingMove: true });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [fullscreenMode]);
+
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map) return;
+
+    function renderRoute() {
+      if (!map) return;
+      if (routeState.status === "ok") showMapRoute(map, routeState.estimate);
+      else clearMapRoute(map);
+    }
+
+    if (routeState.status !== "ok") {
+      clearMapRoute(map);
+      return;
+    }
+
+    if (map.isStyleLoaded()) renderRoute();
+    else map.once("idle", renderRoute);
+    return () => { map.off("idle", renderRoute); };
+  }, [routeState]);
+
+  function handleClearRoute() {
+    locationRequestId.current++;
+    setHasUserPin(false);
+    setUserCoordinates(null);
+    setAddress("");
+    setAddressOpen(false);
+    setAddressError("");
+    setGpsError(false);
+    setIsSearchingAddress(false);
+
+    userMarkerRef.current?.remove();
+    userMarkerRef.current = null;
+
+    const map = mapRef.current;
+    if (!map) return;
+
+    clearMapRoute(map);
+    map.jumpTo({
+      center: tracking.status === "live" ? tracking.coordinates : ESSEN_LOCATION,
+      zoom: 13,
+    });
+    saveMapState(map, null);
+  }
+
   function handleGps() {
+    const requestId = ++locationRequestId.current;
+    setIsSearchingAddress(false);
     setGpsError(false);
     setAddressError("");
 
@@ -140,11 +253,12 @@ export default function ServiceMap() {
 
     navigator.geolocation.getCurrentPosition(
       (position) => {
+        if (requestId !== locationRequestId.current) return;
         placeUserMarker(position.coords.longitude, position.coords.latitude);
       },
 
       () => {
-        setGpsError(true);
+        if (requestId === locationRequestId.current) setGpsError(true);
       },
 
       {
@@ -162,6 +276,7 @@ export default function ServiceMap() {
 
     if (!query) return;
 
+    const requestId = ++locationRequestId.current;
     setIsSearchingAddress(true);
     setAddressError("");
 
@@ -179,6 +294,7 @@ export default function ServiceMap() {
         lon: string;
       }> = await response.json();
 
+      if (requestId !== locationRequestId.current) return;
       if (!results.length) {
         setAddressError(t("addressNotFound"));
         return;
@@ -188,28 +304,55 @@ export default function ServiceMap() {
 
       placeUserMarker(Number(result.lon), Number(result.lat));
     } catch {
-      setAddressError(t("addressNotFound"));
+      if (requestId === locationRequestId.current) setAddressError(t("addressNotFound"));
     } finally {
-      setIsSearchingAddress(false);
+      if (requestId === locationRequestId.current) setIsSearchingAddress(false);
     }
   }
 
   return (
-    <div className="relative h-full w-full min-w-0">
+    <div
+      ref={mapRoot}
+      data-fullscreen={fullscreenMode}
+      role={fullscreen ? "dialog" : undefined}
+      aria-modal={fullscreen ? true : undefined}
+      aria-label={fullscreen ? t("fullscreenMap") : undefined}
+      className="service-map relative h-full w-full min-w-0 overflow-hidden bg-slate-950"
+    >
       <div ref={mapContainer} className="h-full w-full min-w-0" />
 
       <LocationPanel
+        controls={
+          <button
+            type="button"
+            data-fullscreen-toggle
+            aria-label={t(fullscreen ? "exitFullscreen" : "enterFullscreen")}
+            title={t(fullscreen ? "exitFullscreen" : "enterFullscreen")}
+            aria-pressed={fullscreen}
+            onClick={toggleFullscreen}
+            className="flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-md text-amber-500 transition-colors hover:text-amber-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500"
+          >
+            {fullscreen
+              ? <Minimize size={26} strokeWidth={3} className="drop-shadow-[0_1px_2px_#000]" aria-hidden="true" />
+              : <Maximize size={26} strokeWidth={3} className="drop-shadow-[0_1px_2px_#000]" aria-hidden="true" />}
+          </button>
+        }
         addressOpen={addressOpen}
         address={address}
         isSearchingAddress={isSearchingAddress}
         addressError={addressError}
         gpsError={gpsError}
+        routeOverlay={hasUserPin && (
+          <RouteEstimatePanel vehicleLive={vehicleLive} state={routeState} onClear={handleClearRoute} />
+        )}
         onGpsClick={handleGps}
         onAddressOpen={() => {
           setAddressError("");
           setAddressOpen(true);
         }}
         onAddressClose={() => {
+          locationRequestId.current++;
+          setIsSearchingAddress(false);
           setAddressOpen(false);
         }}
         onAddressChange={setAddress}

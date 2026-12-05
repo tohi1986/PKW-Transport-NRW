@@ -18,20 +18,41 @@
   }
 }
 
-.animate-radar-ping {
+.vehicle-radar-wave,
+.call-radar-wave {
   opacity: 0;
-  animation: none;
 }
 
-html[data-animation-stage="ping"] .animate-radar-ping,
-html[data-intro-ping="true"] .animate-radar-ping {
-  animation: radar-ping 1800ms linear 1;
+.vehicle-radar-wave.is-pulsing,
+.call-radar-wave.is-pulsing {
+  animation: radar-ping var(--tracking-pulse-duration, 1800ms) linear 1;
+}
+
+@keyframes tracking-status-pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  35% {
+    opacity: 0.18;
+    transform: scale(0.8);
+  }
+
+  70% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+.tracking-live-dot.is-pulsing {
+  animation: tracking-status-pulse var(--tracking-pulse-duration, 1800ms) ease-in-out 1;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-radar-ping {
-    animation: none !important;
-    transition: none !important;
-    opacity: 0;
+  .vehicle-radar-wave.is-pulsing,
+  .call-radar-wave.is-pulsing,
+  .tracking-live-dot.is-pulsing {
+    animation: none;
   }
 }

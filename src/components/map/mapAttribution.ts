@@ -4,7 +4,8 @@ import {
 } from "maplibre-gl";
 
 export function setupMapAttribution(
-  map: Map
+  map: Map,
+  root: HTMLElement,
 ): () => void {
   map.addControl(
     new AttributionControl({ compact: true }),
@@ -38,24 +39,12 @@ export function setupMapAttribution(
     );
 
   function positionMapInfo() {
-    if (!header || !infoCorner) return;
+    const fullscreen = root.dataset.fullscreen !== "none";
+    const headerBottom = fullscreen ? 0 : (header?.getBoundingClientRect().bottom ?? 0);
+    const mapTop = map.getContainer().getBoundingClientRect().top;
+    const offset = Math.max(8, headerBottom - mapTop + 8);
 
-    const headerBottom =
-      header.getBoundingClientRect().bottom;
-
-    const mapTop =
-      map.getContainer().getBoundingClientRect().top;
-
-    const offset = Math.max(
-      8,
-      headerBottom - mapTop + 8
-    );
-
-    infoCorner.style.setProperty(
-      "top",
-      `${offset}px`,
-      "important"
-    );
+    infoCorner?.style.setProperty("top", `${offset}px`, "important");
   }
 
   positionMapInfo();
@@ -69,19 +58,18 @@ export function setupMapAttribution(
     headerObserver.observe(header);
   }
 
-  window.addEventListener(
-    "resize",
-    positionMapInfo
-  );
+  headerObserver.observe(root);
+  map.on("resize", positionMapInfo);
+  window.addEventListener("resize", positionMapInfo);
+  window.addEventListener("scroll", positionMapInfo, { passive: true });
 
   return () => {
     map.off("load", closeAttribution);
 
     headerObserver.disconnect();
 
-    window.removeEventListener(
-      "resize",
-      positionMapInfo
-    );
+    map.off("resize", positionMapInfo);
+    window.removeEventListener("resize", positionMapInfo);
+    window.removeEventListener("scroll", positionMapInfo);
   };
 }

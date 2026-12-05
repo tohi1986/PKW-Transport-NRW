@@ -5,7 +5,10 @@
     "navigationLabel": "التنقل الرئيسي"
   },
   "Layout": {
-    "liveTracking": "تتبع المركبة المباشر"
+    "liveTracking": "تتبع المركبة المباشر",
+    "trackingChecking": "جارٍ التحقق من التتبع",
+    "trackingOffline": "التتبع غير نشط",
+    "trackingUnavailable": "التتبع غير متاح"
   },
   "Metadata": {
     "title": "خدمة سحب السيارات في إيسن 24/7 | PKW Transport NRW",
@@ -21,7 +24,22 @@
     "addressPlaceholder": "أدخل عنوانك...",
     "useAddress": "العنوان",
     "addressNotFound": "لم يتم العثور على العنوان.",
-    "gpsError": "تعذر تحديد موقعك."
+    "gpsError": "تعذر تحديد موقعك.",
+    "fullscreenMap": "الخريطة بملء الشاشة",
+    "enterFullscreen": "عرض بملء الشاشة",
+    "exitFullscreen": "الخروج من ملء الشاشة",
+    "routeLoading": "جارٍ الحساب…",
+    "routeOffline": "موقع المركبة المباشر غير متاح حاليًا.",
+    "routeMinutes": "حوالي {minutes} دقيقة",
+    "routeHours": "حوالي {hours} ساعة و{minutes} دقيقة",
+    "routeEstimateNote": "مدة القيادة المقدّرة عند الانطلاق الآن",
+    "routeError_vehicle_offline": "موقع المركبة المباشر غير متاح حاليًا.",
+    "routeError_rate_limited": "يرجى الانتظار ثم المحاولة مجددًا.",
+    "routeError_no_route": "لم يتم العثور على مسار.",
+    "routeError_unavailable": "حساب المسار غير متاح حاليًا.",
+    "routePrivacyAuto": "عند اختيار الموقع، تتم مشاركة إحداثيات GPS مع <provider>Geoapify</provider>.",
+    "routeExpired": "اختر موقعك مجددًا للحصول على تقدير جديد.",
+    "routeClear": "مسح الموقع والمسار"
   },
 
   "Hero": {

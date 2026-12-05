@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "../globals.css";
 import { getLocaleMetadata } from "@/lib/metadata";
 import SiteHeader from "@/components/header/SiteHeader";
+import VehicleTrackingProvider from "@/components/map/VehicleTrackingProvider";
 import AnimationController from "@/components/header/AnimationController";
 import Footer from "@/components/footer/Footer";
 import { spaceGrotesk, barlow } from "../fonts";
@@ -41,12 +42,14 @@ export default async function RootLayout({ children, params }: LayoutProps) {
         className={`${spaceGrotesk.variable} ${barlow.variable} relative min-h-dvh bg-black text-white`}
       >
         <NextIntlClientProvider>
-          <AnimationController>
-            <main id="home" className="relative z-0 w-full min-h-dvh">
-              {children}
-            </main>
-            <SiteHeader locale={locale} />
-          </AnimationController>
+          <VehicleTrackingProvider>
+            <AnimationController>
+              <main id="home" className="relative z-0 w-full min-h-dvh">
+                {children}
+              </main>
+              <SiteHeader />
+            </AnimationController>
+          </VehicleTrackingProvider>
           <Footer />
         </NextIntlClientProvider>
       </body>
