@@ -24,6 +24,10 @@ import LocationPanel from "./LocationPanel";
 import { readMapState, saveMapState } from "./mapState";
 import { useVehicleTracking } from "./VehicleTrackingProvider";
 import { useMapFullscreen } from "./useMapFullscreen";
+import { clearMapRoute, showMapRoute } from "./mapRoute";
+import { useRouteEstimate } from "./useRouteEstimate";
+import RouteEstimatePanel from "./RouteEstimatePanel";
+import { isCoordinates, type Coordinates } from "@/lib/routeEstimate";
 import VehicleTrackingStatus from "@/components/header/VehicleTrackingStatus";
 
 setWorkerUrl("/maplibre/maplibre-gl-worker.mjs");
@@ -49,12 +53,17 @@ export default function ServiceMap() {
 
   const [addressError, setAddressError] = useState("");
   const [gpsError, setGpsError] = useState(false);
+  const [userCoordinates, setUserCoordinates] = useState<Coordinates | null>(null);
+  const vehicleLive = tracking.status === "live";
+  const { state: routeState, calculate: calculateRoute, reset: resetRoute } = useRouteEstimate(vehicleLive);
 
   const placeUserMarker = useCallback((lng: number, lat: number) => {
     const map = mapRef.current;
 
-    if (!map) return;
+    if (!map || !isCoordinates([lng, lat])) return;
 
+    resetRoute();
+    setUserCoordinates([lng, lat]);
     userMarkerRef.current?.remove();
 
     userMarkerRef.current = new Marker({
@@ -74,7 +83,7 @@ export default function ServiceMap() {
     setGpsError(false);
     setAddressError("");
     setAddressOpen(false);
-  }, []);
+  }, [resetRoute]);
 
   useEffect(() => {
     if (!mapContainer.current || !mapRoot.current) return;
@@ -85,7 +94,7 @@ export default function ServiceMap() {
       container: mapContainer.current,
       center: savedState?.center ?? ESSEN_LOCATION,
       zoom: savedState?.zoom ?? 13,
-      minZoom: 8,
+      minZoom: 3,
       maxZoom: 18,
       style: "/map-style.json",
       attributionControl: false,
@@ -96,7 +105,7 @@ export default function ServiceMap() {
     lastPulsedAt.current = null;
 
     // Restore the selected location after navigation or a reload.
-    if (savedState?.userPin) {
+    if (isCoordinates(savedState?.userPin)) {
       userMarkerRef.current = new Marker({
         element: createUserPin(),
         anchor: "bottom",
@@ -104,6 +113,13 @@ export default function ServiceMap() {
         .setLngLat(savedState.userPin)
         .addTo(map);
     }
+
+    function restoreUserCoordinates() {
+      const point = userMarkerRef.current?.getLngLat();
+      if (point) setUserCoordinates([point.lng, point.lat]);
+    }
+
+    map.once("load", restoreUserCoordinates);
 
     function handleMapMoveEnd(event: MapEventType["moveend"] & { vehicleTrackingMove?: boolean }) {
       if (!event.vehicleTrackingMove) saveMapState(map, userMarkerRef.current);
@@ -115,6 +131,7 @@ export default function ServiceMap() {
     const cleanupLongPress = setupMapLongPress(map, placeUserMarker);
 
     return () => {
+      map.off("load", restoreUserCoordinates);
       map.off("moveend", handleMapMoveEnd);
       cleanupLongPress();
       cleanupAttribution();
@@ -176,6 +193,26 @@ export default function ServiceMap() {
     });
     return () => cancelAnimationFrame(frame);
   }, [fullscreenMode]);
+
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map) return;
+
+    function renderRoute() {
+      if (!map) return;
+      if (routeState.status === "ok") showMapRoute(map, routeState.estimate);
+      else clearMapRoute(map);
+    }
+
+    if (routeState.status !== "ok") {
+      clearMapRoute(map);
+      return;
+    }
+
+    if (map.isStyleLoaded()) renderRoute();
+    else map.once("idle", renderRoute);
+    return () => { map.off("idle", renderRoute); };
+  }, [routeState]);
 
   function handleFocusVehicle() {
     const map = mapRef.current;
@@ -291,7 +328,14 @@ export default function ServiceMap() {
         isSearchingAddress={isSearchingAddress}
         addressError={addressError}
         gpsError={gpsError}
-        vehicleLive={tracking.status === "live"}
+        vehicleLive={vehicleLive}
+        routePanel={userCoordinates && !addressOpen && (
+          <RouteEstimatePanel
+            vehicleLive={vehicleLive}
+            state={routeState}
+            onCalculate={() => calculateRoute(userCoordinates)}
+          />
+        )}
         onFocusVehicle={handleFocusVehicle}
         onGpsClick={handleGps}
         onAddressOpen={() => {

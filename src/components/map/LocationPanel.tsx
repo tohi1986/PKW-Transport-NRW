@@ -12,6 +12,7 @@ import {
 
 type LocationPanelProps = {
   controls: ReactNode;
+  routePanel: ReactNode;
   addressOpen: boolean;
   address: string;
   isSearchingAddress: boolean;
@@ -29,6 +30,7 @@ type LocationPanelProps = {
 
 export default function LocationPanel({
   controls,
+  routePanel,
   addressOpen,
   address,
   isSearchingAddress,
@@ -260,6 +262,8 @@ export default function LocationPanel({
             )}
           </div>
         )}
+
+        {routePanel}
 
         {gpsError && (
           <p className="mt-1 text-[10px] text-red-300">

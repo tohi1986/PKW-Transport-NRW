@@ -29,7 +29,19 @@
     "showVehicle": "عرض موقع المركبة المباشر",
     "fullscreenMap": "الخريطة بملء الشاشة",
     "enterFullscreen": "عرض بملء الشاشة",
-    "exitFullscreen": "الخروج من ملء الشاشة"
+    "exitFullscreen": "الخروج من ملء الشاشة",
+    "routeCalculate": "احسب المسار",
+    "routeRefresh": "تحديث",
+    "routeLoading": "جارٍ الحساب…",
+    "routeOffline": "موقع المركبة المباشر غير متاح حاليًا.",
+    "routeMinutes": "حوالي {minutes} دقيقة",
+    "routeHours": "حوالي {hours} ساعة و{minutes} دقيقة",
+    "routeEstimateNote": "مدة القيادة المقدّرة عند الانطلاق الآن",
+    "routePrivacy": "يتم إرسال إحداثيات النقطتين لحساب المسار إلى",
+    "routeError_vehicle_offline": "موقع المركبة المباشر غير متاح حاليًا.",
+    "routeError_rate_limited": "يرجى الانتظار ثم المحاولة مجددًا.",
+    "routeError_no_route": "لم يتم العثور على مسار.",
+    "routeError_unavailable": "حساب المسار غير متاح حاليًا."
   },
 
   "Hero": {

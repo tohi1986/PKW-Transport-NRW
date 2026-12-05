@@ -29,7 +29,19 @@
     "showVehicle": "Pokaż aktualną lokalizację pojazdu",
     "fullscreenMap": "Mapa pełnoekranowa",
     "enterFullscreen": "Pełny ekran",
-    "exitFullscreen": "Zamknij pełny ekran"
+    "exitFullscreen": "Zamknij pełny ekran",
+    "routeCalculate": "Oblicz trasę",
+    "routeRefresh": "Odśwież",
+    "routeLoading": "Obliczanie…",
+    "routeOffline": "Pozycja pojazdu na żywo jest obecnie niedostępna.",
+    "routeMinutes": "ok. {minutes} min",
+    "routeHours": "ok. {hours} godz. {minutes} min",
+    "routeEstimateNote": "Szacowany czas jazdy przy natychmiastowym wyjeździe",
+    "routePrivacy": "Oba punkty GPS są przekazywane w celu obliczenia trasy do",
+    "routeError_vehicle_offline": "Pozycja pojazdu na żywo jest obecnie niedostępna.",
+    "routeError_rate_limited": "Poczekaj chwilę i spróbuj ponownie.",
+    "routeError_no_route": "Nie znaleziono trasy.",
+    "routeError_unavailable": "Obliczanie trasy jest obecnie niedostępne."
   },
 
   "Hero": {

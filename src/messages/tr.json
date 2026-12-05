@@ -29,7 +29,19 @@
     "showVehicle": "Aracın canlı konumunu göster",
     "fullscreenMap": "Tam ekran harita",
     "enterFullscreen": "Tam ekrana geç",
-    "exitFullscreen": "Tam ekrandan çık"
+    "exitFullscreen": "Tam ekrandan çık",
+    "routeCalculate": "Rota hesapla",
+    "routeRefresh": "Güncelle",
+    "routeLoading": "Hesaplanıyor…",
+    "routeOffline": "Canlı araç konumu şu anda kullanılamıyor.",
+    "routeMinutes": "yaklaşık {minutes} dk",
+    "routeHours": "yaklaşık {hours} sa {minutes} dk",
+    "routeEstimateNote": "Hemen yola çıkılırsa tahmini sürüş süresi",
+    "routePrivacy": "Rota için iki GPS noktası şu hizmete gönderilir:",
+    "routeError_vehicle_offline": "Canlı araç konumu şu anda kullanılamıyor.",
+    "routeError_rate_limited": "Lütfen bekleyip tekrar deneyin.",
+    "routeError_no_route": "Rota bulunamadı.",
+    "routeError_unavailable": "Rota şu anda hesaplanamıyor."
   },
 
   "Hero": {
