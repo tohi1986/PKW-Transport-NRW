@@ -28,7 +28,6 @@ import { clearMapRoute, showMapRoute } from "./mapRoute";
 import { useRouteEstimate } from "./useRouteEstimate";
 import RouteEstimatePanel from "./RouteEstimatePanel";
 import { isCoordinates, type Coordinates } from "@/lib/routeEstimate";
-import VehicleTrackingStatus from "@/components/header/VehicleTrackingStatus";
 
 setWorkerUrl("/maplibre/maplibre-gl-worker.mjs");
 
@@ -283,26 +282,19 @@ export default function ServiceMap() {
 
       <LocationPanel
         controls={
-          <>
-            {fullscreen && (
-              <div className="rounded-md border border-amber-400/50 bg-slate-950/90 px-2 py-1.5">
-                <VehicleTrackingStatus />
-              </div>
-            )}
-            <button
-              type="button"
-              data-fullscreen-toggle
-              aria-label={t(fullscreen ? "exitFullscreen" : "enterFullscreen")}
-              title={t(fullscreen ? "exitFullscreen" : "enterFullscreen")}
-              aria-pressed={fullscreen}
-              onClick={toggleFullscreen}
-              className="flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-md text-amber-500 transition-colors hover:text-amber-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500"
-            >
-              {fullscreen
-                ? <Minimize size={26} strokeWidth={3} className="drop-shadow-[0_1px_2px_#000]" aria-hidden="true" />
-                : <Maximize size={26} strokeWidth={3} className="drop-shadow-[0_1px_2px_#000]" aria-hidden="true" />}
-            </button>
-          </>
+          <button
+            type="button"
+            data-fullscreen-toggle
+            aria-label={t(fullscreen ? "exitFullscreen" : "enterFullscreen")}
+            title={t(fullscreen ? "exitFullscreen" : "enterFullscreen")}
+            aria-pressed={fullscreen}
+            onClick={toggleFullscreen}
+            className="flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-md text-amber-500 transition-colors hover:text-amber-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500"
+          >
+            {fullscreen
+              ? <Minimize size={26} strokeWidth={3} className="drop-shadow-[0_1px_2px_#000]" aria-hidden="true" />
+              : <Maximize size={26} strokeWidth={3} className="drop-shadow-[0_1px_2px_#000]" aria-hidden="true" />}
+          </button>
         }
         addressOpen={addressOpen}
         address={address}
