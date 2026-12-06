@@ -1,7 +1,7 @@
 {
   "Navbar": {
     "services": "Leistungen",
-    "assistant": "Assistent",
+    "gallery": "Galerie",
     "navigationLabel": "Hauptnavigation"
   },
   "Layout": {
@@ -110,7 +110,9 @@
     "heading": "Fahrzeugtransport anfragen",
     "description": "Pannenhilfe in Essen und NRW, Fahrzeugtransporte in Deutschland und der EU – wir sind für Sie da. Rufen Sie uns an und besprechen Sie Ihr Anliegen direkt mit uns.",
     "callNow": "Jetzt anrufen",
-    "sendRequest": "Anfrage per SMS"
+    "sendRequest": "Anfrage per SMS",
+    "contactOptions": "Kontaktmöglichkeiten",
+    "whatsappAvailable": "Auch per WhatsApp erreichbar"
   },
   "Footer": {
     "home": "Zur Startseite",

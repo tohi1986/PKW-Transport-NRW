@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { useTranslations } from "next-intl";
-import { MessageSquare, Phone } from "lucide-react";
+import { MessageCircle, MessageSquare, Phone } from "lucide-react";
 import { contact } from "@/config/contact";
 
 export default function Contact() {
@@ -67,6 +67,16 @@ export default function Contact() {
               />
 
               <span className="min-w-0">{t("sendRequest")}</span>
+            </a>
+
+            <a
+              href={contact.whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="col-span-2 inline-flex min-h-10 items-center justify-center gap-2 text-center text-sm font-semibold text-emerald-400 transition-colors hover:text-emerald-300 focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400 md:basis-full md:justify-start md:text-start"
+            >
+              <MessageCircle size={19} className="shrink-0" aria-hidden="true" />
+              {t("whatsappAvailable")}
             </a>
           </div>
         </div>

@@ -1,7 +1,7 @@
 {
   "Navbar": {
     "services": "Services",
-    "assistant": "Assistant",
+    "gallery": "Gallery",
     "navigationLabel": "Main navigation"
   },
   "Layout": {
@@ -111,7 +111,9 @@
     "heading": "Book your vehicle transport",
     "description": "Whether you need roadside assistance or a planned vehicle transport, we're based in Essen and work across Germany and the EU. Give us a call to discuss your needs.",
     "callNow": "Call now",
-    "sendRequest": "Send an SMS enquiry"
+    "sendRequest": "Send an SMS enquiry",
+    "contactOptions": "Contact options",
+    "whatsappAvailable": "Also available on WhatsApp"
   },
   "Footer": {
     "home": "Back to home",
