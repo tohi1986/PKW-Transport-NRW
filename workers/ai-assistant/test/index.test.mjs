@@ -154,3 +154,32 @@ test("rejects unsupported locales before invoking the model", async () => {
   }
   assert.equal(calls.length, 0);
 });
+
+
+test("separates the German SMS draft from a normal conversational reply", async () => {
+  const draft = "Anfrage: BMW E46, Fahrzeug startet nicht, Garage: Höhe 2 m.";
+  const { env, calls } = setup({
+    choices: [{ message: { content: `Please check the draft.\n<sms_draft>${draft}</sms_draft>` }, finish_reason: "stop" }],
+  });
+  const response = await worker.fetch(request({ messages: conversation, locale: "en" }), env);
+  assert.equal(response.status, 200);
+  assert.deepEqual(await response.json(), { reply: "Please check the draft.", smsDraft: draft });
+  const prompt = calls[0].options.messages[0].content;
+  assert.match(prompt, /Essen and NRW only/);
+  assert.match(prompt, /Do not infer that a garage is underground/);
+});
+
+test("rejects malformed or oversized SMS draft blocks", async () => {
+  for (const content of [
+    "Reply <sms_draft>Unclosed",
+    "Reply <sms_draft></sms_draft>",
+    "Reply <sms_draft>Draft</sms_draft> extra text",
+    "<sms_draft>Draft</sms_draft>",
+    "Reply <sms_draft>" + "x".repeat(801) + "</sms_draft>",
+    "Reply <sms_draft>Draft</sms_draft><sms_draft>Another</sms_draft>",
+  ]) {
+    const { env } = setup({ choices: [{ message: { content }, finish_reason: "stop" }] });
+    const response = await worker.fetch(request({ messages: conversation }), env);
+    assert.equal(response.status, 502);
+  }
+});

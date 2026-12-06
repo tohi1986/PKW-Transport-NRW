@@ -6,6 +6,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { contact } from "@/config/contact";
 import type { AssistantMessage } from "@/lib/assistantServer";
 import styles from "./Assistant.module.css";
+import SmsDraft from "./SmsDraft";
 
 const MAX_USER_MESSAGE_LENGTH = 1000;
 const MAX_TURNS = 8;
@@ -23,6 +24,7 @@ export default function Assistant({ dialogRef, inputRef }: AssistantProps) {
   const locale = useLocale();
   const [messages, setMessages] = useState<AssistantMessage[]>([]);
   const [input, setInput] = useState("");
+  const [smsDraft, setSmsDraft] = useState<string | null>(null);
   const [pendingMessage, setPendingMessage] = useState<string | null>(null);
   const [error, setError] = useState<ChatError | null>(null);
   const requestRef = useRef<AbortController | null>(null);
@@ -71,6 +73,7 @@ export default function Assistant({ dialogRef, inputRef }: AssistantProps) {
     requestRef.current = null;
     setMessages([]);
     setInput("");
+    setSmsDraft(null);
     setPendingMessage(null);
     setError(null);
     inputRef.current?.focus();
@@ -87,6 +90,7 @@ export default function Assistant({ dialogRef, inputRef }: AssistantProps) {
     requestRef.current = controller;
     setPendingMessage(content);
     setInput("");
+    setSmsDraft(null);
     setError(null);
 
     const timeout = window.setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
@@ -110,6 +114,9 @@ export default function Assistant({ dialogRef, inputRef }: AssistantProps) {
       }
 
       setMessages([...history, { role: "assistant", content: result.reply.trim() }]);
+      if (typeof result.smsDraft === "string" && result.smsDraft.trim() && result.smsDraft.length <= 800) {
+        setSmsDraft(result.smsDraft.trim());
+      }
     } catch {
       if (requestRef.current === controller) {
         setError("errorUnavailable");
@@ -128,7 +135,7 @@ export default function Assistant({ dialogRef, inputRef }: AssistantProps) {
     return (
       <div
         key={key}
-        className={`max-w-[90%] rounded-2xl px-4 py-3 text-sm leading-relaxed whitespace-pre-wrap wrap-anywhere sm:max-w-[85%] sm:text-base ${message.role === "user" ? "self-end rounded-ee-sm bg-amber-400 font-medium text-slate-950" : "self-start rounded-es-sm border border-cyan-400/20 bg-slate-900 text-slate-100"}`}
+        className={`max-w-[90%] rounded-2xl px-4 py-3 text-sm leading-relaxed whitespace-pre-wrap wrap-anywhere sm:max-w-[85%] sm:text-base ${message.role === "user" ? "self-end rounded-ee-sm bg-amber-400 font-medium text-slate-950" : "self-start rounded-es-sm border border-cyan-400/20 bg-slate-900 text-amber-400"}`}
       >
         <span className="sr-only">{t(message.role === "user" ? "you" : "title")}: </span>
         <span dir="auto">{message.content}</span>
@@ -175,7 +182,7 @@ export default function Assistant({ dialogRef, inputRef }: AssistantProps) {
 
       <div ref={scrollRef} className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-5 sm:px-6">
         <div className="mb-5 rounded-xl border border-white/10 bg-slate-900/50 px-4 py-3">
-          <p className="text-sm leading-relaxed text-white">{t("welcome")}</p>
+          <p className="text-sm leading-relaxed text-amber-400">{t("welcome")}</p>
           <p className="mt-2 text-xs leading-relaxed text-slate-400">{t("privacy")}</p>
         </div>
         <div role="log" aria-live="polite" aria-label={t("conversation")} className="flex flex-col gap-3">
@@ -188,6 +195,7 @@ export default function Assistant({ dialogRef, inputRef }: AssistantProps) {
             </p>
           )}
         </div>
+        {smsDraft !== null && <SmsDraft draft={smsDraft} onChange={setSmsDraft} />}
         {error && <p role="alert" className="mt-4 rounded-lg border border-amber-400/30 bg-amber-400/10 px-4 py-3 text-sm text-amber-300">{t(error)}</p>}
         {limitReached && <p role="status" className="mt-4 rounded-lg border border-cyan-400/25 px-4 py-3 text-sm text-cyan-300">{t("limit")}</p>}
       </div>

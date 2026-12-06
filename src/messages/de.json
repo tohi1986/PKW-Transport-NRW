@@ -130,7 +130,14 @@
     "errorInvalid": "Die Nachricht konnte nicht verarbeitet werden. Bitte kürzen Sie sie oder starten Sie ein neues Gespräch.",
     "limit": "Dieses Gespräch hat seine maximale Länge erreicht. Starten Sie ein neues Gespräch oder kontaktieren Sie uns direkt.",
     "disclaimer": "Keine Buchungs- oder Einsatzbestätigung.",
-    "call": "Jetzt anrufen"
+    "call": "Jetzt anrufen",
+    "draftTitle": "SMS-Entwurf auf Deutsch",
+    "draftReview": "Prüfen und ergänzen Sie die Angaben vor dem Absenden.",
+    "copyDraft": "Text kopieren",
+    "openSms": "SMS öffnen",
+    "copied": "Text wurde kopiert.",
+    "copyManual": "Bitte kopieren Sie den markierten Text manuell.",
+    "draftHint": "Die Nachricht wird nicht automatisch gesendet. Falls der Text nicht übernommen wird, kopieren und fügen Sie ihn ein."
   },
   "Footer": {
     "home": "Zur Startseite",

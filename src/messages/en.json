@@ -131,7 +131,14 @@
     "errorInvalid": "We couldn't process this message. Please shorten it or start a new conversation.",
     "limit": "This conversation has reached its limit. Start a new conversation or contact us directly.",
     "disclaimer": "No booking or dispatch confirmation.",
-    "call": "Call now"
+    "call": "Call now",
+    "draftTitle": "German SMS draft",
+    "draftReview": "Please check and edit the details before sending.",
+    "copyDraft": "Copy text",
+    "openSms": "Open SMS",
+    "copied": "Text copied.",
+    "copyManual": "Please copy the selected text manually.",
+    "draftHint": "Nothing is sent automatically. If your messaging app does not fill in the text, copy and paste it."
   },
   "Footer": {
     "home": "Back to home",

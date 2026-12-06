@@ -131,7 +131,14 @@
     "errorInvalid": "Mesaj işlenemedi. Lütfen kısaltın veya yeni bir sohbet başlatın.",
     "limit": "Bu sohbet uzunluk sınırına ulaştı. Yeni bir sohbet başlatın veya doğrudan bize ulaşın.",
     "disclaimer": "Rezervasyon veya yardım ekibi gönderimi onayı değildir.",
-    "call": "Hemen ara"
+    "call": "Hemen ara",
+    "draftTitle": "Almanca SMS taslağı",
+    "draftReview": "Göndermeden önce bilgileri kontrol edin ve gerekirse düzenleyin.",
+    "copyDraft": "Metni kopyala",
+    "openSms": "SMS'i aç",
+    "copied": "Metin kopyalandı.",
+    "copyManual": "Lütfen seçili metni elle kopyalayın.",
+    "draftHint": "Mesaj otomatik gönderilmez. Mesaj uygulaması metni doldurmazsa kopyalayıp yapıştırın."
   },
   "Footer": {
     "home": "Ana sayfaya dön",

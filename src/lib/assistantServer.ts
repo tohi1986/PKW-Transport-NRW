@@ -7,12 +7,14 @@ type AssistantConfig = {
   url?: string;
   token?: string;
   siteUrl?: string;
+  development?: boolean;
 };
 
 const MAX_BODY_BYTES = 32_768;
 const MAX_MESSAGES = 15;
 const MAX_USER_MESSAGE_LENGTH = 1000;
 const MAX_ASSISTANT_MESSAGE_LENGTH = 2000;
+const MAX_SMS_DRAFT_LENGTH = 800;
 const SUPPORTED_LOCALES = new Set(["de", "en", "tr", "pl", "ar"]);
 
 function json(data: Record<string, unknown>, status = 200, headers: Record<string, string> = {}) {
@@ -102,18 +104,43 @@ function configuredUrl(value?: string): URL | null {
   }
 }
 
-function sameOrigin(request: Request, siteUrl?: string): boolean {
-  if (request.headers.get("Sec-Fetch-Site") === "cross-site") return false;
+function isDevelopmentOrigin(origin: string): boolean {
+  try {
+    const url = new URL(origin);
+    if (url.origin !== origin || !["http:", "https:"].includes(url.protocol)) return false;
+
+    const hostname = url.hostname;
+    const local = hostname === "localhost" || hostname === "127.0.0.1" ||
+      hostname === "[::1]" || /^10\.\d+\.\d+\.\d+$/.test(hostname) ||
+      /^192\.168\.\d+\.\d+$/.test(hostname) ||
+      /^172\.(1[6-9]|2\d|3[01])\.\d+\.\d+$/.test(hostname);
+    const tunnel = url.protocol === "https:" && (
+      hostname.endsWith(".free.pinggy.net") || hostname.endsWith(".run.pinggy-free.link")
+    );
+
+    return local || tunnel;
+  } catch {
+    return false;
+  }
+}
+
+function sameOrigin(request: Request, config: AssistantConfig): boolean {
+  const fetchSite = request.headers.get("Sec-Fetch-Site");
+  if (fetchSite === "cross-site") return false;
 
   const origin = request.headers.get("Origin");
   if (!origin) return true;
   if (origin === new URL(request.url).origin) return true;
 
   try {
-    return !!siteUrl && origin === new URL(siteUrl).origin;
+    if (config.siteUrl && origin === new URL(config.siteUrl).origin) return true;
   } catch {
-    return false;
+    // Invalid site configuration must not expand the origin allowlist.
   }
+
+  // Local and tunnel testing may expose a different origin from the internal
+  // Next.js URL. Only allow a browser's same-origin request in development.
+  return config.development === true && fetchSite === "same-origin" && isDevelopmentOrigin(origin);
 }
 
 // A per-instance guard, not a shared production quota.
@@ -160,7 +187,7 @@ export function createAssistantHandler(
       return json({ status: "method_not_allowed" }, 405, { Allow: "POST" });
     }
 
-    if (!sameOrigin(request, config.siteUrl)) {
+    if (!sameOrigin(request, config)) {
       return json({ status: "forbidden" }, 403);
     }
 
@@ -228,6 +255,14 @@ export function createAssistantHandler(
 
       if (!reply || reply.length > MAX_ASSISTANT_MESSAGE_LENGTH) {
         return json({ status: "unavailable" }, 502);
+      }
+
+      const draft = payload?.smsDraft;
+      if (draft !== undefined && draft !== null) {
+        if (typeof draft !== "string" || !draft.trim() || draft.trim().length > MAX_SMS_DRAFT_LENGTH) {
+          return json({ status: "unavailable" }, 502);
+        }
+        return json({ status: "ok", reply, smsDraft: draft.trim() });
       }
 
       return json({ status: "ok", reply });

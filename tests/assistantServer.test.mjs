@@ -195,3 +195,55 @@ test("forwards the selected locale and rejects unsupported languages", async () 
   }
   assert.equal(calls.length, 0);
 });
+
+
+test("returns a separate validated SMS draft without exposing upstream metadata", async () => {
+  const { handler } = setup(Response.json({ reply: "Ready", smsDraft: " Anfrage für BMW ", secret: token }));
+  const response = await handler(request(), config);
+  assert.equal(response.status, 200);
+  assert.deepEqual(await response.json(), { status: "ok", reply: "Ready", smsDraft: "Anfrage für BMW" });
+});
+
+test("rejects malformed and oversized SMS drafts", async () => {
+  for (const smsDraft of ["", " ", "x".repeat(801), {}, 42]) {
+    const { handler } = setup(Response.json({ reply: "Ready", smsDraft }));
+    assert.equal((await handler(request(), config)).status, 502);
+  }
+});
+
+
+test("allows same-origin phone and Pinggy requests only in development", async () => {
+  for (const origin of [
+    "https://demo.run.pinggy-free.link",
+    "https://demo.free.pinggy.net",
+    "http://192.168.1.34:3000",
+    "http://localhost:3000",
+  ]) {
+    const { handler, calls } = setup();
+    const req = () => request({ messages }, {
+      url: "http://internal.test/api/assistant",
+      headers: { Origin: origin, "Sec-Fetch-Site": "same-origin" },
+    });
+
+    assert.equal((await handler(req(), config)).status, 403);
+    assert.equal((await handler(req(), { ...config, development: true })).status, 200);
+    assert.equal(calls.length, 1);
+  }
+});
+
+test("development mode does not authorize unrelated sites or cross-site tunnels", async () => {
+  const { handler, calls } = setup();
+
+  for (const headers of [
+    { Origin: "https://example.net", "Sec-Fetch-Site": "same-origin" },
+    { Origin: "https://demo.run.pinggy-free.link", "Sec-Fetch-Site": "cross-site" },
+    { Origin: "https://demo.run.pinggy-free.link", "Sec-Fetch-Site": "same-site" },
+    { Origin: "https://demo.run.pinggy-free.link.evil.test", "Sec-Fetch-Site": "same-origin" },
+    { Origin: "http://demo.run.pinggy-free.link", "Sec-Fetch-Site": "same-origin" },
+  ]) {
+    const req = request({ messages }, { url: "http://internal.test/api/assistant", headers });
+    assert.equal((await handler(req, { ...config, development: true })).status, 403);
+  }
+
+  assert.equal(calls.length, 0);
+});

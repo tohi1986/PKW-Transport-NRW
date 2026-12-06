@@ -131,7 +131,14 @@
     "errorInvalid": "Nie udało się przetworzyć wiadomości. Skróć ją lub rozpocznij nową rozmowę.",
     "limit": "Ta rozmowa osiągnęła limit długości. Rozpocznij nową rozmowę lub skontaktuj się z nami bezpośrednio.",
     "disclaimer": "To nie jest potwierdzenie rezerwacji ani wysłania pomocy.",
-    "call": "Zadzwoń teraz"
+    "call": "Zadzwoń teraz",
+    "draftTitle": "Projekt SMS-a po niemiecku",
+    "draftReview": "Przed wysłaniem sprawdź i w razie potrzeby popraw informacje.",
+    "copyDraft": "Kopiuj tekst",
+    "openSms": "Otwórz SMS",
+    "copied": "Skopiowano tekst.",
+    "copyManual": "Skopiuj zaznaczony tekst ręcznie.",
+    "draftHint": "Wiadomość nie jest wysyłana automatycznie. Jeśli aplikacja SMS nie uzupełni tekstu, skopiuj go i wklej."
   },
   "Footer": {
     "home": "Strona główna",
