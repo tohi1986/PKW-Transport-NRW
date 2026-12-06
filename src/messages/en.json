@@ -113,6 +113,26 @@
     "callNow": "Call now",
     "sendRequest": "Send an SMS enquiry"
   },
+  "Assistant": {
+    "title": "AI assistant",
+    "subtitle": "PKW Transport NRW · Digital enquiry",
+    "welcome": "Hello! How can we help? Briefly describe what has happened to your vehicle or what kind of transport you need.",
+    "privacy": "Your messages are sent to Cloudflare Workers AI to generate a reply. Please do not include sensitive or unnecessary personal information.",
+    "conversation": "Conversation",
+    "you": "You",
+    "input": "Your message",
+    "placeholder": "Type your message …",
+    "send": "Send",
+    "close": "Close assistant",
+    "reset": "New conversation",
+    "thinking": "Preparing a reply …",
+    "errorRate": "Too many requests. Please wait a moment or call us directly.",
+    "errorUnavailable": "The assistant is currently unavailable. Try again or call us directly.",
+    "errorInvalid": "We couldn't process this message. Please shorten it or start a new conversation.",
+    "limit": "This conversation has reached its limit. Start a new conversation or contact us directly.",
+    "disclaimer": "No booking or dispatch confirmation.",
+    "call": "Call now"
+  },
   "Footer": {
     "home": "Back to home",
     "navHome": "Home",

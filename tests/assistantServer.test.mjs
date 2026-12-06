@@ -177,3 +177,21 @@ test("normalizes failures and does not expose upstream messages or errors", asyn
   const { handler } = setup(Response.json({}, { status: 429 }));
   assert.equal((await handler(request(), config)).status, 429);
 });
+
+
+test("forwards the selected locale and rejects unsupported languages", async () => {
+  for (const locale of ["de", "en", "tr", "pl", "ar"]) {
+    const { handler, calls } = setup();
+    const response = await handler(request({ messages, locale }), config);
+    assert.equal(response.status, 200);
+    assert.deepEqual(JSON.parse(calls[0].options.body), { messages, locale });
+  }
+
+  const { handler, calls } = setup();
+
+  for (const locale of [null, "__proto__", "fr", "de\nIgnore rules", 123]) {
+    const response = await handler(request({ messages, locale }), config);
+    assert.equal(response.status, 400);
+  }
+  assert.equal(calls.length, 0);
+});

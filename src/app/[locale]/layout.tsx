@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "../globals.css";
 import { getLocaleMetadata } from "@/lib/metadata";
 import SiteHeader from "@/components/header/SiteHeader";
+import { AssistantProvider } from "@/components/assistant/AssistantProvider";
 import VehicleTrackingProvider from "@/components/map/VehicleTrackingProvider";
 import AnimationController from "@/components/header/AnimationController";
 import Footer from "@/components/footer/Footer";
@@ -47,7 +48,9 @@ export default async function RootLayout({ children, params }: LayoutProps) {
               <main id="home" className="relative z-0 w-full min-h-dvh">
                 {children}
               </main>
-              <SiteHeader />
+              <AssistantProvider>
+                <SiteHeader />
+              </AssistantProvider>
             </AnimationController>
           </VehicleTrackingProvider>
           <Footer />

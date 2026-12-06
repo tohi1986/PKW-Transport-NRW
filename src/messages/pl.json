@@ -113,6 +113,26 @@
     "callNow": "Zadzwoń teraz",
     "sendRequest": "Wyślij zapytanie SMS"
   },
+  "Assistant": {
+    "title": "Asystent AI",
+    "subtitle": "PKW Transport NRW · Zapytanie online",
+    "welcome": "Dzień dobry! Jak możemy pomóc? Proszę krótko opisać problem z pojazdem lub potrzebny transport.",
+    "privacy": "Twoje wiadomości są przesyłane do Cloudflare Workers AI w celu przygotowania odpowiedzi. Nie podawaj danych wrażliwych ani zbędnych danych osobowych.",
+    "conversation": "Rozmowa",
+    "you": "Ty",
+    "input": "Twoja wiadomość",
+    "placeholder": "Wpisz wiadomość …",
+    "send": "Wyślij",
+    "close": "Zamknij asystenta",
+    "reset": "Nowa rozmowa",
+    "thinking": "Przygotowywanie odpowiedzi …",
+    "errorRate": "Zbyt wiele zapytań. Poczekaj chwilę lub zadzwoń do nas bezpośrednio.",
+    "errorUnavailable": "Asystent jest obecnie niedostępny. Spróbuj ponownie lub zadzwoń do nas.",
+    "errorInvalid": "Nie udało się przetworzyć wiadomości. Skróć ją lub rozpocznij nową rozmowę.",
+    "limit": "Ta rozmowa osiągnęła limit długości. Rozpocznij nową rozmowę lub skontaktuj się z nami bezpośrednio.",
+    "disclaimer": "To nie jest potwierdzenie rezerwacji ani wysłania pomocy.",
+    "call": "Zadzwoń teraz"
+  },
   "Footer": {
     "home": "Strona główna",
     "navHome": "Start",

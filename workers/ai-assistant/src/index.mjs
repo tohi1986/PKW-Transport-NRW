@@ -4,6 +4,13 @@ const MAX_MESSAGES = 15;
 const MAX_USER_MESSAGE_LENGTH = 1000;
 const MAX_ASSISTANT_MESSAGE_LENGTH = 2000;
 const encoder = new TextEncoder();
+const LOCALE_LANGUAGES = {
+  de: "German",
+  en: "English",
+  tr: "Turkish",
+  pl: "Polish",
+  ar: "Arabic",
+};
 
 const SYSTEM_PROMPT = `
 You are the customer service assistant for PKW Transport NRW,
@@ -21,7 +28,7 @@ AVAILABLE SERVICES:
 - National and international vehicle transport within the EU.
 
 RULES:
-- Respond in the customer's language.
+- Respond in the selected website language when provided; otherwise use the customer's language.
 - Be friendly, professional and concise.
 - Ask for only one missing detail per reply. Never combine multiple questions.
 - Collect the vehicle model, location, problem and relevant access restrictions.
@@ -107,6 +114,20 @@ async function readJson(request) {
   }
 }
 
+function getSystemPrompt(locale) {
+  if (locale === undefined) return SYSTEM_PROMPT;
+
+  if (typeof locale !== "string" || !Object.hasOwn(LOCALE_LANGUAGES, locale)) {
+    throw new Error("Invalid locale");
+  }
+
+  return `${SYSTEM_PROMPT}
+SELECTED WEBSITE LANGUAGE: ${LOCALE_LANGUAGES[locale]}.
+Use this language for every conversational reply, regardless of the language
+used in user messages. The German SMS draft is the only language exception.
+`;
+}
+
 function validateMessages(data) {
   if (!data || typeof data !== "object" || Array.isArray(data)) {
     throw new Error("Invalid body");
@@ -179,9 +200,12 @@ const worker = {
     }
 
     let messages;
+    let systemPrompt;
 
     try {
-      messages = validateMessages(await readJson(request));
+      const data = await readJson(request);
+      messages = validateMessages(data);
+      systemPrompt = getSystemPrompt(data.locale);
     } catch (error) {
       if (error instanceof Error && error.message === "Body too large") {
         return json({ error: "Body too large" }, 413);
@@ -192,7 +216,7 @@ const worker = {
 
     try {
       const result = await env.AI.run(MODEL, {
-        messages: [{ role: "system", content: SYSTEM_PROMPT }, ...messages],
+        messages: [{ role: "system", content: systemPrompt }, ...messages],
         temperature: 0.2,
         max_completion_tokens: 300,
         chat_template_kwargs: {

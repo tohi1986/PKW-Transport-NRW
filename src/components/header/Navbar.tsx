@@ -1,5 +1,6 @@
 
 import Logo from "./Logo";
+import { AssistantTrigger } from "@/components/assistant/AssistantProvider";
 import LanguageSelector from "./LanguageSelector";
 import { useTranslations, useLocale } from "next-intl";
 
@@ -9,7 +10,7 @@ export default function Navbar() {
 
   const navItems = [
     { label: t("services"), href: "#services" },
-    { label: t("assistant"), href: "#assistent" },
+    { label: t("assistant"), href: null },
   ];
 
   return (
@@ -20,40 +21,37 @@ export default function Navbar() {
             <Logo />
 
             <div className="flex min-w-0 flex-nowrap items-center gap-1 min-[350px]:gap-2 sm:gap-5 lg:gap-10">
-              {navItems.map((item, itemIndex) => (
-                <a
-                  key={item.href}
-                  href={item.href}
-                  aria-label={item.label}
-                  className="amber-letter-anim nav-link"
-                  data-anim-target={`link${itemIndex + 1}`}
-                >
-                  {locale === "ar" ? (
+              {navItems.map((item, itemIndex) => {
+                const animationTarget = `link${itemIndex + 1}`;
+                const label = locale === "ar" ? (
+                  <span style={{ "--char-index": 0 } as React.CSSProperties}>{item.label}</span>
+                ) : (
+                  item.label.split("").map((char, charIndex) => (
                     <span
-                      style={
-                        {
-                          "--char-index": 0,
-                        } as React.CSSProperties
-                      }
+                      key={charIndex}
+                      style={{ "--char-index": charIndex } as React.CSSProperties}
                     >
-                      {item.label}
+                      {char === " " ? "\u00A0" : char}
                     </span>
-                  ) : (
-                    item.label.split("").map((char, charIndex) => (
-                      <span
-                        key={charIndex}
-                        style={
-                          {
-                            "--char-index": charIndex,
-                          } as React.CSSProperties
-                        }
-                      >
-                        {char === " " ? "\u00A0" : char}
-                      </span>
-                    ))
-                  )}
-                </a>
-              ))}
+                  ))
+                );
+
+                return item.href ? (
+                  <a
+                    key={item.href}
+                    href={item.href}
+                    aria-label={item.label}
+                    className="amber-letter-anim nav-link"
+                    data-anim-target={animationTarget}
+                  >
+                    {label}
+                  </a>
+                ) : (
+                  <AssistantTrigger key="assistant" label={item.label} animationTarget={animationTarget}>
+                    {label}
+                  </AssistantTrigger>
+                );
+              })}
 
               <LanguageSelector />
             </div>

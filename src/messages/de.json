@@ -112,6 +112,26 @@
     "callNow": "Jetzt anrufen",
     "sendRequest": "Anfrage per SMS"
   },
+  "Assistant": {
+    "title": "KI-Assistent",
+    "subtitle": "PKW Transport NRW · Digitale Anfrage",
+    "welcome": "Guten Tag! Wie können wir Ihnen helfen? Beschreiben Sie kurz, was mit Ihrem Fahrzeug passiert ist oder welchen Transport Sie benötigen.",
+    "privacy": "Ihre Nachrichten werden zur Beantwortung an Cloudflare Workers AI übermittelt. Bitte geben Sie keine sensiblen oder unnötigen persönlichen Daten ein.",
+    "conversation": "Gespräch",
+    "you": "Sie",
+    "input": "Ihre Nachricht",
+    "placeholder": "Nachricht eingeben …",
+    "send": "Senden",
+    "close": "Assistent schließen",
+    "reset": "Neues Gespräch",
+    "thinking": "Antwort wird erstellt …",
+    "errorRate": "Zu viele Anfragen. Bitte warten Sie einen Moment oder rufen Sie uns direkt an.",
+    "errorUnavailable": "Der Assistent ist gerade nicht erreichbar. Bitte versuchen Sie es erneut oder rufen Sie uns an.",
+    "errorInvalid": "Die Nachricht konnte nicht verarbeitet werden. Bitte kürzen Sie sie oder starten Sie ein neues Gespräch.",
+    "limit": "Dieses Gespräch hat seine maximale Länge erreicht. Starten Sie ein neues Gespräch oder kontaktieren Sie uns direkt.",
+    "disclaimer": "Keine Buchungs- oder Einsatzbestätigung.",
+    "call": "Jetzt anrufen"
+  },
   "Footer": {
     "home": "Zur Startseite",
     "navHome": "Startseite",

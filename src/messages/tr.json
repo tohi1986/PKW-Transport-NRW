@@ -113,6 +113,26 @@
     "callNow": "Hemen ara",
     "sendRequest": "SMS ile talep gönder"
   },
+  "Assistant": {
+    "title": "Yapay zekâ asistanı",
+    "subtitle": "PKW Transport NRW · Dijital talep",
+    "welcome": "Merhaba! Size nasıl yardımcı olabiliriz? Aracınızda yaşadığınız sorunu veya ihtiyaç duyduğunuz taşıma hizmetini kısaca açıklayın.",
+    "privacy": "Yanıt oluşturmak için mesajlarınız Cloudflare Workers AI hizmetine gönderilir. Lütfen hassas veya gereksiz kişisel bilgiler paylaşmayın.",
+    "conversation": "Sohbet",
+    "you": "Siz",
+    "input": "Mesajınız",
+    "placeholder": "Mesajınızı yazın …",
+    "send": "Gönder",
+    "close": "Asistanı kapat",
+    "reset": "Yeni sohbet",
+    "thinking": "Yanıt hazırlanıyor …",
+    "errorRate": "Çok fazla istek gönderildi. Lütfen biraz bekleyin veya bizi doğrudan arayın.",
+    "errorUnavailable": "Asistan şu anda kullanılamıyor. Lütfen tekrar deneyin veya bizi arayın.",
+    "errorInvalid": "Mesaj işlenemedi. Lütfen kısaltın veya yeni bir sohbet başlatın.",
+    "limit": "Bu sohbet uzunluk sınırına ulaştı. Yeni bir sohbet başlatın veya doğrudan bize ulaşın.",
+    "disclaimer": "Rezervasyon veya yardım ekibi gönderimi onayı değildir.",
+    "call": "Hemen ara"
+  },
   "Footer": {
     "home": "Ana sayfaya dön",
     "navHome": "Ana sayfa",

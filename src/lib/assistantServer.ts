@@ -13,6 +13,7 @@ const MAX_BODY_BYTES = 32_768;
 const MAX_MESSAGES = 15;
 const MAX_USER_MESSAGE_LENGTH = 1000;
 const MAX_ASSISTANT_MESSAGE_LENGTH = 2000;
+const SUPPORTED_LOCALES = new Set(["de", "en", "tr", "pl", "ar"]);
 
 function json(data: Record<string, unknown>, status = 200, headers: Record<string, string> = {}) {
   return Response.json(data, {
@@ -173,9 +174,19 @@ export function createAssistantHandler(
     }
 
     let messages: AssistantMessage[] | null;
+    let locale: string | undefined;
 
     try {
-      messages = parseAssistantMessages(await readJson(request.body));
+      const payload = await readJson(request.body);
+      messages = parseAssistantMessages(payload);
+
+      const selectedLocale = asRecord(payload)?.locale;
+      if (selectedLocale !== undefined) {
+        if (typeof selectedLocale !== "string" || !SUPPORTED_LOCALES.has(selectedLocale)) {
+          return json({ status: "invalid_conversation" }, 400);
+        }
+        locale = selectedLocale;
+      }
     } catch (error) {
       const oversized = error instanceof Error && error.message === "Body too large";
       return json({ status: "invalid_conversation" }, oversized ? 413 : 400);
@@ -202,7 +213,7 @@ export function createAssistantHandler(
           Authorization: `Bearer ${token}`,
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({ messages }),
+        body: JSON.stringify({ messages, ...(locale ? { locale } : {}) }),
         cache: "no-store",
         credentials: "omit",
         redirect: "error",
