@@ -1,7 +1,7 @@
 {
   "Navbar": {
     "services": "Usługi",
-    "assistant": "Asystent",
+    "gallery": "Galeria",
     "navigationLabel": "Nawigacja główna"
   },
   "Layout": {
@@ -111,7 +111,9 @@
     "heading": "Zamów transport pojazdu",
     "description": "Potrzebujesz pomocy drogowej lub planujesz transport auta? Działamy z Essen na terenie Niemiec i Unii Europejskiej. Zadzwoń, aby omówić szczegóły.",
     "callNow": "Zadzwoń teraz",
-    "sendRequest": "Wyślij zapytanie SMS"
+    "sendRequest": "Wyślij zapytanie SMS",
+    "contactOptions": "Opcje kontaktu",
+    "whatsappAvailable": "Dostępni również przez WhatsApp"
   },
   "Footer": {
     "home": "Strona główna",

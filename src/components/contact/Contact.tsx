@@ -1,7 +1,8 @@
 import Image from "next/image";
 import { useTranslations } from "next-intl";
-import { MessageSquare, Phone } from "lucide-react";
+import { MessageCircle, MessageSquare, Phone } from "lucide-react";
 import { contact } from "@/config/contact";
+import ContactOptions from "./ContactOptions";
 
 export default function Contact() {
   const t = useTranslations("Contact");
@@ -42,9 +43,10 @@ export default function Contact() {
           </div>
 
           <div className="relative z-10 order-3 grid grid-cols-2 gap-3 md:order-0 md:mt-8 md:flex md:flex-wrap xl:gap-4">
-            <a
-              href={contact.phoneHref}
-              className="inline-flex min-h-11 min-w-0 flex-1 items-center justify-center gap-2 rounded-lg bg-amber-400 px-2 py-2 text-center text-xs font-bold leading-snug text-slate-950 shadow-[0_8px_24px_rgba(245,158,11,0.16)] transition-colors hover:bg-amber-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-400 min-[380px]:text-sm md:min-w-auto md:text-sm lg:px-4 lg:py-2.5 lg:text-base"
+            <ContactOptions
+              className="min-w-0 flex-1"
+              triggerLabel={t("callNow")}
+              triggerClassName="inline-flex h-full min-h-11 w-full min-w-0 cursor-pointer items-center justify-center gap-2 rounded-lg bg-amber-400 px-2 py-2 text-center text-xs font-bold leading-snug text-slate-950 shadow-[0_8px_24px_rgba(245,158,11,0.16)] transition-colors hover:bg-amber-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-400 min-[380px]:text-sm md:min-w-auto md:text-sm lg:px-4 lg:py-2.5 lg:text-base"
             >
               <Phone
                 size={23}
@@ -54,7 +56,7 @@ export default function Contact() {
               />
 
               <span className="min-w-0">{t("callNow")}</span>
-            </a>
+            </ContactOptions>
 
             <a
               href={contact.smsHref}
@@ -67,6 +69,16 @@ export default function Contact() {
               />
 
               <span className="min-w-0">{t("sendRequest")}</span>
+            </a>
+
+            <a
+              href={contact.whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="col-span-2 inline-flex min-h-10 items-center justify-center gap-2 text-center text-sm font-semibold text-emerald-400 transition-colors hover:text-emerald-300 focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400 md:basis-full md:justify-start md:text-start"
+            >
+              <MessageCircle size={19} className="shrink-0" aria-hidden="true" />
+              {t("whatsappAvailable")}
             </a>
           </div>
         </div>

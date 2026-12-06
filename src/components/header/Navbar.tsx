@@ -9,7 +9,7 @@ export default function Navbar() {
 
   const navItems = [
     { label: t("services"), href: "#services" },
-    { label: t("assistant"), href: "#assistent" },
+    { label: t("gallery"), href: "#gallery" },
   ];
 
   return (

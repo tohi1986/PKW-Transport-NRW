@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { MessageCircle } from "lucide-react";
 import { useTranslations } from "next-intl";
 import styles from "./Hero.module.css";
 
@@ -6,6 +7,7 @@ const sloganKeys = ["slogan1", "slogan2", "slogan3"] as const;
 
 export default function Hero() {
   const t = useTranslations("Hero");
+  const tContact = useTranslations("Contact");
 
   return (
     <section
@@ -54,6 +56,11 @@ export default function Hero() {
           ))}
         </div>
       </div>
+      <p className="pointer-events-none absolute right-2 top-[calc(40svh-1.75rem)] z-10 flex w-22 items-center justify-center gap-1 text-[11px] font-semibold text-emerald-400 drop-shadow-[0_1px_3px_#000] md:top-[calc(45svh-1.75rem)]">
+        <span className="sr-only">{tContact("whatsappAvailable")}</span>
+        <MessageCircle size={12} aria-hidden="true" />
+        <span aria-hidden="true">WhatsApp</span>
+      </p>
     </section>
   );
 }
