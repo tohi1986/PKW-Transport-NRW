@@ -18,7 +18,7 @@ export default function Footer() {
         className="pointer-events-none absolute inset-x-0 top-0 h-0.5 bg-amber-400 shadow-[0_0_16px_4px_rgba(245,158,11,0.55)]"
       />
 
-      <div className="mx-auto max-w-[1920px] px-5 pb-24 pt-9 sm:px-8 sm:pb-10 xl:px-[4vw] xl:pt-10">
+      <div className="mx-auto max-w-[1920px] px-5 pb-28 pt-9 sm:px-8 sm:pb-10 xl:px-[4vw] xl:pt-10">
         <div className="flex flex-col items-center gap-7 md:flex-row md:flex-wrap md:justify-between xl:flex-nowrap">
           <a
             href="#home"

@@ -93,7 +93,7 @@ export default function ServiceCard({
             />
           </div>
 
-          <div className="flex flex-1 flex-col p-5 md:p-6">
+          <div className="flex min-w-0 flex-1 flex-col wrap-anywhere p-5 md:p-6">
             <span className="mb-2 text-sm font-bold text-cyan-400">
               {service.number}
             </span>

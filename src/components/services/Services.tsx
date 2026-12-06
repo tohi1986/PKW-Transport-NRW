@@ -64,7 +64,7 @@ export default function Services() {
           />
 
           <div className="mx-auto max-w-7xl px-5 pb-28 md:px-12 md:pb-36">
-            <div className="grid gap-5 lg:flex lg:flex-col lg:gap-10">
+            <div className="grid grid-cols-1 gap-5 lg:flex lg:flex-col lg:gap-10">
               {services.map((service, index) => (
                 <ServiceCard
                   key={service.number}
