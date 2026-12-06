@@ -22,10 +22,9 @@ export default function CallButton() {
   }, [callStarted, tracking.status, pulseStartedAt]);
 
   return (
-    <div className="pointer-events-auto fixed right-3 bottom-3 z-50">
+    <div className="pointer-events-auto fixed right-6 bottom-10 z-50">
       <ContactOptions
         floating
-        className="flex flex-col items-center gap-1.5"
         callStarted={callStarted}
         onCallAction={() => setCallStarted(true)}
         triggerClassName="call-button group relative flex h-14 w-14 cursor-pointer items-center justify-center overflow-hidden rounded-xl bg-slate-950 text-cyan-400 border-2 border-amber-500 shadow-[0_0_20px_rgba(245,158,11,0.6)] hover:shadow-[0_0_30px_rgba(245,158,11,0.9)] backdrop-blur-md transition-all duration-300 hover:bg-slate-900 hover:scale-110 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-400"

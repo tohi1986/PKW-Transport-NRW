@@ -111,20 +111,6 @@ export default function ContactOptions({
         </a>
       </div>
 
-      {floating && (
-        <a
-          href={contact.whatsappHref}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={t("whatsappAvailable")}
-          onClick={closeAndRestoreFocus}
-          className="inline-flex min-h-7 items-center justify-center gap-1 whitespace-nowrap rounded-md border border-emerald-400/25 bg-slate-950/95 px-1.5 text-[11px] font-semibold text-emerald-400 shadow-md transition-colors hover:text-emerald-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400"
-          dir="ltr"
-        >
-          <MessageCircle size={12} className="shrink-0" aria-hidden="true" />
-          WhatsApp
-        </a>
-      )}
     </div>
   );
 }
